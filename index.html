@@ -6974,7 +6974,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
         }
         // 不是要找的：打開看一下再關起來。看得到的（1–2 級）或已經打開過的，才算放錯
         if (peek || seen.has(b.dataset.k)) { wrong++; oops(undefined, it.name); }
-        seen.add(b.dataset.k); b.classList.add('open'); say([it.name, '放回去']);
+        seen.add(b.dataset.k); b.classList.add('open'); say([it.name, '不是這個，放回去']);
         later(() => b.classList.remove('open'), 1700);
       }));
       ask();
@@ -7143,7 +7143,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     // 英文：聽英文找圖（3 級以上選項比較多）
     en: (stage, tray, again) => quizRun(stage, tray, 3, () => {
       const L = lvOf('xword'), w = XWORDS[rnd(XWORDS.length)], opts = shuffle([w, ...others(XWORDS, w, [1, 2, 2, 3][L - 1])]);
-      const ask = () => sayLang([['英文的', 'zh-TW'], [w.en, 'en-US'], ['是哪一個？', 'zh-TW']]);
+      const ask = () => sayLang([['聽一聽，英文的', 'zh-TW'], [w.en, 'en-US'], ['是哪一個？', 'zh-TW']]);
       return {
         name: w.en, html: `<button class="listen bigpic" aria-label="再聽一次">🔤</button>`, opts: opts.map(o => o.pic), ok: opts.indexOf(w),
         mount: (st) => st.querySelector('.listen').addEventListener('click', () => sayLang([[w.en, 'en-US']])),
