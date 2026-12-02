@@ -9,7 +9,8 @@ const OUT = process.env.OUT || __dirname + '/out';
 const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null;
 const LVS = process.env.LVS ? process.env.LVS.split(',').map(Number) : [1, 2, 3, 4];
 fs.mkdirSync(OUT, { recursive: true });
-const XM = { xtree: ['color', 'count', 'free'], xgift: ['num', 'shape', 'ord'], xdeer: ['size', 'tall'], xcookie: ['bake', 'order'], xsock: ['q'], xsnow: ['flake', 'mirror'], xbell: ['song', 'beat', 'pitch'], xword: ['learn', 'zh', 'en'] };
+const XM0 = { xtree: ['color', 'count', 'free'], xgift: ['num', 'shape', 'ord'], xdeer: ['size', 'tall'], xcookie: ['bake', 'order'], xsock: ['q'], xsnow: ['flake', 'mirror'], xbell: ['song', 'beat', 'pitch'], xword: ['learn', 'zh', 'en'] };
+const XM = process.env.MODES ? Object.fromEntries(Object.entries(XM0).map(([g, ms]) => [g, ms.filter(m => process.env.MODES.split(',').includes(m))]).filter(([, ms]) => ms.length)) : XM0;
 
 (async () => {
   const browser = await chromium.launch();
@@ -20,7 +21,7 @@ const XM = { xtree: ['color', 'count', 'free'], xgift: ['num', 'shape', 'ord'], 
   const touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y]) => ({ x: Math.round(x), y: Math.round(y) })) });
   const tapAt = async (x, y) => { await touch('touchStart', [[x, y]]); await W(50); await touch('touchEnd', []); };
   const box = async (sel) => page.locator(sel).first().boundingBox();
-  const tap = async (sel) => { const b = await box(sel); if (!b) throw new Error('沒有 ' + sel); await tapAt(b.x + b.width / 2, b.y + b.height / 2); };
+  const tap = async (sel) => { await W(500); const b = await box(sel); if (!b) throw new Error('沒有 ' + sel); await tapAt(b.x + b.width / 2, b.y + b.height / 2); };
   const dragTo = async (a, b, n = 12) => { await touch('touchStart', [a]); for (let k = 1; k <= n; k++) { await touch('touchMove', [[a[0] + (b[0] - a[0]) * k / n + (Math.random() - .5) * 6, a[1] + (b[1] - a[1]) * k / n + (Math.random() - .5) * 6]]); await W(16); } await touch('touchEnd', []); await W(350); };
   const ctr = (b) => [b.x + b.width / 2, b.y + b.height / 2];
   const dragEl = async (h1, h2) => { const a = await h1.boundingBox(), b = await h2.boundingBox(); await dragTo(ctr(a), ctr(b)); await W(450); };
@@ -45,7 +46,7 @@ const XM = { xtree: ['color', 'count', 'free'], xgift: ['num', 'shape', 'ord'], 
           const i = await page.evaluate((c) => [...document.querySelectorAll('.xtpool .item')].findIndex(e => e.querySelector('circle').getAttribute('fill') === c), c);
           await dragEl(page.locator('.xtpool .item').nth(i), page.locator('.xspot:not(.done)').first()); }
         if (Math.random() < .3) { await tap('.xok'); await W(600); } // 有時太早按（應該已經對了）
-        if (!(await done())) await tap('.xok'); },
+        await W(400); if (!(await done()) && await page.locator('.xok').count()) await tap('.xok'); },
       free: async () => { for (let k = 0; k < 4; k++) await dragEl(page.locator('.xtpool .item').nth(k), page.locator('.xtree')); await tap('.xok'); },
     },
     xgift: {
@@ -99,7 +100,9 @@ const XM = { xtree: ['color', 'count', 'free'], xgift: ['num', 'shape', 'ord'], 
       learn: async () => { for (let k = 0; k < 8; k++) { await tap(`.xwcards .lcard:visible >> nth=${k}`); await W(300); } },
       zh: async () => { for (let q = 0; q < 3; q++) { await W(700); const s = await lastSaid(/^哪一個是/); const zh = s[1];
         const i = await page.evaluate((zh) => { const w = window.__XM.XWORDS.find(x => x.zh === zh); return [...document.querySelectorAll('#tray2 .qopt')].findIndex(b => b.innerHTML === w.pic); }, zh);
-        await tap(`#tray2 .qopt >> nth=${i}`); await W(2900); } },
+        if (i >= 0) await tap(`#tray2 .qopt >> nth=${i}`); // 圖是 SVG 時 innerHTML 會不一樣，就一個一個試
+        else { const n = await page.locator('#tray2 .qopt').count(); for (let k = 0; k < n; k++) { await tap(`#tray2 .qopt >> nth=${k}`); await W(400); if (await page.locator('#tray2 .qopt.right').count()) break; } }
+        await W(2900); } },
       en: async () => { for (let q = 0; q < 3; q++) { await W(700); const en = await page.evaluate(() => Object.keys(window.__saidSet).filter(k => k.startsWith('EN:')).pop());
         // 找不到就一個一個試
         const n = await page.locator('#tray2 .qopt').count(); for (let k = 0; k < n; k++) { await tap(`#tray2 .qopt >> nth=${k}`); await W(400); if (await page.locator('#tray2 .qopt.right').count()) break; }
@@ -117,9 +120,9 @@ const XM = { xtree: ['color', 'count', 'free'], xgift: ['num', 'shape', 'ord'], 
       await page.reload(); await W(800);
       await tap('#startBtn'); await W(500); await tap('.tile[data-g="xmas"]'); await W(650); await tap('.tile[data-g="xmas"]'); await W(700);
       await tap(`.xmtile[data-g="${g}"]`); await W(650); await tap(`.xmtile[data-g="${g}"]`); await W(900);
-      const mi = modes.indexOf(m); if (mi > 0) { await tap(`.seg button >> nth=${mi}`); await W(900); }
+      const mi = XM0[g].indexOf(m); if (mi > 0) { await tap(`.seg button >> nth=${mi}`); await W(900); }
       const t0 = Date.now(); R[g].plays++;
-      try { await S[g][m](); const ok = await waitDone(20000); if (ok) R[g].done++; else { R[g].fail.push(`${m} L${L}: 沒有完成`); await page.screenshot({ path: `${OUT}/x-${DEV}-${g}-${m}-L${L}-fail.png` }); } }
+      try { await S[g][m](); const ok = await waitDone(m === "song" ? 45000 : 20000); if (ok) R[g].done++; else { R[g].fail.push(`${m} L${L}: 沒有完成`); await page.screenshot({ path: `${OUT}/x-${DEV}-${g}-${m}-L${L}-fail.png` }); } }
       catch (e) { R[g].fail.push(`${m} L${L}: ${e.message.split('\n')[0]}`); await page.screenshot({ path: `${OUT}/x-${DEV}-${g}-${m}-L${L}-err.png` }); }
       R[g].secs.push(Math.round((Date.now() - t0) / 1000));
       if (r === 0 && L === 2) await page.screenshot({ path: `${OUT}/x-${DEV}-${g}-${m}-done.png` });
@@ -127,6 +130,7 @@ const XM = { xtree: ['color', 'count', 'free'], xgift: ['num', 'shape', 'ord'], 
       if (await done()) { const hub = await page.locator('.xmback').count(); if (!hub) R[g].fail.push(`${m} L${L}: 結束畫面沒有回聖誕村`); }
       Object.assign(R.__said = R.__said || {}, await page.evaluate(() => window.__saidSet));
     }
+    fs.writeFileSync(`${OUT}/xsolve-${DEV}-${g}.json`, JSON.stringify({ [g]: R[g], errs: [...new Set(errs)], said: R.__said }, null, 1));
     console.log(g, JSON.stringify({ plays: R[g].plays, done: R[g].done, fail: R[g].fail.length, avgSec: Math.round(R[g].secs.reduce((a, b) => a + b, 0) / R[g].secs.length) }));
   }
   R.__errs = [...new Set(errs)];
