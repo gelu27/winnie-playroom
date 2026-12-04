@@ -16,6 +16,7 @@ const INIT = () => {
     return orig.call(this, t, f, o);
   };
   window.__log = [];
+  window.__said = {}; window.__sayHook = (parts) => { for (const p of parts) window.__said[p] = (window.__said[p] || 0) + 1; };
   const L = (k, v) => window.__log.push({ k, v, t: performance.now() });
   window.__L = L;
   const play = HTMLMediaElement.prototype.play;
@@ -39,6 +40,9 @@ const INIT = () => {
   window.addEventListener('error', (e) => L('jserr', e.message));
 };
 
+// 聖誕節小遊戲：先進「聖誕節」再點裡面的圖示（網址加 ?xmas=1 讓其他月份也出現）
+const XM = ['xtree', 'xgift', 'xdeer', 'xcookie', 'xsock', 'xsnow', 'xbell', 'xword'];
+const XM_NAMES = ['裝飾聖誕樹', '送禮物', '麋鹿排排站', '薑餅人烘焙', '聖誕襪找一找', '雪花對稱畫', '聖誕鈴鐺音樂', '聖誕單字卡'];
 const GAMES = ['animals', 'colors', 'shapes', 'count', 'tidy', 'dots', 'learn', 'sound', 'size', 'shadow', 'sort', 'help', 'puzzle', 'weather', 'half', 'net', 'clock', 'abc', 'kana', 'zhuyin', 'mul', 'add', 'princess', 'fruit', 'keys', 'safe'];
 const NAMES = ['動物回家', '顏色排排站', '形狀嵌板', '數一數', '整理房間', '數字連連看', '認識東西', '聲音配對', '大小排排站', '影子配對', '一樣的放一起', '生活小幫手', '拼圖', '四季與天氣', '猜猜另一半', '摺摺看立體', '認識時鐘', '英文字母', '日文五十音', '注音符號', '九九乘法', '看圖加法', '兔兔公主', '切水果', '打字練習', '身體小祕密'];
 
@@ -99,15 +103,15 @@ const SCAN = () => {
   const results = {};
   const list = ONLY || GAMES;
   for (const g of list) {
-    const gi = GAMES.indexOf(g);
-    const R = { game: g, name: NAMES[gi], actions: 0, taps: 0, drags: 0, swipes: 0, rounds: 0, noReact: 0, stuck: [], latency: [], audioLat: [], small: new Set(), covered: new Set(), tts: {}, audio: 0, audioErr: [], longtask: [], pcancel: 0, jserr: [], screens: new Set(), net: [] };
+    const xm = XM.includes(g), gi = xm ? 0 : GAMES.indexOf(g);
+    const R = { game: g, name: xm ? XM_NAMES[XM.indexOf(g)] : NAMES[gi], actions: 0, taps: 0, drags: 0, swipes: 0, rounds: 0, noReact: 0, stuck: [], latency: [], audioLat: [], small: new Set(), covered: new Set(), tts: {}, audio: 0, audioErr: [], longtask: [], pcancel: 0, jserr: [], screens: new Set(), net: [] };
     net.length = 0; console.error('start', g);
     await page.goto('about:blank');
-    await page.goto(BASE);
-    await page.evaluate((GAMES) => {
-      localStorage.setItem('wt_settings', JSON.stringify({ rec: 'C', enRec: 'K', play: 20, rest: 20, music: 'off', v3: true, tiles: GAMES }));
+    await page.goto(BASE + (xm ? '?xmas=1' : ''));
+    await page.evaluate(([GAMES, LV]) => {
+      localStorage.setItem('wt_settings', JSON.stringify({ rec: 'C', enRec: 'K', play: 20, rest: 20, music: 'off', v3: true, tiles: GAMES, ...(LV ? { lvFix: Object.fromEntries(GAMES.concat(['xtree', 'xgift', 'xdeer', 'xcookie', 'xsock', 'xsnow', 'xbell', 'xword']).map(g => [g, +LV])) } : {}) }));
       localStorage.setItem('wt_session', JSON.stringify({ end: Date.now() + 3 * 3600e3, warned: true, restEnd: null }));
-    }, GAMES);
+    }, [GAMES, process.env.LV || (xm ? String(1 + Math.floor(Math.random() * 4)) : '')]);
     await page.reload(); await page.waitForTimeout(1500);
     const sb = await page.locator('#startBtn').boundingBox();
     await tap(sb.x + sb.width / 2, sb.y + sb.height / 2); await page.waitForTimeout(600);
@@ -116,6 +120,7 @@ const SCAN = () => {
     const t0 = Date.now();
     await tap(tb.x + tb.width / 2, tb.y + tb.height / 2); await page.waitForTimeout(700);
     await tap(tb.x + tb.width / 2, tb.y + tb.height / 2); await page.waitForTimeout(1800);
+    if (xm) { const xb = await page.locator(`.xmtile[data-g="${g}"]`).boundingBox(); await tap(xb.x + xb.width / 2, xb.y + xb.height / 2); await page.waitForTimeout(700); await tap(xb.x + xb.width / 2, xb.y + xb.height / 2); await page.waitForTimeout(1800); }
     await page.screenshot({ path: `${OUT}/${g}-0.png` }); console.error('in', g);
     const tried = {}; let sameCount = 0, lastSig = '', shots = 1;
     const doneT = Date.now() + 240000;
@@ -194,6 +199,7 @@ const SCAN = () => {
     await page.screenshot({ path: `${OUT}/${g}-end.png` });
     R.secs = Math.round((Date.now() - t0) / 1000);
     R.net = [...new Set(net)];
+    R.said = await page.evaluate(() => window.__said);
     for (const k of ['small', 'covered', 'screens']) R[k] = [...R[k]];
     const lt = R.longtask; R.longtaskMax = lt.length ? Math.max(...lt) : 0; R.longtaskN = lt.length; delete R.longtask;
     const al = R.audioLat.sort((a, b) => a - b); R.audioLatMed = al[Math.floor(al.length / 2)] || null; R.audioLatP90 = al[Math.floor(al.length * .9)] || null; delete R.audioLat; delete R.latency;

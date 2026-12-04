@@ -977,6 +977,150 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   .stamp { width: 38px; height: 38px; font-size: 22px; border-width: 2px; } .stamp svg { width: 24px; height: 24px; } .stamps { gap: 6px; }
   .wask { font-size: 40px; padding: 6px 12px; } .wask span { font-size: 22px; }
 }
+/* ===== 2026-12 聖誕節 ===== */
+/* 12 月：開場和選單慢慢飄雪（很淡、很慢，不閃爍；安靜模式和「減少動態」時雪花不動） */
+.snow { position: absolute; inset: -16px; overflow: hidden; pointer-events: none; z-index: 0; }
+.snow i { position: absolute; top: -6%; width: var(--z, 10px); height: var(--z, 10px); border-radius: 50%; background: #FFFFFF; opacity: .75; box-shadow: 0 0 0 1px rgba(150, 170, 185, .16); animation: snowfall var(--d, 18s) linear infinite; animation-delay: var(--dl, 0s); }
+@keyframes snowfall { 0% { transform: translate(0, 0); } 50% { transform: translate(18px, 55vh); } 100% { transform: translate(-6px, 112vh); } }
+:root.night .snow i { opacity: .45; }
+:root.calm .snow i, :root.calm .xmtile .pic { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .snow i { animation: none; top: var(--y, 20%); } }
+:root.xmas .scenery .h1 { background: color-mix(in srgb, #FFFFFF 70%, var(--bg)); }
+:root.xmas .scenery .h2 { background: color-mix(in srgb, #E9EEF1 75%, var(--bg)); }
+.xmdeco { position: absolute; bottom: 6%; left: 7%; font-size: clamp(54px, 9vw, 90px); z-index: 0; pointer-events: none; opacity: .9; }
+#menu .xmdeco { bottom: 2%; left: auto; right: 2%; font-size: clamp(40px, 6vw, 64px); opacity: .55; }
+#menu .menu { position: relative; z-index: 1; }
+.tile.xmasTile { --tint: #D6E4CE !important; }
+/* 聖誕村 */
+.xmgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; width: min(980px, 100%, 150vh); }
+.qmain .listen { border: none; border-radius: 32px; background: var(--panel); box-shadow: var(--lift); cursor: pointer; }
+.xmtile { font-size: 19px; white-space: normal; text-align: center; line-height: 1.2; }
+.xmtile .pic svg { width: 1em; height: 1em; }
+.svgem { display: inline-block; width: 1em; height: 1em; vertical-align: middle; } .svgem svg { width: 100%; height: 100%; display: block; }
+.round-btn.xmback { background: #D6E4CE; }
+/* 1 聖誕樹 */
+.xtrow { display: flex; align-items: center; justify-content: center; gap: min(4vw, 40px); width: 100%; }
+.xtree { position: relative; height: min(58vh, 520px); aspect-ratio: 300 / 340; flex: none; }
+.xtree .xtbg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.xtstar { position: absolute; left: 50%; top: -1%; width: 17%; transform: translate(-50%, -20%); }
+.xtstar svg { width: 100%; height: auto; display: block; }
+.xtstar.lit { animation: settle .6s ease; filter: drop-shadow(0 0 10px rgba(227, 192, 78, .7)); }
+.xspot { position: absolute; width: 12.5%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 3px dashed rgba(255, 255, 255, .55); box-sizing: border-box; }
+.xspot.ring { border: 6px dashed var(--c); background: color-mix(in srgb, var(--c) 30%, #FFF9EE 40%); }
+.xspot.done { border-color: transparent; background: none; }
+.xspot svg { width: 118%; height: auto; margin: -14% 0 0 -9%; display: block; }
+.xdeco { position: absolute; width: 13%; transform: translate(-50%, -50%); z-index: 2; }
+.xdeco svg { width: 100%; height: auto; display: block; }
+.item.orn { width: 96px; height: 96px; padding: 4px; box-sizing: border-box; }
+.item.orn svg { width: 100%; height: 100%; }
+.xtpool { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; flex: 1; }
+.act.xok { min-width: 96px; min-height: 84px; font-size: 40px; border-radius: 24px; }
+.xtcard { display: flex; flex-direction: column; gap: 14px; background: var(--panel); border-radius: 26px; padding: 16px 22px; box-shadow: var(--lift); cursor: pointer; }
+.xtneed { display: flex; align-items: center; gap: 10px; } .xtneed i { width: 64px; height: 64px; display: block; } .xtneed i svg { width: 100%; height: 100%; } .xtneed b { font-size: 64px; font-weight: 400; line-height: 1; }
+/* 2 送禮物 */
+.xhouses { display: flex; gap: clamp(8px, 2vw, 22px); justify-content: center; align-items: flex-end; flex-wrap: wrap; }
+.xhouse { width: clamp(130px, 19vw, 210px); position: relative; }
+.xhouse svg { width: 100%; height: auto; display: block; }
+.xhouse .in { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); font-size: 40px; }
+.xhouse.done svg { filter: drop-shadow(0 0 10px rgba(227, 192, 78, .6)); }
+.xhouse.sm { width: 100%; }
+.item.giftit { width: 120px; height: 120px; border-radius: 20px; }
+.gift { position: relative; width: 100%; height: 100%; } .gift > svg { width: 100%; height: 100%; display: block; }
+.gift .tag { position: absolute; width: 46%; height: auto; right: -6%; bottom: -4%; }
+.gift.big { width: clamp(110px, 16vw, 160px); height: auto; } .gift.big.fly { animation: xfly 1.4s ease forwards; }
+@keyframes xfly { to { transform: translate(0, 60%) scale(.5); opacity: 0; } }
+.xord { display: flex; align-items: center; gap: 18px; font-size: min(14vw, 18vh, 110px); }
+.xord .xarrow { font-size: .6em; color: var(--soft); } .xordn { font-size: .9em; font-weight: 400; background: var(--panel); border-radius: 22px; padding: 0 .3em; box-shadow: var(--lift); }
+.qopt.xho { width: min(17vw, 24vh, 170px); padding: 6px; background: none; box-shadow: none; }
+/* 3 麋鹿 */
+.xdrow { display: flex; gap: clamp(6px, 1.6vw, 16px); align-items: flex-end; justify-content: center; }
+.xdslot { width: clamp(100px, 14.5vw, 170px); height: min(34vh, 300px); border-radius: 20px; background: var(--panel); box-shadow: var(--sink); display: flex; align-items: flex-end; justify-content: center; position: relative; padding: 6px; box-sizing: border-box; }
+.xdslot b { position: absolute; top: 6px; left: 10px; font-weight: 400; color: var(--soft); font-size: 20px; }
+.xdslot.glow { box-shadow: 0 0 0 5px var(--sun); }
+.xdeer { width: calc(clamp(100px, 14vw, 160px) * var(--s, 1)); touch-action: none; cursor: grab; position: relative; z-index: 10; flex: none; }
+.xdeer svg { width: 100%; height: auto; display: block; }
+.xdslot .xdeer { max-width: 100%; }
+.xdrow.tall .xdslot { height: min(40vh, 340px); }
+.xdrow.go { animation: xgo 2.4s ease-in forwards; } @keyframes xgo { 30% { transform: translateY(-10px); } 100% { transform: translate(40vw, -30vh) scale(.6); opacity: 0; } }
+#play:has(.xdrow) .tray2 { align-items: flex-end; min-height: 150px; }
+/* 4 薑餅人 */
+.xkbox { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; gap: 24px; }
+.xdough { border: none; background: none; width: min(48vw, 46vh, 420px); cursor: pointer; padding: 0; }
+.xdough svg { width: 100%; height: auto; } .xdough.squish { animation: xsq .35s ease; } @keyframes xsq { 50% { transform: scale(1.12, .82); } }
+.xrollbox { position: relative; width: min(80vw, 720px); height: min(40vh, 300px); }
+.xflat { position: absolute; left: 50%; top: 62%; width: calc(34% + 56% * var(--p, 0)); height: calc(46% - 26% * var(--p, 0)); transform: translate(-50%, -50%); border-radius: 50%; background: #E3C69B; transition: width .2s, height .2s; }
+.xpin { position: absolute; top: 14%; left: 30%; width: 34%; height: 22%; border-radius: 999px; background: linear-gradient(#D8B48A, #B98E62); box-shadow: var(--lift); touch-action: none; cursor: grab; }
+.xpin::before, .xpin::after { content: ''; position: absolute; top: 30%; width: 14%; height: 40%; border-radius: 99px; background: #9A7050; } .xpin::before { left: -12%; } .xpin::after { right: -12%; }
+.xsheet { position: relative; width: min(62vw, 620px); height: min(44vh, 380px); border-radius: 30px; background: #E3C69B; box-shadow: var(--sink); cursor: pointer; touch-action: manipulation; }
+.xg { position: absolute; width: 15%; transform: translate(-50%, -50%); } .xg svg { width: 100%; height: auto; display: block; }
+.xkneed { display: flex; flex-direction: column; align-items: center; gap: 6px; background: var(--panel); border-radius: 24px; padding: 14px 20px; box-shadow: var(--lift); cursor: pointer; font-size: 80px; }
+.xkneed b { font-weight: 400; font-size: 64px; line-height: 1; }
+.xovenrow { display: flex; align-items: center; gap: min(8vw, 80px); }
+.xpan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: min(30vw, 260px); padding: 12px; border-radius: 14px; background: #B9AE9C; box-shadow: var(--lift); touch-action: none; cursor: grab; position: relative; z-index: 10; }
+.xpan i svg { width: 100%; height: auto; display: block; }
+.xoven { width: min(32vw, 34vh, 300px); } .xoven svg { width: 100%; height: auto; display: block; } .xoven.on svg rect:nth-of-type(3) { opacity: 1; fill: #E8A75A; animation: breathe 2s ease-in-out infinite; }
+.xplate { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: min(92vw, 900px); }
+.xgc { border: none; background: none; padding: 0; width: clamp(80px, 12vw, 130px); cursor: pointer; } .xgc svg { width: 100%; height: auto; display: block; }
+.xgc:not(.done) { filter: saturate(.8); }
+.xkorder { display: flex; gap: clamp(6px, 1.4vw, 14px); justify-content: center; flex-wrap: wrap; }
+.xkslot { width: clamp(96px, 13vw, 140px); aspect-ratio: 1; border-radius: 20px; background: var(--panel); box-shadow: var(--sink); position: relative; display: flex; align-items: center; justify-content: center; }
+.xkslot b { position: absolute; top: 4px; left: 10px; font-weight: 400; color: var(--soft); font-size: 20px; }
+.xkslot.glow { box-shadow: 0 0 0 5px var(--sun); }
+.xkcard { width: clamp(90px, 12vw, 130px); aspect-ratio: 1; border-radius: 18px; background: var(--bg); box-shadow: var(--lift); padding: 8px; box-sizing: border-box; touch-action: none; cursor: grab; position: relative; z-index: 10; }
+.xkcard svg { width: 100%; height: 100%; display: block; }
+/* 5 聖誕襪 */
+.xsockq { display: flex; align-items: center; gap: 18px; }
+.xqbtn { font-size: 46px; width: 84px; height: 84px; border-radius: 50%; border: none; background: var(--panel); box-shadow: var(--lift); cursor: pointer; }
+.xbasket { min-width: 180px; min-height: 76px; border-radius: 0 0 40px 40px; background: #C9A27A; box-shadow: inset 0 6px 0 #B08A5A; display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 44px; padding: 4px 12px; }
+.xmantle { display: flex; gap: clamp(6px, 1.4vw, 16px); justify-content: center; flex-wrap: wrap; padding: 18px 14px 6px; border-top: 16px solid #B08A5A; border-radius: 10px; }
+.xsk { width: clamp(96px, 13vw, 150px); border: none; background: none; padding: 0; cursor: pointer; position: relative; }
+.xsk svg { width: 100%; height: auto; display: block; position: relative; z-index: 1; }
+.xsk .xin { position: absolute; left: 50%; top: 10%; transform: translate(-50%, 0) scale(.6); font-size: clamp(44px, 6.6vw, 72px); opacity: 0; transition: transform .35s ease, opacity .25s; z-index: 0; }
+.xsk.peek .xin { opacity: 1; transform: translate(-50%, -48%) scale(.8); }
+.xsk.open .xin { opacity: 1; transform: translate(-50%, -82%) scale(1); z-index: 2; }
+.xsk.got { opacity: .45; } .xsk.got .xin { opacity: 0; }
+/* 6 雪花對稱畫 */
+.xsnowbox { flex: none; width: min(60vh, 74vw, 600px); height: min(60vh, 74vw, 600px); border-radius: 50%; background: radial-gradient(circle, #5E7790, #3F566C); box-shadow: var(--lift); overflow: hidden; touch-action: none; }
+.xsnowbox.mirror { border-radius: 26px; background: #FFF9EE; width: min(60vh, 70vw, 560px); height: min(60vh, 70vw, 560px); }
+.xsnowbox canvas { display: block; touch-action: none; }
+.xsnowbox.spin { animation: xspin 3s ease-in-out; } @keyframes xspin { to { transform: rotate(120deg) scale(.94); } }
+.xsnowbox.flap { animation: xflap .7s ease-in-out 3; } @keyframes xflap { 50% { transform: scaleX(.86); } }
+.xcols { display: flex; gap: 12px; }
+.xcol { width: 64px; height: 64px; border-radius: 50%; border: 4px solid var(--panel); box-shadow: var(--lift); cursor: pointer; }
+.xcol.on { border-color: var(--wood); }
+.act.xclr { min-width: 84px; min-height: 72px; font-size: 34px; }
+/* 7 鈴鐺音樂 */
+.xjb { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.xjnotes { font-size: min(3.6vw, 4.4vh, 34px); max-width: min(94vw, 980px); gap: 4px; } .xjnotes i { opacity: .28; } .xjnotes i.on { opacity: 1; } .xjnotes i.now { opacity: .7; transform: scale(1.3); }
+.xjbells .bell { width: clamp(84px, 14vw, 140px); }
+.bell.next svg { filter: drop-shadow(0 0 14px rgba(227, 192, 78, .95)); animation: hop .9s ease infinite; }
+.rhdots i.w { width: 64px; border-radius: 17px; }
+.xhl { display: flex; flex-direction: column; align-items: center; gap: 4px; } .xhl small { font-size: 26px; }
+.xhl .sbell { width: 52%; } .xhl .bbell { width: 86%; } .xhl svg { width: 100%; height: auto; display: block; }
+.qopt.xhlo { width: min(24vw, 30vh, 210px); }
+/* 8 單字卡 */
+.xwcards { width: min(100%, 980px); }
+.lcard .svgem, .qopt .svgem { width: 1em; height: 1em; }
+.lcard svg, .qopt > svg, .ncard > svg { width: 1em; height: 1em; }
+@media (max-height: 520px) and (orientation: landscape) {
+  .xmgrid { gap: 10px; width: min(100%, 720px); } .xmtile { font-size: 15px; aspect-ratio: auto; height: calc((100dvh - 110px) / 2); gap: 4px; } .xmtile .pic { font-size: min(40px, 12vh); }
+  /* 手機橫放：聖誕樹、雪花畫把托盤放右邊 */
+  #play:has(.xtree), #play:has(.xsnowbox) { display: grid; grid-template-columns: minmax(0, 1fr) min(34vw, 250px); grid-template-rows: minmax(0, 1fr); gap: 10px; }
+  #play:has(.xtree) .board, #play:has(.xsnowbox) .board { grid-column: 1; grid-row: 1; min-height: 0; }
+  #play:has(.xtree) .tray2, #play:has(.xsnowbox) .tray2 { grid-column: 2; grid-row: 1; flex-wrap: wrap; align-content: center; justify-content: center; overflow-y: auto; align-self: center; max-height: 100%; }
+  #play:has(.xtree) .tray2 { flex-direction: column; flex-wrap: nowrap; } #play:has(.xtree) .tray2 .item.orn { width: 50px; height: 50px; } .xtpool { display: grid; grid-template-columns: repeat(4, 50px); gap: 4px; flex: none; }
+  .xtree { height: calc(100dvh - 140px); } .xtrow { gap: 12px; }
+  .xsnowbox, .xsnowbox.mirror { width: min(calc(100dvh - 140px), 56vw); height: min(calc(100dvh - 140px), 56vw); } .xcols { flex-wrap: wrap; justify-content: center; }
+  .xtree { height: min(58vh, 300px); } .item.orn { width: 66px; height: 66px; } .xtneed i { width: 40px; height: 40px; } .xtneed b { font-size: 40px; } .xtcard { padding: 8px 12px; gap: 6px; }
+  .act.xok { min-width: 70px; min-height: 60px; font-size: 30px; }
+  .xhouse { width: min(14vw, 26vh); } .item.giftit { width: 82px; height: 82px; }
+  .xdslot { height: min(40vh, 200px); width: min(13vw, 110px); } .xdeer { width: calc(min(11vw, 90px) * var(--s, 1)); } #play:has(.xdrow) .tray2 { min-height: 0; }
+  .xsheet { height: min(48vh, 240px); } .xkneed { font-size: 48px; padding: 8px 12px; } .xkneed b { font-size: 40px; }
+  .xsk { width: min(10vw, 17vh); } .xbasket { min-height: 50px; font-size: 30px; } .xqbtn { width: 64px; height: 64px; font-size: 34px; }
+ .xcol { width: 48px; height: 48px; }
+  .xjbells .bell { width: min(12vw, 24vh); }
+  .qmain .listen.bigpic { font-size: min(64px, 17vh); padding: 4px 16px; } .rhdrum.xsleigh { font-size: 15vh; } .xjb { gap: 8px; }
+}
 </style>
 
 <div class="app" id="app">
@@ -1087,10 +1231,13 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   // 家長設定不再提供「用裝置語音」，之前選了的改回錄好的聲音（沒有錄音的句子程式仍會自動用裝置語音補）
   if (settings.rec === 'off' || settings.enRec === 'off') { if (settings.rec === 'off') settings.rec = 'A'; if (settings.enRec === 'off') settings.enRec = 'K'; saveSettings(); }
   const saveSession = () => save('wt_session', session);
+  // 12 月是聖誕節（網址加 ?xmas=1 可以在其他月份測試）
+  const xmasOn = () => !settings.xmasOff && (new Date().getMonth() === 11 || /[?&]xmas=1/.test(location.search));
   const applyNight = () => {
     if (settings.nightAuto) { const h = new Date().getHours(); settings.night = h >= 18 || h < 7; }
     document.documentElement.classList.toggle('night', !!settings.night);
     document.documentElement.classList.toggle('calm', !!settings.calm);
+    document.documentElement.classList.toggle('xmas', xmasOn());
     // 安靜模式：所有動畫放慢（0.6 倍速）、音效變小聲（見 ding / playFx）
     if (!window.__calmHook) { window.__calmHook = 1; document.addEventListener('animationstart', (e) => { if (!settings.calm || !e.target.getAnimations) return; try { e.target.getAnimations().forEach(a => { a.playbackRate = .6; }); } catch {} }, true); }
   };
@@ -1151,6 +1298,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   const say = (text, en) => {
     if (!settings.sound) return;
     const parts = Array.isArray(text) ? text : [text];
+    if (window.__sayHook) window.__sayHook(parts, en);
     const dir = recDir();
     // zhv：只有某些聲音錄好的句子（例如新遊戲先錄姐姐 C）
     const zf = (p) => clips.zh[p] || ((clips.zhv || {})[settings.rec] || {})[p];
@@ -1404,6 +1552,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     { id: 'dress', name: '看天氣穿衣服', pic: '🧥', ready: true },
     { id: 'rhythm', name: '唱歌律動', pic: '🥁', ready: true },
     { id: 'taigi', name: '台語小教室', pic: '<span class="txtpic">台</span>', ready: true },
+    { id: 'xmas', name: '聖誕節', pic: '🎄', ready: true },
   ];
   // 選單預設只放 10 格（蒙特梭利：環境裡的教具少量、定期輪替）；家長設定可以打開其他的
   const DEFAULT_TILES = ['animals', 'colors', 'shapes', 'count', 'tidy', 'dots', 'learn', 'sound', 'shadow', 'help'];
@@ -1413,7 +1562,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   const rotateTiles = (force) => {
     if (!settings.tileRotate && !force) return;
     if (!force && settings.tileWeek === weekNo()) return;
-    const log = load('wt_log', {}), ids = GAMES.map(g => g.id).filter(id => id !== 'safe');
+    const log = load('wt_log', {}), ids = GAMES.map(g => g.id).filter(id => id !== 'safe' && id !== 'xmas');
     const keep = settings.tiles.filter(id => ids.includes(id)).sort((a, b) => ((log[b] || {}).p || 0) - ((log[a] || {}).p || 0)).slice(0, 5);
     const rest = ids.filter(id => !keep.includes(id)).sort((a, b) => ((log[a] || {}).last || 0) - ((log[b] || {}).last || 0) || Math.random() - .5);
     settings.tiles = [...keep, ...rest.slice(0, 10 - keep.length)];
@@ -1425,9 +1574,12 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   let menuTaps = [];
   const renderMenu = () => {
     tilesBox.innerHTML = '';
-    GAMES.filter(g => settings.tiles.includes(g.id)).forEach((g, gi) => {
+    // 12 月：「聖誕節」自動放在第一格（家長設定可以關掉）
+    const list = GAMES.filter(g => settings.tiles.includes(g.id) && (g.id !== 'xmas' || !xmasOn()));
+    if (xmasOn()) list.unshift(GAMES.find(g => g.id === 'xmas'));
+    list.forEach((g, gi) => {
       const b = document.createElement('button');
-      b.className = 'tile' + (g.ready ? '' : ' locked'); b.style.setProperty('--tint', TINTS[GAMES.indexOf(g) % TINTS.length]);
+      b.className = 'tile' + (g.ready ? '' : ' locked') + (g.id === 'xmas' ? ' xmasTile' : ''); b.style.setProperty('--tint', TINTS[GAMES.indexOf(g) % TINTS.length]);
       b.dataset.g = g.id;
       b.innerHTML = `<span class="pic">${g.pic}</span><span>${g.name}</span>`;
       let armed = false, armedAt = 0, armTimer;
@@ -1441,7 +1593,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
           armed = true; armedAt = now; b.classList.add('armed'); say(g.name); clearTimeout(armTimer); armTimer = setTimeout(disarm, 4000); return;
         }
         if (now - armedAt < 450 || menuTaps.length > 3) return;
-        disarm(); logStart(g.id); ({ animals: startAnimals, colors: startColors, shapes: startShapes, count: startCount, tidy: startTidy, dots: startDots, learn: startLearn, sound: startSound, size: startSize, shadow: startShadow, sort: startSort, help: startHelp, puzzle: startPuzzle, weather: startWeather, half: startHalf, net: startNet, clock: startClock, abc: startAbc, kana: startKana, zhuyin: startZhuyin, mul: startMul, add: startAdd, princess: startPrincess, fruit: startFruit, keys: startKeys, safe: startSafe, world: startWorld, sandp: startSandp, spindle: startSpindle, grow: startGrow, memory: startMemory, pattern: startPattern, feel: startFeel, maze: startMaze, map: startMap, place: startPlace, bells: startBells, beads: startBeads, sleep: startBed, book: startBook, share: startShare, plant: startPlant, body: startBody, dress: startDress, rhythm: startRhythm, taigi: startTaigi })[g.id]();
+        disarm(); logStart(g.id); ({ animals: startAnimals, colors: startColors, shapes: startShapes, count: startCount, tidy: startTidy, dots: startDots, learn: startLearn, sound: startSound, size: startSize, shadow: startShadow, sort: startSort, help: startHelp, puzzle: startPuzzle, weather: startWeather, half: startHalf, net: startNet, clock: startClock, abc: startAbc, kana: startKana, zhuyin: startZhuyin, mul: startMul, add: startAdd, princess: startPrincess, fruit: startFruit, keys: startKeys, safe: startSafe, world: startWorld, sandp: startSandp, spindle: startSpindle, grow: startGrow, memory: startMemory, pattern: startPattern, feel: startFeel, maze: startMaze, map: startMap, place: startPlace, bells: startBells, beads: startBeads, sleep: startBed, book: startBook, share: startShare, plant: startPlant, body: startBody, dress: startDress, rhythm: startRhythm, taigi: startTaigi, xmas: startXmas })[g.id]();
       });
       const disarm = () => { armed = false; b.classList.remove('armed'); clearTimeout(armTimer); };
       b.addEventListener('disarm', disarm);
@@ -2208,6 +2360,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     tray.innerHTML = `<div class="done-row"><button class="round-btn" id="again2" aria-label="再玩一次">🔁</button><button class="round-btn" id="toMenu2" aria-label="回選單">🏠</button></div>`;
     $('again2').addEventListener('click', () => { if (!maybeRest()) again(); });
     $('toMenu2').addEventListener('click', () => { goMenu(false); maybeRest(); });
+    xmHubBtn();
     maybeRest();
   };
   const nudge = (el) => { el.classList.remove('hint-me'); void el.offsetWidth; el.classList.add('hint-me'); };
@@ -3029,6 +3182,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   const zFile = (p) => { const dir = recDir(), f = clips.zh[p] || ((clips.zhv || {})[settings.rec] || {})[p]; return dir && f ? dir + f : null; };
   const sayLang = (parts) => {
     if (!settings.sound) return;
+    if (window.__sayHook) window.__sayHook(parts.filter(p => p[1] === 'zh-TW').map(p => p[0]), (parts.find(p => p[1].startsWith('en')) || [])[0]);
     const files = parts.map(([t, lang, opt]) => { const f = lang === 'zh-TW' ? zFile(t) : lang.startsWith('en') ? enFile(t) : null; return f || (opt ? '' : null); });
     if (files.every(f => f !== null) && files.some(Boolean)) { try { speechSynthesis.cancel(); } catch {} playSeq(files.filter(Boolean)); return; }
     parts = parts.filter(p => !p[2]);
@@ -5866,9 +6020,78 @@ body:has(#bed:not([hidden])) { background: #12161F; }
 海浪輕輕地搖，好像在唱搖籃曲。
 閉上眼睛，慢慢吸氣，慢慢吐氣。
 晚安，小朋友，做一個藍藍的海洋夢。
+#xmdeer|小麋鹿的聖誕夜|🦌|節日
+@🌨️
+冬天到了，北方的森林下起了白白的雪。
+雪花一片一片，輕輕地落在樹上。
+森林裡住著一隻小麋鹿，名字叫做豆豆。
+豆豆的脖子上，掛著一個小小的鈴鐺。
+@🎄
+今天是聖誕夜，大家都在準備過節。
+松鼠在樹上掛了一顆小松果。
+兔子在門口放了一串紅紅的果子。
+貓頭鷹點了一盞小小的燈。
+豆豆看著大家，心裡暖暖的。
+@🎅
+這時候，雪地上傳來叮叮噹噹的聲音。
+原來是聖誕老公公的雪橇來了。
+聖誕老公公笑著說：豆豆，你好。
+今天晚上，你願意幫我送禮物嗎？
+豆豆點點頭，說：我願意。
+@🛷
+豆豆站在其他麋鹿哥哥姊姊的後面。
+大家排得整整齊齊，一隻接著一隻。
+聖誕老公公輕輕地說：準備好了嗎？
+一、二、三，雪橇慢慢地飛起來了。
+@🌙
+天上有圓圓的月亮，還有好多星星。
+下面的房子，屋頂都是白白的。
+有的窗戶亮著黃黃的燈光。
+有的小朋友，已經睡著了。
+豆豆好小聲地說：噓，我們要輕輕的。
+@🏠
+雪橇停在第一間房子的屋頂上。
+這間房子住著一隻小熊。
+聖誕老公公放了一條暖暖的圍巾。
+小熊抱著枕頭，睡得好香。
+@🏡
+雪橇又停在第二間房子。
+這裡住著兔子姊妹，她們一起睡在小床上。
+聖誕老公公放了兩雙一樣的手套。
+一雙給姊姊，一雙給妹妹。
+@🌫️
+雪越下越大，天空變得白茫茫的。
+麋鹿哥哥說：我看不清楚路了。
+豆豆想了一想，抬起頭來。
+他想起媽媽說過，最亮的那顆星星，會告訴我們方向。
+豆豆搖搖鈴鐺說：大家聽我的鈴鐺聲，跟著我走吧。
+@✨
+大家跟著叮叮的鈴鐺聲，慢慢往前飛。
+一間，兩間，三間，禮物都送到了。
+聖誕老公公摸摸豆豆的頭。
+他說：謝謝你，你是很棒的小幫手。
+豆豆不好意思地笑了。
+@🎁
+最後，雪橇回到了森林。
+豆豆的家門口，也有一個小小的禮物。
+打開一看，是一條軟軟的紅色圍巾。
+卡片上寫著：給勇敢又溫柔的豆豆。
+@🔥
+豆豆圍上圍巾，好暖和喔。
+媽媽在火爐旁邊，幫他蓋好被子。
+外面的雪，還在輕輕地下。
+森林好安靜，好安靜。
+@🌟
+豆豆閉上眼睛，小鈴鐺也安靜下來了。
+他想著今天幫忙送禮物的事情。
+心裡覺得好開心，好溫暖。
+小麋鹿豆豆，睡著了。
+@🌙
+聖誕快樂，晚安，小麋鹿。
+聖誕快樂，晚安，小朋友。
 `;
   const BEDS = []; { let cur = null, sc = null; for (const raw of BED_SRC.split('\n')) { const ln = raw.trim(); if (!ln) continue; if (ln[0] === '#') { const [id, t, icon, cat] = ln.slice(1).split('|'); cur = { id, t, icon, cat, sc: [] }; BEDS.push(cur); } else if (ln[0] === '@') { sc = { p: ln.slice(1), l: [] }; cur.sc.push(sc); } else sc.l.push(ln); } }
-  const BED_CATS = ['全部', '動物', '自然', '交通', '生活', '童話', '公主'];
+  const BED_CATS = ['全部', '動物', '自然', '交通', '生活', '童話', '公主', '節日'];
   // 用錄音的時候，只列出整個故事都錄好的（避免一個故事裡混兩種聲音）；一個都沒有就全列
   const bedReady = () => { if (!recDir()) return BEDS; const r = BEDS.filter(st => st.sc.every(c => c.l.every(zFile))); return r.length ? r : BEDS; };
   let bedCat = '全部', bedTok = 0, bedPlayed = 0, bedPaused = false;
@@ -6375,6 +6598,567 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   const startBells = () => { modeGame(BELLS); if (!settings.sound) $('board').insertAdjacentHTML('afterbegin', '<div class="kbhello" style="font-size:22px">🔇 音感鐘要開聲音才聽得到（家長設定）</div>'); };
 
 
+  // ================= 2026-12 聖誕節（8 款小遊戲＋聖誕村選單）=================
+  // 12 月時「聖誕節」會自動出現在選單第一格，主畫面下雪（家長設定可以關掉）。難度以 4–5 歲為準（一樣是看不見的自動調整）
+  const XMG = [
+    { id: 'xtree', name: '裝飾聖誕樹', pic: '🎄' },
+    { id: 'xgift', name: '送禮物', pic: '🎁' },
+    { id: 'xdeer', name: '麋鹿排排站', pic: '🦌' },
+    { id: 'xcookie', name: '薑餅人烘焙', pic: '<svg viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true"><path d="M50 8a15 15 0 0 1 9 27h17a8 8 0 0 1 0 16H65l8 32a8 8 0 0 1-15 5L50 68l-8 20a8 8 0 0 1-15-5l8-32H24a8 8 0 0 1 0-16h17A15 15 0 0 1 50 8z" fill="#C08552"/><circle cx="44" cy="21" r="2.6" fill="#4A3426"/><circle cx="56" cy="21" r="2.6" fill="#4A3426"/><path d="M44 28q6 4 12 0" stroke="#FFF6EA" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="50" cy="44" r="3" fill="#D9776B"/><circle cx="50" cy="55" r="3" fill="#86AE7E"/></svg>' },
+    { id: 'xsock', name: '聖誕襪找一找', pic: '🧦' },
+    { id: 'xsnow', name: '雪花對稱畫', pic: '❄️' },
+    { id: 'xbell', name: '聖誕鈴鐺音樂', pic: '🔔' },
+    { id: 'xword', name: '聖誕單字卡', pic: '⛄' },
+  ];
+  const XM_IDS = XMG.map(g => g.id);
+  const xmTok = { n: 0 };
+  // 聖誕村：8 個大圖示，點一下聽名字，再點一下進去（跟主選單一樣）
+  const startXmas = () => {
+    const board = $('board'), tray = $('tray2');
+    board.className = 'board qz xmhub'; tray.innerHTML = '';
+    board.innerHTML = `<div class="stage"><div class="xmgrid">${XMG.map(g => `<button class="tile xmtile" data-g="${g.id}" aria-label="${g.name}"><span class="pic">${g.pic}</span><span>${g.name}</span></button>`).join('')}</div></div>`;
+    show('play'); roundActive = false;
+    let armed = null, armedAt = 0, taps = [];
+    board.querySelectorAll('.xmtile').forEach(b => b.addEventListener('click', () => {
+      const g = XMG.find(x => x.id === b.dataset.g), now = performance.now();
+      taps = taps.filter(t => now - t < 1500); taps.push(now);
+      if (armed !== b) { board.querySelectorAll('.armed').forEach(x => x.classList.remove('armed')); armed = b; armedAt = now; b.classList.add('armed'); say(g.name); return; }
+      if (now - armedAt < 450 || taps.length > 3) return;
+      b.classList.remove('armed'); armed = null; logStart(g.id); XM_START[g.id]();
+    }));
+    say('聖誕節快到了，想玩什麼呢？');
+  };
+  // 聖誕節小遊戲結束時，除了「再玩一次」「回選單」，再多一個「回聖誕村」
+  const xmHubBtn = () => {
+    if (!XM_IDS.includes(curGame)) return;
+    const row = $('tray2').querySelector('.done-row'); if (!row || row.querySelector('.xmback')) return;
+    const b = document.createElement('button'); b.className = 'round-btn xmback'; b.setAttribute('aria-label', '回聖誕村'); b.textContent = '🎄';
+    b.addEventListener('click', () => { if (!maybeRest()) { logStart('xmas'); startXmas(); } });
+    row.insertBefore(b, row.lastChild);
+  };
+  const xn = (n) => n <= 10 ? LI[n] : cnNum(n);
+  const progDots = (n, i) => `<div class="prog" aria-hidden="true">${Array.from({ length: n }, (_, k) => `<i${k < i ? ' class="on"' : ''}></i>`).join('')}</div>`;
+
+  // ---------- 共用圖：彩球、星星、拐杖糖、薑餅人、麋鹿、房子、襪子 ----------
+  const XC = [['紅色', 'Red', '#D2665A'], ['藍色', 'Blue', '#5F86BD'], ['黃色', 'Yellow', '#E3C04E'], ['綠色', 'Green', '#6FA06A'], ['紫色', 'Purple', '#9A7DB8'], ['粉紅色', 'Pink', '#E7A1B2'], ['橘色', 'Orange', '#E3904A']];
+  const ornSVG = (c) => `<svg viewBox="0 0 100 110" aria-hidden="true"><path d="M50 2v10" stroke="#9A8C78" stroke-width="4"/><rect x="40" y="10" width="20" height="12" rx="3" fill="#C9B48A"/><circle cx="50" cy="62" r="40" fill="${c}"/><path d="M14 56q36 14 72 0" stroke="#fff" stroke-width="4" fill="none" opacity=".35"/><ellipse cx="36" cy="46" rx="9" ry="13" fill="#fff" opacity=".32"/></svg>`;
+  const starSVG = (c = '#E3C04E') => `<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,6 62,38 96,38 68,58 79,92 50,72 21,92 32,58 4,38 38,38" fill="${c}" stroke="#C9A64A" stroke-width="3" stroke-linejoin="round"/></svg>`;
+  const caneSVG = '<svg viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true"><path d="M62 92V36a16 16 0 0 0-32 0v6" stroke="#F4EFE6" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M62 92V36a16 16 0 0 0-32 0v6" stroke="#D2665A" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="9 9"/></svg>';
+  const gingerSVG = (deco = true, c = '#C08552') => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8a15 15 0 0 1 9 27h17a8 8 0 0 1 0 16H65l8 32a8 8 0 0 1-15 5L50 68l-8 20a8 8 0 0 1-15-5l8-32H24a8 8 0 0 1 0-16h17A15 15 0 0 1 50 8z" fill="${c}"/>${deco ? '<circle cx="44" cy="21" r="2.6" fill="#4A3426"/><circle cx="56" cy="21" r="2.6" fill="#4A3426"/><path d="M44 28q6 4 12 0" stroke="#FFF6EA" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="50" cy="44" r="3.2" fill="#D9776B"/><circle cx="50" cy="55" r="3.2" fill="#86AE7E"/><path d="M20 39q4 4 8 0M72 39q4 4 8 0M30 82q4-4 8 0M62 82q4-4 8 0" stroke="#FFF6EA" stroke-width="2.4" fill="none" stroke-linecap="round"/>' : ''}</svg>`;
+  const wreathSVG = '<svg viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true"><circle cx="50" cy="50" r="32" stroke="#6FA06A" stroke-width="16" fill="none"/><circle cx="50" cy="50" r="32" stroke="#86B27E" stroke-width="6" fill="none" stroke-dasharray="4 10"/><circle cx="30" cy="30" r="5" fill="#D2665A"/><circle cx="74" cy="40" r="5" fill="#D2665A"/><circle cx="62" cy="78" r="5" fill="#D2665A"/><path d="M50 74l-12 10 4-14zM50 74l12 10-4-14z" fill="#D2665A"/><circle cx="50" cy="74" r="5" fill="#B9534A"/></svg>';
+  const hatSVG = '<svg viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true"><path d="M18 76C24 40 42 18 70 20c6 10 8 24 10 56z" fill="#D2665A"/><rect x="12" y="70" width="76" height="16" rx="8" fill="#F4EFE6"/><circle cx="72" cy="20" r="10" fill="#F4EFE6"/></svg>';
+  const chimneySVG = '<svg viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true"><path d="M8 92 50 50l42 42z" fill="#9A7050"/><rect x="58" y="20" width="22" height="56" fill="#B86B55"/><path d="M58 32h22M58 46h22M58 60h22M69 20v12M64 32v14M74 46v14" stroke="#E8D9C8" stroke-width="2"/><rect x="54" y="14" width="30" height="10" rx="3" fill="#F4EFE6"/><circle cx="76" cy="8" r="4" fill="#DCD6CC"/><circle cx="84" cy="3" r="3" fill="#E6E1D8"/></svg>';
+  const XM_EMOJI = { cane: caneSVG, ginger: `<span class="svgem">${gingerSVG()}</span>`, orn: `<span class="svgem">${ornSVG('#D2665A')}</span>`, wreath: wreathSVG, hat: hatSVG, chimney: chimneySVG };
+
+  // ---------- 1. 裝飾聖誕樹：照顏色掛、照數量掛、自由裝飾 ----------
+  // 樹上的位置（百分比，從上到下）
+  const TREE_SPOTS = [[50, 30], [41, 44], [59, 44], [32, 58], [50, 58], [68, 58], [26, 72], [43, 72], [60, 72], [77, 72], [33, 85], [50, 85], [67, 85]];
+  const treeBox = (spots, cls = '') => `<div class="xtree ${cls}"><svg class="xtbg" viewBox="0 0 300 340" aria-hidden="true"><rect x="132" y="296" width="36" height="36" rx="4" fill="#9A7050"/><path d="M150 40 60 150h40L40 240h50L20 310h260l-70-70h50l-60-90h40z" fill="#6E9E6A"/><path d="M150 40 60 150h40L40 240h50L20 310h130z" fill="#79A874"/><path d="M90 150q60 22 120 0M70 240q80 26 160 0" stroke="#5E8C5A" stroke-width="5" fill="none"/></svg><div class="xtstar">${starSVG('#D8D2C4')}</div>${spots.map(([x, y], k) => `<div class="xspot" data-s="${k}" style="left:${x}%;top:${y}%"></div>`).join('')}</div>`;
+  const treeStar = (stage) => { const s = stage.querySelector('.xtstar'); if (s) { s.innerHTML = starSVG(); s.classList.add('lit'); } };
+  const XTREE = { modes: [['color', '🎨 照顏色'], ['count', '🔢 數一數'], ['free', '✨ 自由裝飾']], run: {
+    // 照顏色：樹上淡淡的圈圈是什麼顏色，就掛什麼顏色的彩球
+    color: (stage, tray, again) => {
+      const L = lvOf('xtree'), n = [4, 5, 7, 9][L - 1], nc = [2, 3, 4, 5][L - 1];
+      const cols = shuffle(XC.filter(c => c[0] !== '綠色')).slice(0, nc), spots = shuffle(TREE_SPOTS).slice(0, n);
+      const need = spots.map((_, k) => cols[k % nc]);
+      stage.innerHTML = treeBox(spots, 'col');
+      const els = [...stage.querySelectorAll('.xspot')];
+      els.forEach((el, k) => { el.style.setProperty('--c', need[k][2]); el.classList.add('ring'); });
+      const targets = els.map((el, k) => ({ el, k: need[k][0], single: true }));
+      dragMatch(targets, need.map(([name, en, c]) => ({ k: name, name, en, pic: ornSVG(c), cls: 'item orn' })), { margin: 40, own: true,
+        put: (t, g) => { g.el.innerHTML = t.pic; g.el.classList.add('done'); sayName(t.name, t.en, `${t.name}的彩球`); },
+        onDone: () => { treeStar(stage); ding(990); say('聖誕樹掛滿了彩球，好漂亮'); later(() => finishFree(again), 1200); } });
+      say('看看樹上的圈圈是什麼顏色，掛上一樣顏色的彩球');
+    },
+    // 數一數：照卡片上的數字掛彩球；4 級要掛兩種顏色。掛好按星星；點樹上的彩球可以拿下來
+    count: (stage, tray, again) => {
+      const L = lvOf('xtree'), [lo, hi] = [[2, 4], [3, 6], [5, 8], [2, 5]][L - 1];
+      const two = L === 4, c1 = XC[0], c2 = XC[1], a = lo + rnd(hi - lo + 1), b = two ? lo + rnd(hi - lo + 1) : 0;
+      const spots = TREE_SPOTS;
+      stage.innerHTML = `<div class="xtrow"><div class="xtcard">${two ? `<span class="xtneed"><i>${ornSVG(c1[2])}</i><b>${a}</b></span><span class="xtneed"><i>${ornSVG(c2[2])}</i><b>${b}</b></span>` : `<span class="xtneed"><i>${ornSVG(c1[2])}</i><b>${a}</b></span>`}</div>${treeBox(spots)}</div>`;
+      const els = [...stage.querySelectorAll('.xspot')], card = stage.querySelector('.xtcard');
+      const ask = () => say(two ? `掛上${LI[a]}顆紅色的彩球，還有${LI[b]}顆藍色的彩球` : `樹上要掛${LI[a]}顆紅色的彩球`);
+      card.addEventListener('click', ask);
+      const pool = shuffle([...Array(a + (two ? 1 : 2)).fill(c1), ...(two ? Array(b + 1).fill(c2) : [])]);
+      tray.innerHTML = `<div class="xtpool">${pool.map(c => `<div class="item orn" data-c="${c[0]}">${ornSVG(c[2])}</div>`).join('')}</div><button class="act xok" aria-label="好了">⭐</button>`;
+      const pbox = tray.querySelector('.xtpool');
+      const onTree = (name) => els.filter(e => e.dataset.c === name).length;
+      const hookTree = (el) => el.addEventListener('click', () => {
+        if (!el.dataset.c) return; const c = XC.find(x => x[0] === el.dataset.c);
+        const it = document.createElement('div'); it.className = 'item orn'; it.dataset.c = c[0]; it.innerHTML = ornSVG(c[2]); pbox.appendChild(it); arm(it);
+        el.innerHTML = ''; delete el.dataset.c; el.classList.remove('done'); ding(500); say(`拿下來一顆，現在有${xn(onTree(c[0]))}顆`);
+      });
+      const arm = (it) => dragify(it, (x, y) => {
+        const s = hitAt(els.filter(e => !e.dataset.c), x, y, 36); if (!s) return false;
+        s.dataset.c = it.dataset.c; s.innerHTML = it.innerHTML; s.classList.add('done'); it.remove(); ding(820);
+        const n = onTree(s.dataset.c); say(`${xn(n)}顆`); return true;
+      }, () => say(it.dataset.c === c1[0] ? '紅色的彩球' : '藍色的彩球'));
+      els.forEach(hookTree); pbox.querySelectorAll('.item').forEach(arm);
+      let wrong = 0;
+      tray.querySelector('.xok').addEventListener('click', () => {
+        const na = onTree(c1[0]), nb = onTree(c2[0]);
+        if (na === a && (!two || nb === b)) {
+          if (!wrong) lvOk(); treeStar(stage); ding(990); tray.innerHTML = '';
+          say(two ? `${LI[a]}顆紅色，${LI[b]}顆藍色，數得好準` : `${LI[a]}顆紅色的彩球，數得好準`); later(() => finishFree(again), 2600); return;
+        }
+        wrong++; oops(undefined, two ? `${a}紅${b}藍` : `${a}顆`);
+        const bad = na !== a ? [na, a, '紅色'] : [nb, b, '藍色'];
+        say([`${bad[2]}的現在有${xn(bad[0])}顆`, `要${xn(bad[1])}顆`]);
+        if (bad[0] > bad[1]) later(() => say('太多了，點一下樹上的彩球可以拿下來'), 2600);
+      });
+      roundActive = true; ask();
+    },
+    // 自由裝飾：拖什麼都可以，放在樹上哪裡都可以；按星星完成
+    free: (stage, tray, again) => {
+      roundActive = false;
+      stage.innerHTML = treeBox([]);
+      const tree = stage.querySelector('.xtree');
+      const kinds = [...XC.slice(0, 4).map(c => ['orn', ornSVG(c[2]), c[0] + '的彩球']), ['star', starSVG(), '星星'], ['cane', caneSVG, '拐杖糖'], ['bell', bellSVG('#E3C04E'), '鈴鐺'], ['ginger', gingerSVG(), '薑餅人']];
+      tray.innerHTML = `<div class="xtpool">${kinds.map(([k, svg, nm], i) => `<div class="item orn" data-i="${i}" aria-label="${nm}">${svg}</div>`).join('')}</div><button class="act xok" aria-label="好了">⭐</button>`;
+      let put = 0;
+      tray.querySelectorAll('.xtpool .item').forEach(it => dragify(it, (x, y) => {
+        const r = tree.getBoundingClientRect(); if (x < r.left || x > r.right || y < r.top || y > r.bottom || put >= 40) return false;
+        const d = document.createElement('div'); d.className = 'xdeco pop'; d.innerHTML = kinds[+it.dataset.i][1];
+        d.style.left = ((x - r.left) / r.width * 100) + '%'; d.style.top = ((y - r.top) / r.height * 100) + '%';
+        d.addEventListener('click', () => { d.remove(); put--; ding(500); });
+        tree.appendChild(d); put++; ding(700 + rnd(300)); return false;
+      }, () => say(kinds[+it.dataset.i][2])));
+      tray.querySelector('.xok').addEventListener('click', () => {
+        if (put < 3) return say('再多掛幾個裝飾吧');
+        logDone(); treeStar(stage); ding(990); tray.innerHTML = ''; say('這是你自己裝飾的聖誕樹，好漂亮'); later(() => finishFree(again), 2400);
+      });
+      say('把喜歡的裝飾拖到樹上，點一下可以拿下來，好了就按星星');
+    },
+  } };
+
+  // ---------- 2. 聖誕老公公送禮物：照數量、照形狀、送到第幾間 ----------
+  const houseSVG = (k, door) => `<svg viewBox="0 0 120 130" aria-hidden="true"><path d="M8 58 60 12l52 46z" fill="${['#B86B55', '#7E9CC0', '#9A7DB8', '#86AA82', '#C9A27A', '#D9776B'][k % 6]}"/><path d="M6 58 60 10l54 48" stroke="#F4F1EA" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="82" y="18" width="14" height="24" fill="#9A7050"/><rect x="80" y="14" width="18" height="7" rx="3" fill="#F4F1EA"/><rect x="16" y="56" width="88" height="70" rx="4" fill="#EFE4D2"/><rect x="28" y="70" width="18" height="18" rx="2" fill="#E9D6A0"/><rect x="74" y="70" width="18" height="18" rx="2" fill="#E9D6A0"/><rect x="44" y="84" width="32" height="42" rx="3" fill="#A77B55"/>${door || ''}</svg>`;
+  const giftSVG = (k) => `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="38" width="76" height="56" rx="6" fill="${['#D2665A', '#5F86BD', '#6FA06A', '#9A7DB8', '#E3904A'][k % 5]}"/><rect x="6" y="28" width="88" height="18" rx="5" fill="${['#B9534A', '#4D72A8', '#5C8C58', '#85699F', '#CC7B38'][k % 5]}"/><rect x="44" y="28" width="12" height="66" fill="#F4EFE6"/><path d="M50 28c-10-18-30-14-22-2 4 4 14 3 22 2zM50 28c10-18 30-14 22-2-4 4-14 3-22 2z" fill="#F4EFE6"/></svg>`;
+  // 點點排得像骰子／十格框，比較好數
+  const DOTPOS = { 1: [[50, 50]], 2: [[30, 30], [70, 70]], 3: [[25, 25], [50, 50], [75, 75]], 4: [[30, 30], [70, 30], [30, 70], [70, 70]], 5: [[28, 28], [72, 28], [50, 50], [28, 72], [72, 72]], 6: [[30, 24], [70, 24], [30, 50], [70, 50], [30, 76], [70, 76]] };
+  const dotTag = (n) => { const pos = DOTPOS[n] || Array.from({ length: n }, (_, k) => [14 + (k % 5) * 18, k < 5 ? 34 : 66]); return `<svg class="tag" viewBox="0 0 100 100" aria-hidden="true"><rect x="2" y="2" width="96" height="96" rx="16" fill="#FFF9EE" stroke="#C9B48A" stroke-width="3"/>${pos.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${n > 6 ? 7 : 9}" fill="#D2665A"/>`).join('')}</svg>`; };
+  const doorNum = (n) => `<text x="60" y="116" text-anchor="middle" font-size="26" fill="#FFF6EA" font-family="sans-serif">${n}</text>`;
+  const doorShape = (sh) => `<g transform="translate(47 88) scale(.26)" fill="#FFF6EA">${sh.svg}</g>`;
+  const shapeTag = (sh) => `<svg class="tag" viewBox="0 0 100 100" aria-hidden="true"><rect x="2" y="2" width="96" height="96" rx="16" fill="#FFF9EE" stroke="#C9B48A" stroke-width="3"/><g transform="translate(18 18) scale(.64)" fill="#A77B55">${sh.svg}</g></svg>`;
+  const XSH = (names) => names.map(n => SHAPES.find(s => s.name === n));
+  const XGIFT = { modes: [['num', '🔢 數點點'], ['shape', '🔷 看形狀'], ['ord', '🏠 第幾間']], run: {
+    num: (stage, tray, again) => {
+      const L = lvOf('xgift'), n = [3, 3, 4, 5][L - 1], top = [3, 5, 8, 10][L - 1];
+      const nums = shuffle(Array.from({ length: top }, (_, k) => k + 1)).slice(0, n);
+      stage.innerHTML = `<div class="xhouses">${nums.map((v, k) => `<div class="xhouse" data-k="${v}">${houseSVG(k, doorNum(v))}<div class="in"></div></div>`).join('')}</div>`;
+      const targets = [...stage.querySelectorAll('.xhouse')].map(el => ({ el, k: String(el.dataset.k), single: true }));
+      dragMatch(targets, nums.map((v, k) => ({ k: String(v), name: `${LI[v]}個點點`, en: NUM_EN[v], pic: `<div class="gift">${giftSVG(k)}${dotTag(v)}</div>`, cls: 'item giftit' })), { margin: 30,
+        put: (t, g) => { g.el.querySelector('.in').innerHTML = '🎁'; g.el.classList.add('done'); say(`${LI[+t.k]}個點點，送到${cnNum(+t.k)}號的家`); },
+        onDone: () => { say('每一家都收到禮物了，聖誕快樂'); finishFree(again); } });
+      roundActive = true; say('數一數禮物上的點點，送到一樣數字的家');
+    },
+    shape: (stage, tray, again) => {
+      const L = lvOf('xgift'), n = [3, 4, 5, 5][L - 1];
+      const pool = L >= 4 ? XSH(['圓形', '橢圓形', '正方形', '菱形', '長方形', '星形', '六邊形', '五邊形']) : XSH(['圓形', '三角形', '正方形', '星形', '心形', '長方形']);
+      let shs = shuffle(pool).slice(0, n);
+      if (L >= 4) { const pairs = [['圓形', '橢圓形'], ['正方形', '菱形'], ['五邊形', '六邊形']]; const p = pairs[rnd(3)]; shs = shuffle([...XSH(p), ...shuffle(pool.filter(s => !p.includes(s.name))).slice(0, n - 2)]); }
+      stage.innerHTML = `<div class="xhouses">${shs.map((s, k) => `<div class="xhouse" data-k="${s.name}">${houseSVG(k + 2, doorShape(s))}<div class="in"></div></div>`).join('')}</div>`;
+      const targets = [...stage.querySelectorAll('.xhouse')].map(el => ({ el, k: el.dataset.k, single: true }));
+      dragMatch(targets, shs.map((s, k) => ({ k: s.name, name: s.name, en: s.en, pic: `<div class="gift">${giftSVG(k + 1)}${shapeTag(s)}</div>`, cls: 'item giftit' })), { margin: 30,
+        put: (t, g) => { g.el.querySelector('.in').innerHTML = '🎁'; g.el.classList.add('done'); sayName(t.name, t.en, `${t.name}的禮物，送到${t.name}的家`); },
+        onDone: () => { say('每一家都收到禮物了，聖誕快樂'); finishFree(again); } });
+      roundActive = true; say('看看禮物上的形狀，送到門上一樣形狀的家');
+    },
+    // 第幾間：從聖誕老公公那邊（左邊）開始數
+    ord: (stage, tray, again) => quizRun(stage, tray, 3, () => {
+      const L = lvOf('xgift'), n = [3, 4, 5, 6][L - 1], t = 1 + rnd(n);
+      return {
+        name: `第${cnNum(t)}間`,
+        html: `<div class="xord"><span class="xsanta">🎅</span><span class="xarrow">➜</span><div class="gift big">${giftSVG(t)}</div><b class="xordn">${t}</b></div>`,
+        opts: Array.from({ length: n }, (_, k) => `<div class="xhouse sm">${houseSVG(k, '')}</div>`), ok: t - 1, cls: 'xho',
+        ask: () => say(`從聖誕老公公這邊開始數，把禮物送到第${cnNum(t)}間房子`),
+        right: (st) => { st.querySelector('.gift.big').classList.add('fly'); say(`第${cnNum(t)}間，送到了`); },
+      };
+    }, again),
+  } };
+
+  // ---------- 3. 麋鹿排排站：從小排到大、從矮排到高（像蒙特梭利粉紅塔） ----------
+  const deerSVG = (leg = 30) => {
+    const H = 90 + leg, by = 52;
+    return `<svg viewBox="0 0 120 ${H}" aria-hidden="true"><path d="M78 14l-6-12M78 14l8-10M78 14l-12-6M92 14l4-12M92 14l12-6M92 14l-2-12" stroke="#8A6A4A" stroke-width="4" stroke-linecap="round"/><rect x="26" y="${by + 12}" width="9" height="${leg + 18}" rx="4" fill="#9A7050"/><rect x="40" y="${by + 12}" width="9" height="${leg + 18}" rx="4" fill="#8A6244"/><rect x="72" y="${by + 12}" width="9" height="${leg + 18}" rx="4" fill="#9A7050"/><rect x="86" y="${by + 12}" width="9" height="${leg + 18}" rx="4" fill="#8A6244"/><ellipse cx="60" cy="${by + 14}" rx="42" ry="20" fill="#B08560"/><ellipse cx="58" cy="${by + 20}" rx="26" ry="9" fill="#D9BF9C"/><path d="M78 ${by + 2}l8-30" stroke="#B08560" stroke-width="16" stroke-linecap="round"/><ellipse cx="88" cy="24" rx="15" ry="12" fill="#B08560"/><ellipse cx="100" cy="28" rx="8" ry="6" fill="#C79A72"/><circle cx="106" cy="27" r="4.5" fill="#4A3426"/><circle cx="88" cy="20" r="2.6" fill="#3E2E22"/><ellipse cx="76" cy="16" rx="6" ry="3.5" fill="#9A7050" transform="rotate(-30 76 16)"/><path d="M18 ${by + 8}q-8-4-6-12" stroke="#B08560" stroke-width="6" stroke-linecap="round" fill="none"/>${Array.from({ length: 4 }, (_, k) => `<rect x="${[26, 40, 72, 86][k]}" y="${H - 8}" width="9" height="8" rx="2" fill="#5A4130"/>`).join('')}</svg>`;
+  };
+  const XDEER = { modes: [['size', '🦌 小到大'], ['tall', '📏 矮到高']], run: Object.fromEntries(['size', 'tall'].map(m => [m, (stage, tray, again) => {
+    const L = lvOf('xdeer'), n = [3, 4, 5, 6][L - 1], rev = L >= 3 && Math.random() < .4;
+    // 大小：整隻放大；高矮：腳和身體一樣寬，只有腳變長。4 級的差距比較小，要看仔細
+    const vals = Array.from({ length: n }, (_, k) => k);
+    const scale = (k) => m === 'size' ? (L >= 4 ? .56 + k * .088 : .45 + k * (.55 / (n - 1))) : 1;
+    const leg = (k) => m === 'tall' ? (L >= 4 ? 8 + k * 12 : 4 + k * (64 / (n - 1))) : 30;
+    const want = rev ? [...vals].reverse() : vals;
+    stage.innerHTML = `<div class="xdrow ${m}">${vals.map((_, i) => `<div class="xdslot"><b>${i + 1}</b></div>`).join('')}</div>`;
+    const slots = [...stage.querySelectorAll('.xdslot')];
+    tray.innerHTML = '';
+    const check = () => {
+      if (slots.some(s => !s.querySelector('.xdeer'))) return;
+      const got = slots.map(s => +s.querySelector('.xdeer').dataset.k);
+      if (got.every((k, i) => k === want[i])) {
+        slots.forEach((s, i) => later(() => { s.classList.add('glow'); ding(600 + i * 70); }, i * 300)); lvOk(); lvOk();
+        later(() => { stage.querySelector('.xdrow').classList.add('go'); say(m === 'size' ? (rev ? '從大排到小，排好了，麋鹿們出發囉' : '從小排到大，排好了，麋鹿們出發囉') : (rev ? '從高排到矮，排好了，麋鹿們出發囉' : '從矮排到高，排好了，麋鹿們出發囉')); }, n * 300 + 300);
+        later(() => finishFree(again), n * 300 + 3200); return;
+      }
+      oops(m === 'size' ? '比一比大小，再排排看' : '比一比高矮，再排排看', m === 'size' ? '大小' : '高矮');
+      slots.forEach((s, i) => { const b = s.querySelector('.xdeer'); if (+b.dataset.k !== want[i]) later(() => tray.appendChild(b), 700); });
+    };
+    for (const k of shuffle(vals)) {
+      const d = document.createElement('div'); d.className = 'xdeer'; d.dataset.k = k; d.style.setProperty('--s', scale(k)); d.innerHTML = deerSVG(leg(k)); tray.appendChild(d);
+      d.style.setProperty('--h', (90 + leg(k)) / 120);
+      dragify(d, (x, y) => {
+        const s = hitAt(slots, x, y, 30); if (!s) return false;
+        const old = s.querySelector('.xdeer'); if (old && old !== d) tray.appendChild(old);
+        s.appendChild(d); ding(560 + k * 60); later(check, 300); return true;
+      }, () => say('麋鹿'));
+    }
+    roundActive = true;
+    say(m === 'size' ? (rev ? '把最大的麋鹿放在第一個，一隻比一隻小' : '把最小的麋鹿放在第一個，一隻比一隻大') : (rev ? '把最高的麋鹿放在第一個，一隻比一隻矮' : '把最矮的麋鹿放在第一個，一隻比一隻高'));
+  }])) };
+
+  // ---------- 4. 薑餅人烘焙：揉、擀、壓模型、烤、裝飾、數一數；或把步驟排順序 ----------
+  const KSTEP = [['揉麵團', '<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="66" rx="38" ry="22" fill="#E3C69B"/><ellipse cx="44" cy="58" rx="14" ry="6" fill="#F0DDBB"/><path d="M20 30q8-10 18 0M62 26q8-10 18 0" stroke="#E8B9A0" stroke-width="10" stroke-linecap="round" fill="none"/></svg>'],
+    ['擀平', '<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="74" rx="44" ry="12" fill="#E3C69B"/><rect x="12" y="38" width="76" height="20" rx="10" fill="#C9A27A"/><rect x="2" y="44" width="12" height="8" rx="4" fill="#9A7050"/><rect x="86" y="44" width="12" height="8" rx="4" fill="#9A7050"/></svg>'],
+    ['壓模型', `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="4" y="60" width="92" height="30" rx="8" fill="#E3C69B"/><g transform="translate(26 6) scale(.48)"><path d="M50 8a15 15 0 0 1 9 27h17a8 8 0 0 1 0 16H65l8 32a8 8 0 0 1-15 5L50 68l-8 20a8 8 0 0 1-15-5l8-32H24a8 8 0 0 1 0-16h17A15 15 0 0 1 50 8z" fill="none" stroke="#9AA3AB" stroke-width="8"/></g></svg>`],
+    ['放進烤箱', '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="12" width="84" height="80" rx="10" fill="#B9AE9C"/><rect x="16" y="30" width="68" height="52" rx="6" fill="#5A4E44"/><rect x="22" y="36" width="56" height="40" rx="4" fill="#E8A75A" opacity=".55"/><circle cx="24" cy="21" r="4" fill="#5A4E44"/><circle cx="38" cy="21" r="4" fill="#5A4E44"/><rect x="60" y="18" width="24" height="6" rx="3" fill="#5A4E44"/></svg>'],
+    ['裝飾', `<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(4 14) scale(.8)">${gingerSVG().replace(/<\/?svg[^>]*>/g, '')}</g><path d="M74 8l16 16-30 30-16 4 4-16z" fill="#F4EFE6" stroke="#B9AE9C" stroke-width="3"/></svg>`],
+    ['一起吃', '<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="74" rx="44" ry="14" fill="#F4EFE6" stroke="#C9B48A" stroke-width="3"/><g transform="translate(14 22) scale(.4)"><path d="M50 8a15 15 0 0 1 9 27h17a8 8 0 0 1 0 16H65l8 32a8 8 0 0 1-15 5L50 68l-8 20a8 8 0 0 1-15-5l8-32H24a8 8 0 0 1 0-16h17A15 15 0 0 1 50 8z" fill="#C08552"/></g><g transform="translate(48 22) scale(.4)"><path d="M50 8a15 15 0 0 1 9 27h17a8 8 0 0 1 0 16H65l8 32a8 8 0 0 1-15 5L50 68l-8 20a8 8 0 0 1-15-5l8-32H24a8 8 0 0 1 0-16h17A15 15 0 0 1 50 8z" fill="#C08552"/></g><rect x="70" y="4" width="20" height="26" rx="4" fill="#F4EFE6" stroke="#9AA3AB" stroke-width="3"/></svg>']];
+  const XCOOKIE = { modes: [['bake', '🍪 一起做'], ['order', '🔢 排順序']], run: {
+    bake: (stage, tray, again) => {
+      const L = lvOf('xcookie'), [lo, hi] = [[2, 3], [3, 5], [4, 7], [6, 9]][L - 1], N = lo + rnd(hi - lo + 1), g = gen;
+      let step = 0; const steps = 6;
+      const frame = (html, ttl) => { stage.innerHTML = `<div class="xkbox">${html}</div>${progDots(steps, step)}`; tray.innerHTML = ''; };
+      const next = () => { if (g !== gen) return; step++; ding(880); [knead, roll, cut, bake, deco, count][step]?.(); };
+      // 1 揉麵團：點 5 下
+      const knead = () => {
+        frame('<button class="xdough" aria-label="麵團"><svg viewBox="0 0 100 70" aria-hidden="true"><ellipse cx="50" cy="40" rx="42" ry="26" fill="#E3C69B"/><ellipse cx="40" cy="30" rx="14" ry="6" fill="#F0DDBB"/></svg></button>');
+        const d = stage.querySelector('.xdough'); let n = 0;
+        d.addEventListener('click', () => { if (n >= 5) return; n++; d.classList.remove('squish'); void d.offsetWidth; d.classList.add('squish'); ding(420 + n * 40); if (n === 5) { say('麵團揉好了，軟軟的'); later(next, 2000); } });
+        say('我們來做薑餅人，先揉一揉麵團，點五下');
+      };
+      // 2 擀平：拿擀麵棍左右推
+      const roll = () => {
+        frame('<div class="xrollbox"><div class="xflat"></div><div class="xpin" aria-label="擀麵棍"></div></div>');
+        const pin = stage.querySelector('.xpin'), flat = stage.querySelector('.xflat'); let dist = 0, lx = null, done = false, id = null;
+        pin.addEventListener('pointerdown', (e) => { id = e.pointerId; lx = e.clientX; try { pin.setPointerCapture(id); } catch {} });
+        pin.addEventListener('pointermove', (e) => {
+          if (e.pointerId !== id || lx === null || done) return; const dx = e.clientX - lx; lx = e.clientX; dist += Math.abs(dx);
+          const box = pin.parentElement.getBoundingClientRect(), x = Math.max(0, Math.min(box.width - pin.offsetWidth, pin.offsetLeft + dx)); pin.style.left = x + 'px';
+          const p = Math.min(1, dist / (box.width * 2.2)); flat.style.setProperty('--p', p);
+          if (p >= 1) { done = true; say('擀得平平的'); later(next, 1800); }
+        });
+        const up = () => { id = null; lx = null; }; pin.addEventListener('pointerup', up); pin.addEventListener('pointercancel', up);
+        say('拿著擀麵棍，左右推一推，把麵團擀平');
+      };
+      // 3 壓模型：壓出 N 個，點已經壓好的可以拿掉，好了按勾勾
+      const cut = () => {
+        frame(`<div class="xsheet" aria-label="麵皮"></div><div class="xkneed"><span class="svgem">${gingerSVG(false)}</span><b>${N}</b></div>`);
+        const sh = stage.querySelector('.xsheet'); let wrong = 0;
+        const cnt = () => sh.querySelectorAll('.xg').length;
+        const ask = () => say(`用模型壓出${LI[N]}個薑餅人`);
+        stage.querySelector('.xkneed').addEventListener('click', ask);
+        sh.addEventListener('click', (e) => {
+          if (e.target.closest('.xg')) { e.target.closest('.xg').remove(); ding(480); say(`拿掉一個，現在有${xn(cnt())}個`); return; }
+          if (cnt() >= 12) return;
+          const r = sh.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100;
+          const c = document.createElement('div'); c.className = 'xg pop'; c.innerHTML = gingerSVG(false, '#D8B183');
+          c.style.left = Math.max(8, Math.min(92, x)) + '%'; c.style.top = Math.max(14, Math.min(86, y)) + '%'; sh.appendChild(c);
+          ding(560 + cnt() * 30); say(cnNum(cnt()));
+        });
+        tray.innerHTML = '<button class="act xok" aria-label="好了">✔️</button>';
+        tray.querySelector('.xok').addEventListener('click', () => {
+          const k = cnt();
+          if (k === N) { if (!wrong) lvOk(); say(`${LI[N]}個薑餅人，剛剛好`); tray.innerHTML = ''; later(next, 2400); return; }
+          wrong++; oops(undefined, `壓${N}個`);
+          say([`現在有${xn(k)}個`, `要${xn(N)}個`, k < N ? '再壓幾個' : '太多了，點一下可以拿掉']);
+        });
+        ask();
+      };
+      // 4 放進烤箱：把烤盤拖進烤箱，數三、二、一
+      const bake = () => {
+        frame(`<div class="xovenrow"><div class="xpan" aria-label="烤盤">${Array.from({ length: N }, () => `<i>${gingerSVG(false, '#D8B183')}</i>`).join('')}</div><div class="xoven">${KSTEP[3][1]}</div></div>`);
+        const pan = stage.querySelector('.xpan'), oven = stage.querySelector('.xoven');
+        dragify(pan, (x, y) => {
+          if (!hitAt([oven], x, y, 40)) return false;
+          oven.classList.add('on'); pan.style.visibility = 'hidden'; ding(700);
+          say('烤箱好熱，不要碰喔，我們一起數'); [3, 2, 1].forEach((v, k) => later(() => { ding(500 + k * 100); say(cnNum(v)); }, 2600 + k * 1100));
+          later(() => { ding(1200); say('叮，烤好了，香香的'); }, 6100); later(next, 8200); return true;
+        });
+        say('把烤盤拖進烤箱裡');
+      };
+      // 5 裝飾：點每一個薑餅人，畫上眼睛和釦子
+      const deco = () => {
+        frame(`<div class="xplate">${Array.from({ length: N }, (_, k) => `<button class="xgc" data-k="${k}" aria-label="薑餅人">${gingerSVG(false)}</button>`).join('')}</div>`);
+        let left = N;
+        stage.querySelectorAll('.xgc').forEach(b => b.addEventListener('click', () => {
+          if (b.classList.contains('done')) return; b.classList.add('done', 'pop'); b.innerHTML = gingerSVG(true); ding(700 + (N - left) * 40);
+          if (--left === 0) { say('每一個都好可愛'); later(next, 2200); } else if (left === N - 1) say('畫上眼睛和釦子');
+        }));
+        say('點一下薑餅人，幫他畫上眼睛和釦子');
+      };
+      // 6 數一數：烤了幾個？
+      const count = () => {
+        frame(`<div class="xplate">${Array.from({ length: N }, () => `<span class="xgc done">${gingerSVG(true)}</span>`).join('')}</div>`);
+        const opts = numOpts(N, [N + 1, N - 1, N + 2, N - 2]); let wrong = 0;
+        tray.innerHTML = opts.map(v => `<button class="qopt txt" data-v="${v}">${v}</button>`).join('');
+        tray.querySelectorAll('.qopt').forEach(b => b.addEventListener('click', () => {
+          if (+b.dataset.v === N) { b.classList.add('right'); if (!wrong) lvOk(); ding(990); tray.innerHTML = ''; say(`我們烤了${LI[N]}個薑餅人，可以跟家人一起分享`); later(() => finishFree(again), 3000); return; }
+          wrong++; b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); oops('一個一個數數看', `數${N}個`);
+        }));
+        say('數一數，我們烤了幾個薑餅人？');
+      };
+      roundActive = true; knead();
+    },
+    order: (stage, tray, again) => {
+      const L = lvOf('xcookie'), n = [3, 4, 5, 6][L - 1];
+      const idx = n === 6 ? [0, 1, 2, 3, 4, 5] : [0, ...shuffle([1, 2, 3, 4]).slice(0, n - 2).sort(), 5];
+      stage.innerHTML = `<div class="xkorder">${idx.map((_, i) => `<div class="xkslot"><b>${i + 1}</b></div>`).join('')}</div>`;
+      const slots = [...stage.querySelectorAll('.xkslot')]; tray.innerHTML = '';
+      const check = () => {
+        if (slots.some(s => !s.querySelector('.xkcard'))) return;
+        const got = slots.map(s => +s.querySelector('.xkcard').dataset.k);
+        if (got.every((k, i) => k === idx[i])) {
+          slots.forEach((s, i) => later(() => { s.classList.add('glow'); ding(600 + i * 80); say(KSTEP[idx[i]][0]); }, i * 1200)); lvOk(); lvOk();
+          later(() => { say('順序都對了，薑餅人做好了'); finishFree(again); }, n * 1200 + 600); return;
+        }
+        oops('想一想先做什麼，再排排看', '烘焙順序');
+        slots.forEach((s, i) => { const b = s.querySelector('.xkcard'); if (+b.dataset.k !== idx[i]) later(() => tray.appendChild(b), 700); });
+      };
+      for (const k of shuffle(idx)) {
+        const c = document.createElement('div'); c.className = 'xkcard'; c.dataset.k = k; c.innerHTML = KSTEP[k][1]; c.setAttribute('aria-label', KSTEP[k][0]); tray.appendChild(c);
+        dragify(c, (x, y) => {
+          const s = hitAt(slots, x, y, 30); if (!s) return false;
+          const old = s.querySelector('.xkcard'); if (old && old !== c) tray.appendChild(old);
+          s.appendChild(c); ding(700); later(check, 300); return true;
+        }, () => say(KSTEP[k][0]));
+      }
+      roundActive = true; say('做薑餅人要先做什麼？點一下聽聽看，照順序排好');
+    },
+  } };
+
+  // ---------- 5. 聖誕襪找一找：聽姐姐說要找什麼，再打開襪子 ----------
+  // tags：叫＝會叫的動物 吃＝可以吃的 玩＝玩具 穿＝穿在身上的 紅＝紅色的 圓＝圓圓的 飛＝會飛的 響＝會發出聲音的東西
+  const SOCK_ITEMS = [['小狗', '🐶', '叫'], ['小貓', '🐱', '叫'], ['小羊', '🐑', '叫'], ['小雞', '🐥', '叫'], ['小鳥', '🐦', '叫飛'], ['小豬', '🐷', '叫'], ['青蛙', '🐸', '叫'],
+    ['蘋果', '🍎', '吃紅圓'], ['橘子', '🍊', '吃圓'], ['香蕉', '🍌', '吃'], ['草莓', '🍓', '吃紅'], ['餅乾', '🍪', '吃圓'], ['糖果', '🍬', '吃'], ['櫻桃', '🍒', '吃紅圓'], ['番茄', '🍅', '吃紅圓'],
+    ['球', '⚽', '玩圓'], ['小熊玩偶', '🧸', '玩'], ['小汽車', '🚗', '玩紅'], ['風箏', '🪁', '玩飛'], ['積木', '🧱', '玩紅'], ['氣球', '🎈', '玩紅圓飛'],
+    ['手套', '🧤', '穿'], ['圍巾', '🧣', '穿紅'], ['帽子', '🧢', '穿'], ['襪子', '🧦', '穿'],
+    ['鈴鐺', '🔔', '響'], ['鼓', '🥁', '玩響'], ['喇叭', '🎺', '響'], ['蝴蝶', '🦋', '飛'], ['蜜蜂', '🐝', '飛']]
+    .map(([name, pic, tags]) => ({ name, pic, tags }));
+  const SOCK_Q = [['會叫的動物', '叫'], ['可以吃的東西', '吃'], ['玩具', '玩'], ['穿戴在身上的', '穿'], ['紅色的東西', '紅'], ['圓圓的東西', '圓'], ['會飛的', '飛']];
+  const SOCK_Q2 = [['紅色又可以吃的', '吃紅'], ['圓圓的玩具', '玩圓'], ['會飛的玩具', '玩飛'], ['圓圓又可以吃的', '吃圓'], ['紅色的玩具', '玩紅']];
+  const sockSVG = (k) => { const c = ['#D2665A', '#6FA06A', '#5F86BD', '#9A7DB8', '#E3904A', '#B86B55', '#7E9CC0', '#D9776B'][k % 8]; return `<svg viewBox="0 0 100 130" aria-hidden="true"><path d="M26 22h44v58c0 6 4 10 10 14l10 7c8 6 6 22-8 22-6 0-10-2-16-6L34 96c-6-4-8-10-8-16z" fill="${c}"/><path d="M26 74h44M26 58h44" stroke="#fff" stroke-width="6" opacity=".3"/><rect x="20" y="6" width="56" height="22" rx="6" fill="#F4EFE6"/></svg>`; };
+  const XSOCK = { modes: [['q', '']], run: { q: (stage, tray, again) => {
+    const L = lvOf('xsock'), N = 3; let qi = 0;
+    const one = () => {
+      const n = [4, 5, 6, 8][L - 1], m = [2, 2, 3, 3][L - 1], peek = L <= 2;
+      const [qname, need] = L >= 4 && qi > 0 ? SOCK_Q2[rnd(SOCK_Q2.length)] : SOCK_Q[rnd(SOCK_Q.length)];
+      const isOk = (it) => [...need].every(t => it.tags.includes(t));
+      const yes = shuffle(SOCK_ITEMS.filter(isOk)).slice(0, m), no = shuffle(SOCK_ITEMS.filter(it => !isOk(it))).slice(0, n - yes.length);
+      const items = shuffle([...yes, ...no]); let left = yes.length, wrong = 0;
+      stage.innerHTML = `<div class="xsockq"><button class="xqbtn" aria-label="再聽一次">👂</button><div class="xbasket" aria-label="籃子"></div></div><div class="xmantle">${items.map((it, k) => `<button class="xsk${peek ? ' peek' : ''}" data-k="${k}" aria-label="聖誕襪"><span class="xin">${it.pic}</span>${sockSVG(k)}</button>`).join('')}</div>${progDots(N, qi)}`;
+      tray.innerHTML = '';
+      const ask = () => say(['找一找，襪子裡', `哪些是${qname}？`]);
+      stage.querySelector('.xqbtn').addEventListener('click', ask);
+      const seen = new Set();
+      stage.querySelectorAll('.xsk').forEach(b => b.addEventListener('click', () => {
+        const it = items[+b.dataset.k]; if (b.classList.contains('got') || b.classList.contains('open')) return;
+        if (isOk(it)) {
+          b.classList.add('got', 'open'); ding(880); say(`${it.name}，找到了`);
+          const s = document.createElement('span'); s.className = 'pop'; s.textContent = it.pic; stage.querySelector('.xbasket').appendChild(s);
+          if (--left === 0) {
+            if (wrong <= (peek ? 0 : 1)) lvOk(); stage.querySelectorAll('.prog i')[qi].classList.add('on');
+            later(() => say(`${qname}都找到了`), 1400);
+            later(() => { if (++qi < N) one(); else finishFree(again); }, 3600);
+          }
+          return;
+        }
+        // 不是要找的：打開看一下再關起來。看得到的（1–2 級）或已經打開過的，才算放錯
+        if (peek || seen.has(b.dataset.k)) { wrong++; oops(undefined, it.name); }
+        seen.add(b.dataset.k); b.classList.add('open'); say([it.name, '不是這個，放回去']);
+        later(() => b.classList.remove('open'), 1700);
+      }));
+      ask();
+    };
+    roundActive = true; one();
+  } } };
+
+  // ---------- 6. 雪花對稱畫：畫一邊，另一邊自己長出來 ----------
+  const XSNOW = { modes: [['flake', '❄️ 雪花'], ['mirror', '🦋 左右對稱']], run: Object.fromEntries(['flake', 'mirror'].map(m => [m, (stage, tray, again) => {
+    roundActive = false;
+    const COLS = m === 'flake' ? ['#F4F8FB', '#BFD8E6', '#E3D7F0', '#F3E3B8'] : ['#D2665A', '#5F86BD', '#E3C04E', '#6FA06A', '#9A7DB8'];
+    stage.innerHTML = `<div class="xsnowbox ${m}"><canvas class="xcv"></canvas></div>`;
+    const cv = stage.querySelector('canvas'), box = stage.querySelector('.xsnowbox');
+    const bb = box.getBoundingClientRect(), size = Math.round(Math.min(bb.width, bb.height)) || 400, dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = cv.height = size * dpr; cv.style.width = cv.style.height = size + 'px';
+    const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr); ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(8, size / 38);
+    let col = COLS[0], strokes = 0, last = null, id = null;
+    const guide = () => {
+      ctx.save(); ctx.strokeStyle = m === 'flake' ? 'rgba(255,255,255,.18)' : 'rgba(120,100,80,.18)'; ctx.lineWidth = 2; ctx.setLineDash([6, 8]); ctx.beginPath();
+      if (m === 'flake') for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3 - Math.PI / 2; ctx.moveTo(size / 2, size / 2); ctx.lineTo(size / 2 + Math.cos(a) * size / 2, size / 2 + Math.sin(a) * size / 2); }
+      else { ctx.moveTo(size / 2, 6); ctx.lineTo(size / 2, size - 6); }
+      ctx.stroke(); ctx.restore();
+    };
+    guide();
+    const seg = (a, b) => {
+      ctx.strokeStyle = col; ctx.beginPath();
+      const c = size / 2, P = (p) => [p[0] - c, p[1] - c];
+      const [ax, ay] = P(a), [bx, by] = P(b);
+      const copies = m === 'flake' ? 6 : 1;
+      for (let k = 0; k < copies; k++) for (const f of m === 'flake' ? [1, -1] : [1, -1]) {
+        const ang = k * Math.PI / 3, cs = Math.cos(ang), sn = Math.sin(ang);
+        const tr = (x, y) => { x *= f; return [c + x * cs - y * sn, c + x * sn + y * cs]; };
+        const [x1, y1] = tr(ax, ay), [x2, y2] = tr(bx, by); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+      }
+      ctx.stroke();
+    };
+    const pt = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * size, (e.clientY - r.top) / r.height * size]; };
+    cv.addEventListener('pointerdown', (e) => { if (id !== null) return; id = e.pointerId; try { cv.setPointerCapture(id); } catch {} last = pt(e); seg(last, [last[0] + .1, last[1] + .1]); strokes++; });
+    cv.addEventListener('pointermove', (e) => { if (e.pointerId !== id) return; const p = pt(e); seg(last, p); last = p; });
+    const up = (e) => { if (e.pointerId === id) { id = null; last = null; } };
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+    tray.innerHTML = `<div class="xcols">${COLS.map((c, k) => `<button class="xcol${k ? '' : ' on'}" style="background:${c}" data-c="${c}" aria-label="顏色"></button>`).join('')}</div><button class="act plain xclr" aria-label="擦掉">🧽</button><button class="act xok" aria-label="好了">✨</button>`;
+    tray.querySelectorAll('.xcol').forEach(b => b.addEventListener('click', () => { col = b.dataset.c; tray.querySelectorAll('.xcol').forEach(x => x.classList.toggle('on', x === b)); }));
+    tray.querySelector('.xclr').addEventListener('click', () => { ctx.clearRect(0, 0, size, size); guide(); strokes = 0; say('擦乾淨了，重新畫'); });
+    tray.querySelector('.xok').addEventListener('click', () => {
+      if (strokes < 2) return say('再多畫幾筆吧');
+      logDone(); ding(990); box.classList.add(m === 'flake' ? 'spin' : 'flap'); tray.innerHTML = '';
+      say(m === 'flake' ? '好漂亮的雪花，每一邊都一樣' : '左邊和右邊一模一樣，這就是對稱'); later(() => finishFree(again), 3200);
+    });
+    say(m === 'flake' ? '在雪花上畫畫看，畫一筆，六個角都會長出一樣的' : '在一邊畫畫看，另一邊會長出一模一樣的');
+  }])) };
+
+  // ---------- 7. 聖誕鈴鐺音樂：跟著燈彈〈Jingle Bells〉（1857 年，公共領域）、拍節奏、聽高低 ----------
+  // 旋律只用 Do Re Mi Fa So 五個鈴鐺（C 大調）
+  const JB_N = { C: 523, D: 587, E: 659, F: 698, G: 784 }, JB_K = ['C', 'D', 'E', 'F', 'G'], JB_NAME = { C: 'Do', D: 'Re', E: 'Mi', F: 'Fa', G: 'So' }, JB_COL = { C: '#D9776B', D: '#E3904A', E: '#E3C04E', F: '#86AA82', G: '#7E9CC0' };
+  const JB_A = 'EEEEEEEGCDE', JB_B = 'FFFFFEEEEEDDEDG', JB_D = 'FFFFFEEEEGGFDC';
+  const JB_SONG = [JB_A, JB_A + JB_B, JB_A + JB_B + JB_A + JB_D, JB_A + JB_B + JB_A + JB_D];
+  // 每個音的長度（拍）：Jingle bells, jingle bells, jingle all the way…
+  const JB_LEN = { [JB_A]: [1, 1, 2, 1, 1, 2, 1, 1, 1.5, .5, 4], [JB_B]: [1, 1, 1.5, .5, 1, 1, 1, .5, .5, 1, 1, 1, 1, 2, 2], [JB_D]: [1, 1, 1.5, .5, 1, 1, 1, .5, .5, 1, 1, 1, 1, 4] };
+  const jbLens = (s) => { const out = []; let rest = s; for (const p of [JB_A, JB_B, JB_A, JB_D]) { if (rest.startsWith(p)) { out.push(...JB_LEN[p]); rest = rest.slice(p.length); } } return out; };
+  const sleighShake = () => {
+    if (!settings.sound) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume();
+      const t = actx.currentTime + .01, g = actx.createGain(), f = actx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 5200;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(settings.calm ? .12 : .28, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + .28);
+      if (!noiseBuf) { noiseBuf = actx.createBuffer(1, actx.sampleRate, actx.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+      const s = actx.createBufferSource(); s.buffer = noiseBuf; s.connect(f).connect(g).connect(actx.destination); s.start(t); s.stop(t + .3);
+      [2700, 3300, 4100].forEach((fr, k) => { const o = actx.createOscillator(), og = actx.createGain(); o.frequency.value = fr; og.gain.setValueAtTime(.0001, t + k * .02); og.gain.exponentialRampToValueAtTime(.03, t + k * .02 + .005); og.gain.exponentialRampToValueAtTime(.0001, t + k * .02 + .25); o.connect(og).connect(actx.destination); o.start(t + k * .02); o.stop(t + .35); });
+    } catch {}
+  };
+  const XRHY = [[[1, 1], [1, 1, 1], [2, 1]], [[1, 1, 1, 1], [1, 1, 2], [2, 1, 1]], [[.5, .5, 1], [1, .5, .5, 1], [.5, .5, .5, .5, 1]], [[.5, .5, 1, .5, .5, 1], [1, .5, .5, 1, 1], [.5, .5, 1, 1, .5, .5]]];
+  const XBELL = { modes: [['song', '🎵 跟著彈'], ['beat', '🛷 搖鈴節奏'], ['pitch', '👂 高高低低']], run: {
+    song: (stage, tray, again) => {
+      const L = lvOf('xbell'), song = JB_SONG[L - 1], lens = jbLens(song), hide = L >= 4; let i = 0, wrong = 0;
+      stage.innerHTML = `<div class="xjb"><div class="rhstars xjnotes">${[...song].map((k, j) => `<i style="color:${JB_COL[k]}">●</i>`).join('')}</div><div class="bells xjbells">${JB_K.map(k => `<button class="bell" data-k="${k}" aria-label="${JB_NAME[k]}">${bellSVG(JB_COL[k])}<span>${JB_NAME[k]}</span></button>`).join('')}</div></div>`;
+      const notes = [...stage.querySelectorAll('.xjnotes i')], bells = [...stage.querySelectorAll('.xjbells .bell')];
+      let hintT = null;
+      const glow = () => { bells.forEach(b => b.classList.remove('next')); notes.forEach((n, j) => n.classList.toggle('now', j === i)); clearTimeout(hintT); const b = bells.find(x => x.dataset.k === song[i]); if (!b) return; if (hide) hintT = later(() => b.classList.add('next'), 1600); else b.classList.add('next'); };
+      const playAll = () => { let t = 600; [...song].forEach((k, j) => { later(() => { bellRing(JB_N[k]); if (j % 2 === 0) sleighShake(); notes[j].classList.add('on'); }, t); t += lens[j] * 330; }); return t; };
+      bells.forEach(b => b.addEventListener('pointerdown', () => {
+        const k = b.dataset.k; bellRing(JB_N[k]); b.classList.remove('ring'); void b.offsetWidth; b.classList.add('ring');
+        if (i >= song.length) return;
+        if (k !== song[i]) { wrong++; return; }
+        notes[i].classList.add('on'); i++;
+        if (i < song.length) return glow();
+        bells.forEach(x => x.classList.remove('next')); notes.forEach(n => n.classList.remove('now')); if (wrong <= song.length / 6) lvOk(); roundActive = false;
+        later(() => { say('你彈出了聖誕鈴聲，我們一起聽一遍'); notes.forEach(n => n.classList.remove('on')); }, 900);
+        const t = 3600; later(() => { const end = playAll(); later(() => finishFree(again), end + 800); }, t);
+      }));
+      roundActive = true; glow(); say(hide ? '記得聖誕鈴聲怎麼彈嗎？想不起來的時候，鈴鐺會亮起來' : '看哪一個鈴鐺亮起來，就敲那一個');
+    },
+    beat: (stage, tray, again) => {
+      const L = lvOf('xbell'), BEAT = L >= 3 ? 520 : 620; let qi = 0; const N = 3;
+      const one = () => {
+        const pat = XRHY[L - 1][rnd(3)];
+        stage.innerHTML = `<div class="rhbox"><div class="rhdots">${pat.map(v => `<i class="${v < 1 ? 'h' : v > 1 ? 'w' : ''}"></i>`).join('')}</div><button class="rhdrum xsleigh" aria-label="雪橇鈴">🛷</button>${progDots(N, qi)}</div>`;
+        tray.innerHTML = '<button class="act bdnext" aria-label="再聽一次">👂</button>';
+        const dots = [...stage.querySelectorAll('.rhdots i')], drum = stage.querySelector('.xsleigh');
+        let listening = false, taps = [], tmo = null, wrong = 0;
+        const play = () => {
+          listening = false; taps = []; let t = 600; dots.forEach(d => d.classList.remove('on', 'me'));
+          pat.forEach((v, k) => { later(() => { sleighShake(); dots[k].classList.add('on'); drum.classList.remove('hit'); void drum.offsetWidth; drum.classList.add('hit'); }, t); t += v * BEAT; });
+          later(() => { dots.forEach(d => d.classList.remove('on')); listening = true; say('換你搖搖看'); }, t + 300);
+        };
+        const check = () => {
+          listening = false;
+          let ok = taps.length === pat.length;
+          if (ok && L >= 2) { const gaps = taps.slice(1).map((x, k) => x - taps[k]); ok = pat.slice(0, -1).every((v, k) => v < 1 ? gaps[k] < BEAT * .85 : v > 1 ? gaps[k] > BEAT * 1.3 : gaps[k] > BEAT * .6 && gaps[k] < BEAT * 1.6); }
+          if (ok) { ding(990); if (!wrong) lvOk(); stage.querySelectorAll('.prog i')[qi].classList.add('on'); say('一模一樣，搖得好棒'); later(() => { if (++qi >= N) { tray.innerHTML = ''; finishFree(again); } else one(); }, 2400); }
+          else { wrong++; oops(taps.length < pat.length ? '再多搖幾下，我們再聽一次' : taps.length > pat.length ? '搖太多下了，我們再聽一次' : '長的要等一下，短的要快一點，我們再聽一次', '節奏'); later(play, 2600); }
+        };
+        drum.addEventListener('pointerdown', () => {
+          sleighShake(); drum.classList.remove('hit'); void drum.offsetWidth; drum.classList.add('hit');
+          if (!listening) return;
+          taps.push(performance.now()); if (dots[taps.length - 1]) dots[taps.length - 1].classList.add('me');
+          clearTimeout(tmo); tmo = setTimeout(check, BEAT * 2.4);
+        });
+        tray.querySelector('.bdnext').addEventListener('click', play);
+        say('聽一聽雪橇鈴鐺的節奏'); later(play, 1800);
+      };
+      roundActive = true; one();
+    },
+    // 聽兩個聲音：第二個比較高（小鈴鐺）還是比較低（大鈴鐺）？差距越來越小
+    pitch: (stage, tray, again) => quizRun(stage, tray, 3, () => {
+      const L = lvOf('xbell'), ratio = [2, 2, 1.5, 1.26][L - 1], base = L >= 3 ? 440 + rnd(160) : 523, up = Math.random() < .5;
+      const f1 = up ? base : base * ratio, f2 = up ? base * ratio : base;
+      const play = () => { bellRing(f1); later(() => bellRing(f2), 900); };
+      return {
+        name: up ? '比較高' : '比較低',
+        html: `<button class="listen bigpic xpair" aria-label="再聽一次">🔔🔔</button>`,
+        opts: [`<span class="xhl"><span class="sbell">${bellSVG('#7E9CC0')}</span><small>高</small></span>`, `<span class="xhl"><span class="bbell">${bellSVG('#B86B55')}</span><small>低</small></span>`], ok: up ? 0 : 1, cls: 'xhlo',
+        mount: (st) => st.querySelector('.xpair').addEventListener('click', play),
+        ask: (i) => { if (i === 0) { say('聽兩個鈴鐺，第二個聲音比較高，還是比較低？'); later(play, 3400); } else later(play, 400); },
+        right: () => say(up ? '對，第二個比較高，像小小的鈴鐺' : '對，第二個比較低，像大大的鈴鐺'),
+      };
+    }, again),
+  } };
+
+  // ---------- 8. 聖誕單字卡：中文＋英文 ----------
+  const XWORDS = [['聖誕樹', 'Christmas tree', '🎄'], ['聖誕老公公', 'Santa Claus', '🎅'], ['麋鹿', 'Reindeer', '🦌'], ['雪人', 'Snowman', '⛄'], ['禮物', 'Gift', '🎁'], ['星星', 'Star', '⭐'],
+    ['鈴鐺', 'Bell', '🔔'], ['聖誕襪', 'Stocking', '🧦'], ['薑餅人', 'Gingerbread man', 'ginger'], ['雪橇', 'Sleigh', '🛷'], ['雪花', 'Snowflake', '❄️'], ['蠟燭', 'Candle', '🕯️'],
+    ['拐杖糖', 'Candy cane', 'cane'], ['彩球', 'Ornament', 'orn'], ['手套', 'Mittens', '🧤'], ['圍巾', 'Scarf', '🧣'], ['天使', 'Angel', '👼'], ['花圈', 'Wreath', 'wreath'],
+    ['餅乾', 'Cookie', '🍪'], ['熱可可', 'Hot cocoa', '☕'], ['煙囪', 'Chimney', 'chimney'], ['聖誕帽', 'Santa hat', 'hat'], ['蝴蝶結', 'Ribbon', '🎀'], ['下雪', 'Snow', '🌨️']]
+    .map(([zh, en, p]) => ({ zh, en, pic: XM_EMOJI[p] || p }));
+  const XWORD = { modes: [['learn', '📖 認一認'], ['zh', '👂 找一找'], ['en', '🔤 英文']], run: {
+    learn: (stage, tray, again) => {
+      stage.innerHTML = `<div class="cards xwcards">${XWORDS.map((w, k) => `<button class="lcard" data-k="${k}" aria-label="${w.zh}">${w.pic}</button>`).join('')}</div>`;
+      tray.innerHTML = '';
+      const box = stage.querySelector('.xwcards'), seen = new Set();
+      box.querySelectorAll('.lcard').forEach(b => b.addEventListener('click', () => {
+        const w = XWORDS[+b.dataset.k]; b.classList.remove('hop'); void b.offsetWidth; b.classList.add('hop', 'seen'); sayName(w.zh, w.en);
+        seen.add(w.zh); if (seen.size === 8) { lvOk(); later(() => { say('認識了好多聖誕節的東西'); finishFree(again); }, 3400); }
+      }));
+      requestAnimationFrame(() => pageify(box)); roundActive = true; say('點一下，聽聽看它叫什麼');
+    },
+    zh: (stage, tray, again) => quizRun(stage, tray, 3, () => {
+      const L = lvOf('xword'), w = XWORDS[rnd(XWORDS.length)], opts = shuffle([w, ...others(XWORDS, w, [2, 2, 3, 3][L - 1])]);
+      return {
+        name: w.zh, html: `<button class="listen bigpic" aria-label="再聽一次">👂</button>`, opts: opts.map(o => o.pic), ok: opts.indexOf(w),
+        mount: (st) => st.querySelector('.listen').addEventListener('click', () => say(['哪一個是', w.zh])),
+        ask: () => say(['哪一個是', w.zh]),
+        right: (st) => { st.querySelector('.qmain').innerHTML = `<div class="ncard pop">${w.pic}<span class="ncap">${w.zh}　${w.en}</span></div>`; sayName(w.zh, w.en, `對了，是${w.zh}`); },
+      };
+    }, again),
+    // 英文：聽英文找圖（3 級以上選項比較多）
+    en: (stage, tray, again) => quizRun(stage, tray, 3, () => {
+      const L = lvOf('xword'), w = XWORDS[rnd(XWORDS.length)], opts = shuffle([w, ...others(XWORDS, w, [1, 2, 2, 3][L - 1])]);
+      const ask = () => sayLang([['聽一聽，英文的', 'zh-TW'], [w.en, 'en-US'], ['是哪一個？', 'zh-TW']]);
+      return {
+        name: w.en, html: `<button class="listen bigpic" aria-label="再聽一次">🔤</button>`, opts: opts.map(o => o.pic), ok: opts.indexOf(w),
+        mount: (st) => st.querySelector('.listen').addEventListener('click', () => sayLang([[w.en, 'en-US']])),
+        ask, right: (st) => { st.querySelector('.qmain').innerHTML = `<div class="ncard pop">${w.pic}<span class="ncap">${w.en}　${w.zh}</span></div>`; sayName(w.zh, w.en); },
+      };
+    }, again),
+  } };
+  const XM_START = {
+    xtree: () => modeGame(XTREE), xgift: () => modeGame(XGIFT), xdeer: () => modeGame(XDEER), xcookie: () => modeGame(XCOOKIE),
+    xsock: () => modeGame(XSOCK), xsnow: () => modeGame(XSNOW),
+    xbell: () => { modeGame(XBELL); if (!settings.sound) $('board').insertAdjacentHTML('afterbegin', '<div class="kbhello" style="font-size:22px">🔇 鈴鐺音樂要開聲音才聽得到（家長設定）</div>'); },
+    xword: () => modeGame(XWORD),
+  };
+  window.__XM = { XWORDS, SOCK_ITEMS, SOCK_Q, SOCK_Q2, KSTEP, XMG };
+
   // ---------- 12. 打字練習（螢幕大鍵盤＋外接鍵盤） ----------
   const KB_ROWS = { qwerty: ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'], abc: ['ABCDEFGHI', 'JKLMNOPQR', 'STUVWXYZ'] };
   const KB_WORDS = 'CAT,🐈,貓;DOG,🐕,小狗;SUN,☀️,太陽;PIG,🐷,小豬;BUS,🚌,公車;CAR,🚗,車子;BEE,🐝,蜜蜂;COW,🐄,牛;EGG,🥚,蛋;HAT,🎩,帽子;FOX,🦊,狐狸;BED,🛏️,床;CUP,🥤,杯子;KEY,🔑,鑰匙;BAT,🦇,蝙蝠;ANT,🐜,螞蟻;FISH,🐟,魚;BEAR,🐻,熊;CAKE,🍰,蛋糕;BALL,⚽,球;DUCK,🦆,鴨子;FROG,🐸,青蛙;LION,🦁,獅子;MILK,🥛,牛奶;MOON,🌙,月亮;STAR,⭐,星星;TREE,🌳,樹;BOAT,⛵,船;APPLE,🍎,蘋果;TIGER,🐯,老虎;HORSE,🐎,馬;SNAKE,🐍,蛇;TRAIN,🚆,火車;PIZZA,🍕,披薩;ZEBRA,🦓,斑馬;HOUSE,🏠,房子;MOUSE,🐭,老鼠;PANDA,🐼,貓熊'
@@ -6610,7 +7394,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   };
 
   const showLog = () => {
-    const rows = GAMES.map(g => ({ g, r: gameLog[g.id] })).filter(x => x.r && x.r.p).sort((a, b) => b.r.last - a.r.last);
+    const rows = GAMES.concat(XMG).map(g => ({ g, r: gameLog[g.id] })).filter(x => x.r && x.r.p).sort((a, b) => b.r.last - a.r.last);
     const fmt = (t) => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()}`; };
     const never = GAMES.filter(g => settings.tiles.includes(g.id) && !(gameLog[g.id] && gameLog[g.id].p)).map(g => g.name);
     // 最近 7 天：每天玩幾分鐘（長條）、每款的難度與常放錯的東西、給家長的小建議
@@ -6637,9 +7421,9 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     $('lClear').addEventListener('click', () => { for (const k of Object.keys(gameLog)) delete gameLog[k]; for (const k of Object.keys(dayLog)) delete dayLog[k]; save('wt_log', gameLog); save('wt_days', dayLog); showLog(); });
   };
   // 難度設定：每款遊戲「自動」或固定 1–3 級；自動時可以設定最高到第幾級
-  const NO_LV = ['learn', 'princess', 'safe', 'help', 'sleep', 'book', 'plant'];
+  const NO_LV = ['learn', 'princess', 'safe', 'help', 'sleep', 'book', 'plant', 'xmas', 'xsnow'];
   const showLv = () => {
-    const rows = GAMES.filter(g => !NO_LV.includes(g.id)).map(g => {
+    const rows = GAMES.concat(XMG).filter(g => !NO_LV.includes(g.id)).map(g => {
       const fix = settings.lvFix[g.id] || 0, cur = lvOf(g.id), mx = settings.lvMax[g.id] || LV_TOP;
       return `<tr><td>${g.name}</td><td>${[0, 1, 2, 3, 4].map(v => `<button class="pill sm${fix === v ? ' on' : ''}" data-lvg="${g.id}" data-lvv="${v}">${v ? v + ' 級' : `自動（${cur}）`}</button>`).join('')}</td><td>${fix ? '' : [1, 2, 3, 4].map(v => `<button class="pill sm${mx === v ? ' on' : ''}" data-mxg="${g.id}" data-mxv="${v}">${v}</button>`).join('')}</td></tr>`;
     }).join('');
@@ -6667,6 +7451,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
       <div class="row tiles-row"><span>選單顯示</span>${GAMES.map(g => `<button class="pill${settings.tiles.includes(g.id) ? ' on' : ''}" data-tile="${g.id}">${g.name}</button>`).join('')}<small class="hint" style="font-size:14px">建議一次 8–10 格，每一兩週換幾格；「身體小祕密」請家長陪著看</small></div>
       <div class="row"><span>動物叫聲</span><button class="pill${settings.realFx !== false ? ' on' : ''}" data-rfx="1">真實錄音</button><button class="pill${settings.realFx === false ? ' on' : ''}" data-rfx="0">合成音效</button><small class="hint" style="font-size:14px">真實錄音來自 ESC-50 環境聲音資料集（K. J. Piczak，CC BY-NC 3.0，原始錄音來自 Freesound）</small></div>
       <div class="row"><span>睡前故事</span>${[[1, '一晚 1 個'], [2, '一晚 2 個']].map(([v, n]) => `<button class="pill${(settings.bedN || 1) === v ? ' on' : ''}" data-bedn="${v}">${n}</button>`).join('')}<small class="hint" style="font-size:14px">每個約 4–5 分鐘；講完說晚安，畫面變全黑</small></div>
+      <div class="row"><span>聖誕節</span><button class="pill${!settings.xmasOff ? ' on' : ''}" data-xm="0">12 月自動出現、下雪</button><button class="pill${settings.xmasOff ? ' on' : ''}" data-xm="1">不要</button><small class="hint" style="font-size:14px">12 月「聖誕節」會放在選單第一格，主畫面慢慢飄雪；其他月份可以在「選單顯示」打開</small></div>
       <div class="row"><span>選單輪換</span><button class="pill${settings.tileRotate ? ' on' : ''}" data-rot="1">每週自動換一組</button><button class="pill${!settings.tileRotate ? ' on' : ''}" data-rot="0">我自己選</button><button class="act plain" id="pTen">現在換一組 10 格</button><small class="hint" style="font-size:14px">自動換：留下最常玩的 5 款，再換 5 款比較久沒玩的</small></div>
       <div class="row"><button class="act plain" id="pLog">學習紀錄</button></div>
       <div class="row"><span>錄好的聲音</span>${clips.voices.map(v => `<button class="pill${settings.rec === v ? ' on' : ''}" data-rec="${v}">姐姐 ${v}</button>`).join('')}</div>
@@ -6699,6 +7484,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     $('pLog').addEventListener('click', showLog);
     sheet.querySelectorAll('.pill[data-rfx]').forEach(p => p.addEventListener('click', () => { settings.realFx = p.dataset.rfx === '1'; saveSettings(); unlockAudio(); playFx('woof'); openPanel(); }));
     sheet.querySelectorAll('.pill[data-bedn]').forEach(p => p.addEventListener('click', () => { settings.bedN = +p.dataset.bedn; saveSettings(); openPanel(); }));
+    sheet.querySelectorAll('.pill[data-xm]').forEach(p => p.addEventListener('click', () => { settings.xmasOff = p.dataset.xm === '1'; saveSettings(); applyNight(); xmasScene(); renderMenu(); openPanel(); }));
     sheet.querySelectorAll('.pill[data-rot]').forEach(p => p.addEventListener('click', () => { settings.tileRotate = p.dataset.rot === '1'; saveSettings(); openPanel(); }));
     $('pTen').addEventListener('click', () => { rotateTiles(true); renderMenu(); openPanel(); sheet.querySelector('.tiles-row').scrollIntoView({ block: 'center' }); });
     $('pLv').addEventListener('click', showLv);
@@ -6713,6 +7499,20 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     $('pClose').addEventListener('click', close);
   };
 
+  // ---------- 12 月聖誕佈景：開場和選單飄雪、小聖誕樹，開場的好朋友換成聖誕節的 ----------
+  const xmasScene = () => {
+    for (const id of ['start', 'menu']) {
+      const sc = $(id); sc.querySelectorAll('.snow, .xmdeco').forEach(x => x.remove());
+      if (!xmasOn()) continue;
+      const sn = document.createElement('div'); sn.className = 'snow'; sn.setAttribute('aria-hidden', 'true');
+      sn.innerHTML = Array.from({ length: 22 }, (_, k) => `<i style="left:${(k * 41) % 97 + 1}%;--z:${6 + (k * 7) % 9}px;--d:${16 + (k * 5) % 13}s;--dl:${-((k * 3.7) % 24).toFixed(1)}s;--y:${(k * 29) % 80 + 5}%"></i>`).join('');
+      sc.prepend(sn);
+      const d = document.createElement('div'); d.className = 'xmdeco'; d.setAttribute('aria-hidden', 'true'); d.textContent = id === 'start' ? '⛄' : '🎄'; sc.appendChild(d);
+    }
+    const fr = document.querySelector('#start .friends');
+    if (fr) { fr.dataset.orig = fr.dataset.orig || fr.innerHTML; fr.innerHTML = xmasOn() ? '<span>🐰</span><span>🦌</span><span>🎄</span><span>🐻</span><span>🎁</span>' : fr.dataset.orig; }
+  };
+  xmasScene();
   // ---------- 啟動 ----------
   if (inRest()) enterRest(false);
   else if (session && session.restEnd && session.restEnd <= Date.now()) { session = null; saveSession(); show('start'); }
