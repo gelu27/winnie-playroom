@@ -609,7 +609,8 @@ svg.ic { display: inline-block; vertical-align: middle; width: 1.2em; height: 1.
 .halfpic.R { clip-path: inset(-10% -10% -10% 50%); }
 .halfpic.T { clip-path: inset(-10% -10% 50% -10%); }
 .halfpic.B { clip-path: inset(50% -10% -10% -10%); }
-.halfpic.Q { clip-path: inset(-10% 50% 50% -10%); }
+.halfpic.Q0 { clip-path: inset(-10% 50% 50% -10%); } .halfpic.Q1 { clip-path: inset(-10% -10% 50% 50%); }
+.halfpic.Q2 { clip-path: inset(50% 50% -10% -10%); } .halfpic.Q3 { clip-path: inset(50% -10% -10% 50%); }
 /* 4 級的陷阱選項：同一邊的半張，移到另一半的位置 */
 .halfpic.Ls { clip-path: inset(-10% 50% -10% -10%); transform: translateX(50%); }
 .halfpic.Ts { clip-path: inset(-10% -10% 50% -10%); transform: translateY(50%); }
@@ -1069,8 +1070,8 @@ body:has(#bed:not([hidden])) { background: #12161F; }
 .maze .mwhoG { transition: transform .13s linear; pointer-events: none; }
 .maze .mwho { font-size: 72px; }
 .maze .mhalo { fill: #F6E3A8; opacity: .55; }
-.maze .mhint { fill: #E9B85C; opacity: .3; animation: mhint 2.4s ease-in-out infinite; pointer-events: none; }
-@keyframes mhint { 50% { opacity: .7; } }
+.maze .mhint { fill: #E9B85C; opacity: .55; animation: mhint 2.4s ease-in-out 2; pointer-events: none; }
+@keyframes mhint { 0% { opacity: 0; } 50% { opacity: .75; } }
 .maze .mgoal { animation: breatheS 2s ease-in-out infinite; }
 .maze.won .mwho { animation: hop .6s ease 3; transform-box: fill-box; transform-origin: center; }
 .maze.won .mfloor { fill: #F3E6B8; }
@@ -3468,22 +3469,36 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   // 3 級起也會上下切（看上半、找下半）；4 級：只看到一小塊（四分之一）猜是什麼，或在「同一個東西的另一邊」和真正的另一半之間挑
   const HALF_GROUPS = {
     face: [['貓咪','🐱','Cat'],['小熊','🐻','Bear'],['貓熊','🐼','Panda'],['小豬','🐷','Pig'],['青蛙','🐸','Frog'],['獅子','🦁','Lion'],['老虎','🐯','Tiger'],['兔子','🐰','Rabbit'],['無尾熊','🐨','Koala'],['小狗','🐶','Dog'],['狐狸','🦊','Fox'],['猴子','🐵','Monkey'],['倉鼠','🐹','Hamster'],['乳牛','🐮','Cow']],
-    animal: [['蝴蝶','🦋','Butterfly'],['瓢蟲','🐞','Ladybug'],['小雞','🐥','Chick'],['企鵝','🐧','Penguin'],['章魚','🐙','Octopus'],['烏龜','🐢','Turtle'],['螃蟹','🦀','Crab'],['小魚','🐟','Fish'],['鯨魚','🐳','Whale'],['恐龍','🦕','Dinosaur'],['蝸牛','🐌','Snail'],['蜜蜂','🐝','Bee'],['貓頭鷹','🦉','Owl'],['獨角獸','🦄','Unicorn']],
+    animal: [['蝴蝶','🦋','Butterfly'],['瓢蟲','🐞','Ladybug'],['小雞','🐥','Chick'],['企鵝','🐧','Penguin'],['章魚','🐙','Octopus'],['烏龜','🐢','Turtle'],['螃蟹','🦀','Crab'],['小魚','🐟','Fish'],['鯨魚','🐳','Whale'],['恐龍','🦕','Dinosaur'],['蝸牛','🐌','Snail'],['蜜蜂','🐝','Bee'],['貓頭鷹','🦉','Owl']],
     fruit: [['蘋果','🍎','Apple'],['草莓','🍓','Strawberry'],['西瓜','🍉','Watermelon'],['鳳梨','🍍','Pineapple'],['檸檬','🍋','Lemon'],['葡萄','🍇','Grapes'],['橘子','🍊','Orange'],['桃子','🍑','Peach'],['梨子','🍐','Pear'],['香蕉','🍌','Banana'],['櫻桃','🍒','Cherry'],['奇異果','🥝','Kiwi'],['番茄','🍅','Tomato']],
     food: [['漢堡','🍔','Hamburger'],['杯子蛋糕','🧁','Cupcake'],['蛋糕','🍰','Cake'],['冰淇淋','🍦','Ice cream'],['香菇','🍄','Mushroom'],['甜甜圈','🍩','Donut'],['披薩','🍕','Pizza'],['玉米','🌽','Corn'],['紅蘿蔔','🥕','Carrot']],
     vehicle: [['火箭','🚀','Rocket'],['汽車','🚗','Car'],['公車','🚌','Bus'],['帆船','⛵','Sailboat'],['飛機','✈️','Airplane'],['計程車','🚕','Taxi'],['消防車','🚒','Fire truck'],['腳踏車','🚲','Bicycle'],['火車','🚂','Train'],['直升機','🚁','Helicopter'],['救護車','🚑','Ambulance'],['警車','🚓','Police car']],
-    thing: [['花','🌸','Flower'],['房子','🏠','House'],['聖誕樹','🎄','Christmas tree'],['皇冠','👑','Crown'],['鈴鐺','🔔','Bell'],['雨傘','☂️','Umbrella'],['太陽','☀️','Sun'],['彩虹','🌈','Rainbow'],['吉他','🎸','Guitar'],['鬧鐘','⏰','Alarm clock'],['氣球','🎈','Balloon'],['星星','⭐','Star']],
+    thing: [['花','🌸','Flower'],['房子','🏠','House'],['聖誕樹','🎄','Christmas tree'],['皇冠','👑','Crown'],['鈴鐺','🔔','Bell'],['雨傘','☂️','Umbrella'],['太陽','☀️','Sun'],['彩虹','🌈','Rainbow'],['吉他','🎸','Guitar'],['鬧鐘','⏰','Alarm clock'],['氣球','🎈','Balloon'],['星星','⭐','Star'],['獨角獸','🦄','Unicorn']],
   };
   const HALF_ITEMS = Object.entries(HALF_GROUPS).flatMap(([g, list]) => list.map(([name, pic, en]) => ({ name, en, pic, g })))
     .concat(['圓形', '三角形', '正方形', '星形', '心形', '菱形', '六邊形'].map(n => { const s = SHAPES.find(x => x.name === n); return { name: n, en: s.en, shape: s, g: 'shape' }; }));
   const hHtml = (it) => it.shape ? pieceSVG(it.shape) : it.pic;
   // 切法：L＝看左半（找右半）、T＝看上半（找下半）、Q＝只看到左上四分之一
   const HALF_OTHER = { L: 'R', T: 'B' };
+  // 只看四分之一時，挑圖案最多的那一角（有些圖示某一角是空白的，看不到東西就不公平）
+  const inkQ = {};
+  const bestQ = (pic) => {
+    if (inkQ[pic] != null) return inkQ[pic];
+    let q = 0;
+    try {
+      const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d', { willReadFrequently: true });
+      x.font = '56px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(pic, 32, 34);
+      const d = x.getImageData(0, 0, 64, 64).data, s = [0, 0, 0, 0];
+      for (let i = 3; i < d.length; i += 4) { const p = (i - 3) / 4, px = p % 64, py = (p / 64) | 0; s[(py >= 32 ? 2 : 0) + (px >= 32 ? 1 : 0)] += d[i]; }
+      q = s.indexOf(Math.max(...s)); if (!s[q]) q = 0;
+    } catch {}
+    return (inkQ[pic] = q);
+  };
   let halfBag = [];
   const HALF = { modes: [['q', '']], run: { q: (stage, tray, again) => { const L0 = lvOf('half'); quizRun(stage, tray, L0 >= 3 ? 4 : 3, (i) => {
     if (halfBag.length < 1) halfBag = shuffle(HALF_ITEMS);
     const L = lvOf('half'), it = halfBag.pop(), rev = i % 2 === 1;
-    const r = Math.random(), cut = L >= 4 && !rev && r < .35 ? 'Q' : r < (L >= 3 ? .5 : L >= 2 ? .25 : 0) + (L >= 4 && !rev ? .35 : 0) ? 'T' : 'L';
+    const r = Math.random(), cut = L >= 4 && !rev && !it.shape && r < .35 ? 'Q' + bestQ(it.pic) : r < (L >= 3 ? .5 : L >= 2 ? .25 : 0) + (L >= 4 && !rev && !it.shape ? .35 : 0) ? 'T' : 'L';
     // 1 級：3 個選項、什麼都有；2 級起：同一組（臉配臉、水果配水果）；3 級起 4 個選項
     const pool = L >= 2 ? HALF_ITEMS.filter(x => x.g === it.g) : HALF_ITEMS;
     const n = L >= 3 ? 3 : 2;
@@ -3493,10 +3508,10 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     opts = shuffle(opts);
     const ok = opts.findIndex(x => x.o === it && !x.same);
     return {
-      html: `<div class="halfbox${cut === 'T' ? ' hz' : cut === 'Q' ? ' qt' : ''}"><div class="halfpic ${cut}" data-n="${it.name}">${hHtml(it)}</div></div>`,
+      html: `<div class="halfbox${cut === 'T' ? ' hz' : cut[0] === 'Q' ? ' qt' : ''}"><div class="halfpic ${cut}" data-n="${it.name}">${hHtml(it)}</div></div>`,
       opts: opts.map(x => `<div class="halfpic ${x.cls}" data-n="${x.same ? '' : x.o.name}">${hHtml(x.o)}</div>`), ok, cls: 'half',
-      ask: () => say(rev ? '另一半在哪裡呢？找出來拼起來' : cut === 'Q' ? '只看到一小塊，猜猜看是什麼？' : '只看到一半，猜猜看是什麼？'),
-      right: (st) => { const p = st.querySelector('.halfpic'); p.classList.remove('L', 'T', 'Q'); p.classList.add('full'); sayName(it.name, it.en, `是${it.name}`); },
+      ask: () => say(rev ? '另一半在哪裡呢？找出來拼起來' : cut[0] === 'Q' ? '只看到一小塊，猜猜看是什麼？' : '只看到一半，猜猜看是什麼？'),
+      right: (st) => { const p = st.querySelector('.halfpic'); p.classList.remove('L', 'T', 'Q0', 'Q1', 'Q2', 'Q3'); p.classList.add('full'); sayName(it.name, it.en, `是${it.name}`); },
     };
   }, again); } } };
   const startHalf = () => modeGame(HALF);
