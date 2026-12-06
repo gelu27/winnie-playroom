@@ -388,6 +388,133 @@ svg.ic { display: inline-block; vertical-align: middle; width: 1.2em; height: 1.
 .log { border-collapse: collapse; font-size: 16px; width: 100%; } .log th, .log td { padding: 6px 8px; border-bottom: 1px solid var(--panel); text-align: left; } .log th { color: var(--soft); font-weight: normal; }
 .wrong-note { color: var(--soft); text-align: center; min-height: 1.2em; margin: 0; }
 
+/* ---------- 家長設定（教具櫃）：左邊像抽屜的分類、右邊一次只看一類；只有大人會看到 ---------- */
+:root { --lilac: #C9BEDA; --pn-r: 22px; }
+:root.night { --lilac: #6E6680; }
+.sheet.pn-on { padding: max(14px, env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) max(14px, env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px)); background: color-mix(in srgb, var(--ink) 34%, transparent); }
+.card.pn { width: min(1040px, 100%); height: min(760px, 100%); padding: 0; gap: 0; flex-direction: row; overflow: hidden; border-radius: 30px; background: var(--bg); box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--ink) 55%, transparent); }
+.pn-rail { flex: none; width: 196px; display: flex; flex-direction: column; gap: 8px; padding: 22px 0 18px 16px; box-sizing: border-box;
+  background: repeating-linear-gradient(0deg, transparent 0 46px, color-mix(in srgb, var(--ink) 4%, transparent) 46px 48px), color-mix(in srgb, var(--wood) 26%, var(--bg)); }
+.pn-rail h2 { margin: 0 16px 12px 6px; font-weight: 400; font-size: 24px; letter-spacing: 1px; }
+.pn-tab { --tint: var(--sun); display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 14px; border: none; border-radius: 20px 0 0 20px; background: transparent; font-size: 21px; text-align: left; cursor: pointer; color: var(--ink); transition: background .25s ease, transform .25s ease; }
+.pn-tab .pn-ic { width: 44px; height: 44px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 24px; background: color-mix(in srgb, var(--tint) 45%, var(--bg)); box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--ink) 10%, transparent); }
+.pn-tab.on { background: var(--bg); transform: translateX(0); box-shadow: -6px 4px 12px -10px color-mix(in srgb, var(--ink) 60%, transparent); }
+.pn-tab:not(.on) { transform: translateX(-6px); }
+.pn-tab:not(.on):active { transform: translateX(-2px); }
+.pn-foot { margin: auto 16px 0 6px; font-size: 14px; color: var(--soft); line-height: 1.5; }
+.pn-main { flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative; }
+.pn-main::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--tint); opacity: .55; }
+.pn-head { display: flex; align-items: center; gap: 14px; padding: 22px 22px 12px 30px; }
+.pn-head h3 { margin: 0; font-weight: 400; font-size: 30px; flex: 1; display: flex; align-items: center; gap: 10px; }
+.pn-chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: var(--panel); font-size: 17px; color: var(--ink); white-space: nowrap; }
+.pn-chip i { width: 10px; height: 10px; border-radius: 50%; background: var(--soft); }
+.pn-chip.play i { background: var(--ok); } .pn-chip.rest i { background: var(--water); }
+.pn-x { width: 56px; height: 56px; flex: none; border: none; border-radius: 50%; background: var(--panel); font-size: 24px; cursor: pointer; color: var(--soft); }
+.pn-body { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 4px 30px 30px; display: flex; flex-direction: column; gap: 6px; }
+.pn-body > :first-child { margin-top: 4px; }
+.pn-group { margin: 18px 0 2px; font-size: 16px; color: var(--soft); font-weight: 400; }
+.prow { display: flex; align-items: center; gap: 18px; padding: 14px 0; border-bottom: 2px dotted color-mix(in srgb, var(--ink) 12%, transparent); }
+.prow:last-child { border-bottom: none; }
+.plab { flex: 0 0 200px; display: flex; flex-direction: column; gap: 4px; }
+.plab b { font-weight: 400; font-size: 20px; }
+.plab small { font-size: 14px; color: var(--soft); line-height: 1.45; }
+.pctl { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+/* 分段按鈕：凹下去的木槽，選到的那塊浮起來 */
+.pn-seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 5px; border-radius: 999px; background: var(--panel); box-shadow: var(--sink); max-width: 100%; }
+.pn .pn-seg .pill { border: none; background: transparent; min-height: 52px; min-width: 64px; padding: 8px 18px; font-size: 19px; border-radius: 999px; color: var(--soft); transition: background .2s ease, color .2s ease, box-shadow .2s ease; }
+.pn .pn-seg .pill.on { background: var(--bg); color: var(--ink); box-shadow: var(--lift), inset 0 -3px 0 color-mix(in srgb, var(--tint) 70%, transparent); }
+.pn .act { min-height: 56px; border-radius: 18px; font-size: 19px; padding: 12px 22px; }
+.pn .act.plain { background: var(--panel); box-shadow: var(--lift); }
+.pn .act.go { background: color-mix(in srgb, var(--wood) 88%, var(--ink)); color: #FFF8EC; box-shadow: 0 4px 0 color-mix(in srgb, var(--wood) 60%, var(--ink)); }
+:root.night .pn .act.go { color: #2F2A23; background: var(--sun); box-shadow: 0 4px 0 color-mix(in srgb, var(--sun) 55%, #000); }
+.pn-note { margin: 10px 0 0; font-size: 15px; color: var(--soft); line-height: 1.6; }
+/* 時間：一條「玩 → 休息」的節奏帶，正在計時就有小旗子跟著走 */
+.rhythm { border-radius: 26px; padding: 34px 20px 16px; background: color-mix(in srgb, var(--sun) 12%, var(--panel)); display: flex; flex-direction: column; gap: 12px; }
+.rh-track { position: relative; display: flex; height: 76px; border-radius: 999px; overflow: visible; }
+.rh-track > div { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 19px; white-space: nowrap; min-width: 0; transition: flex-grow .4s ease; }
+.rh-track b { font-weight: 400; font-size: 30px; font-variant-numeric: tabular-nums; }
+.rh-play { background: color-mix(in srgb, var(--sun) 55%, var(--bg)); border-radius: 999px 0 0 999px; box-shadow: inset 0 -5px 0 color-mix(in srgb, var(--sun) 70%, var(--ink) 8%); }
+.rh-rest { background: color-mix(in srgb, var(--water) 55%, var(--bg)); border-radius: 0 999px 999px 0; box-shadow: inset 0 -5px 0 color-mix(in srgb, var(--water) 70%, var(--ink) 8%); }
+.rh-track .em { font-size: 30px; line-height: 1; }
+.rh-now { position: absolute; top: -10px; height: 26px; width: 6px; margin-left: -3px; border-radius: 3px; background: var(--ink); opacity: .7; font-style: normal; }
+.rh-now::before { content: "現在"; position: absolute; top: -26px; left: 50%; transform: translateX(-50%); font-size: 14px; white-space: nowrap; }
+.rh-cap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 16px; color: var(--soft); }
+.pn-acts { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+/* 聲音：姐姐小卡，點一下就換聲音並試聽 */
+.vcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; width: 100%; }
+.pn .vcard { display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 128px; padding: 14px 8px 12px; border-radius: 24px; border: 3px solid transparent; background: var(--panel); box-shadow: var(--lift); font-size: 19px; cursor: pointer; }
+.vcard .av { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; background: color-mix(in srgb, var(--vt, var(--water)) 60%, var(--bg)); box-shadow: inset 0 -4px 0 color-mix(in srgb, var(--ink) 10%, transparent); }
+.vcard small { font-size: 14px; color: var(--soft); }
+.pn .vcard.on { border-color: color-mix(in srgb, var(--tint) 85%, var(--ink)); background: var(--bg); }
+.pn .vcard.on small { color: var(--ink); }
+/* 選單：小磚格子，打勾的才會出現在小朋友的選單 */
+.pn-count { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: 17px; color: var(--soft); }
+.pn-count b { font-weight: 400; font-size: 34px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.pn-count .warn { color: color-mix(in srgb, var(--wood) 80%, var(--ink)); }
+.tgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; margin-top: 10px; }
+.pn .ptile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 96px; padding: 10px 4px 8px; border-radius: 20px; border: 3px dashed color-mix(in srgb, var(--ink) 16%, transparent); background: transparent; font-size: 15px; line-height: 1.25; cursor: pointer; color: var(--soft); }
+.ptile .tp { font-size: 32px; line-height: 1; filter: grayscale(.7) opacity(.55); }
+.ptile .tp .txtpic { font-size: 28px; }
+.pn .ptile.on { border: 3px solid transparent; background: color-mix(in srgb, var(--ok) 26%, var(--bg)); box-shadow: var(--lift); color: var(--ink); }
+.ptile.on .tp { filter: none; }
+.ptile.on::after { content: "✓"; position: absolute; top: 6px; right: 8px; width: 24px; height: 24px; border-radius: 50%; background: color-mix(in srgb, var(--ok) 85%, var(--ink)); color: #fff; font-size: 15px; display: grid; place-items: center; }
+/* 成長：本週長條＋兩個入口 */
+.grow-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px; }
+.pn .gcardbtn { display: flex; align-items: center; gap: 14px; text-align: left; min-height: 96px; padding: 16px 18px; border: none; border-radius: 24px; background: var(--panel); box-shadow: var(--lift); cursor: pointer; font-size: 20px; }
+.gcardbtn .em { font-size: 36px; } .gcardbtn small { display: block; font-size: 14px; color: var(--soft); margin-top: 4px; line-height: 1.4; }
+.pn .wkbars { height: 150px; padding: 12px 10px 6px; border-radius: 22px; background: color-mix(in srgb, var(--land) 22%, var(--panel)); margin: 4px 0; }
+.pn .wkbars b { width: 58%; background: color-mix(in srgb, var(--ok) 70%, var(--panel)); border-radius: 10px 10px 4px 4px; }
+.pn .wkbars small { font-size: 14px; margin: 2px 0; } .pn .wkbars i { font-size: 15px; }
+.pn .tips { background: color-mix(in srgb, var(--sun) 14%, var(--panel)); border-radius: 18px; padding: 12px 14px 12px 34px; line-height: 1.6; }
+.pn .log { font-size: 15px; } .pn .log th { font-size: 14px; }
+.pn-back { align-self: flex-start; }
+/* 難度：每款一列 */
+.lvlist { display: flex; flex-direction: column; }
+.lvrow { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 2px dotted color-mix(in srgb, var(--ink) 12%, transparent); flex-wrap: wrap; }
+.lvrow .nm { flex: 0 0 150px; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+.lvrow .nm .tp { font-size: 24px; } .lvrow .nm .txtpic { font-size: 20px; }
+.lvrow .mx { display: flex; align-items: center; gap: 6px; color: var(--soft); font-size: 14px; }
+.pn .lvrow .pn-seg .pill { min-height: 46px; min-width: 44px; padding: 6px 9px; font-size: 15px; }
+.lvrow { gap: 8px; } .lvrow .pn-seg { gap: 2px; padding: 4px; }
+/* 家長確認（算式鎖） */
+.card.gate { width: min(460px, 100%); padding: 28px 28px 22px; gap: 16px; border-radius: 30px; align-items: stretch; text-align: center; }
+.gate-top { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.gate-top h2 { font-size: 24px; }
+.gate-msg { margin: 0; color: var(--soft); font-size: 17px; }
+.gate .q { font-size: 44px; padding: 14px 0; border-radius: 22px; background: color-mix(in srgb, var(--wood) 22%, var(--panel)); box-shadow: var(--sink); letter-spacing: 2px; }
+.gate .answers { gap: 12px; }
+.gate .answers button { min-height: 72px; font-size: 30px; border-radius: 22px; box-shadow: var(--lift); color: var(--ink); }
+.gate .answers button.no { animation: nope .45s ease; background: color-mix(in srgb, var(--wood) 30%, var(--panel)); }
+/* 直立 iPad、手機：分類改到上面一排 */
+@media (max-width: 760px), (orientation: portrait) {
+  .card.pn { flex-direction: column; height: 100%; }
+  .pn-rail { width: auto; flex-direction: row; align-items: stretch; padding: 12px 10px 0; gap: 4px; overflow-x: auto; }
+  .pn-rail h2, .pn-foot { display: none; }
+  .pn-tab { flex: 1 0 auto; flex-direction: column; gap: 4px; justify-content: center; min-height: 76px; padding: 6px 10px; font-size: 16px; border-radius: 18px 18px 0 0; text-align: center; }
+  .pn-tab:not(.on) { transform: translateY(4px); }
+  .pn-tab .pn-ic { width: 38px; height: 38px; font-size: 21px; }
+  .pn-head { padding: 16px 14px 8px 18px; } .pn-head h3 { font-size: 24px; }
+  .pn-body { padding: 4px 18px 24px; }
+  .prow { flex-direction: column; align-items: stretch; gap: 10px; }
+  .plab { flex: none; }
+  .grow-cards { grid-template-columns: 1fr; }
+  .tgrid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+  .rh-track .em { display: none; } .rh-track > div { font-size: 16px; gap: 4px; } .rh-track b { font-size: 24px; }
+  .lvrow .nm { flex: 1 0 100%; }
+}
+@media (max-width: 760px) { .pn-chip { display: none; } }
+/* 手機橫放：高度很矮，分類留在左邊但變窄 */
+@media (max-height: 520px) and (orientation: landscape) {
+  .card.pn { flex-direction: row; }
+  .pn-rail { width: 150px; flex-direction: column; padding: 10px 0 10px 10px; overflow-y: auto; }
+  .pn-tab { flex: none; flex-direction: row; min-height: 52px; font-size: 17px; border-radius: 16px 0 0 16px; text-align: left; }
+  .pn-tab:not(.on) { transform: translateX(-4px); }
+  .pn-tab .pn-ic { width: 34px; height: 34px; font-size: 19px; }
+  .pn-head { padding: 10px 12px 6px 18px; } .pn-head h3 { font-size: 22px; } .pn-x { width: 48px; height: 48px; }
+  .rh-track { height: 60px; } .rh-track b { font-size: 24px; }
+  .prow { flex-direction: row; align-items: center; } .plab { flex: 0 0 150px; }
+}
+
 /* 直立：家矮一點、動物大一點 */
 @media (orientation: portrait) {
   #game { justify-content: center; }
@@ -1121,6 +1248,41 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   .xjbells .bell { width: min(12vw, 24vh); }
   .qmain .listen.bigpic { font-size: min(64px, 17vh); padding: 4px 16px; } .rhdrum.xsleigh { font-size: 15vh; } .xjb { gap: 8px; }
 }
+
+/* ---------- 遊戲頁美化：同一個「木頭教具櫃」語言（2026-12）。只改外觀，不動任何遊戲的版面邏輯 ---------- */
+:root { --plank: color-mix(in srgb, var(--wood) 58%, var(--bg)); --plank-edge: color-mix(in srgb, var(--wood) 80%, var(--ink) 12%); --press: color-mix(in srgb, var(--ink) 13%, transparent); }
+/* 開場：小動物坐在一塊木板上，太陽有一圈慢慢轉的光芒 */
+#start h1 { text-shadow: 0 3px 0 color-mix(in srgb, var(--wood) 22%, transparent); }
+#start .friends { padding: 0 clamp(16px, 3vw, 30px) 10px; }
+#start .friends::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 14px; border-radius: 7px; background: var(--plank); box-shadow: 0 5px 0 var(--plank-edge), 0 12px 14px -8px color-mix(in srgb, var(--ink) 30%, transparent); z-index: -1; }
+.big-sun { isolation: isolate; margin-top: 22px; }
+.big-sun::before { content: ""; position: absolute; inset: -40px; border-radius: 50%; z-index: -1; pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--sun) 40%, transparent) 0deg 7deg, transparent 7deg 30deg);
+  -webkit-mask: radial-gradient(circle, transparent 60%, #000 62%, #000 80%, transparent 82%); mask: radial-gradient(circle, transparent 60%, #000 62%, #000 80%, transparent 82%);
+  animation: sunspin 90s linear infinite; }
+@keyframes sunspin { to { transform: rotate(360deg); } }
+/* 選單：每一排格子放在一層木板上，像蒙特梭利教室的教具櫃 */
+.menu { row-gap: 34px; padding: 6px 10px 22px; }
+.tile { position: relative; box-shadow: inset 0 0 0 5px color-mix(in srgb, #fff 32%, transparent), 0 5px 0 var(--press), var(--lift); transition: transform .2s ease, outline-color .2s ease, box-shadow .2s ease; }
+.tile::after { content: ""; position: absolute; left: -12px; right: -12px; bottom: -17px; height: 11px; border-radius: 2px; background: var(--plank); box-shadow: 0 4px 0 var(--plank-edge); pointer-events: none; }
+.tile:active { transform: translateY(3px); box-shadow: inset 0 0 0 5px color-mix(in srgb, #fff 32%, transparent), 0 2px 0 var(--press), var(--lift); }
+.tile.armed { transform: translateY(-4px); }
+:root.night .tile { box-shadow: inset 0 0 0 5px color-mix(in srgb, #fff 6%, transparent), 0 5px 0 color-mix(in srgb, #000 22%, transparent), var(--lift); }
+/* 頂部：房子鍵像一顆木頭把手，天空小窗有木框 */
+.home { background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--wood) 14%, var(--bg)), color-mix(in srgb, var(--wood) 34%, var(--bg))); box-shadow: inset 0 -4px 0 color-mix(in srgb, var(--wood) 40%, transparent), var(--lift); }
+.skybox { border: 4px solid color-mix(in srgb, var(--wood) 45%, var(--bg)); box-sizing: border-box; }
+/* 大圓鈕、動作鈕：底下有一點厚度，按下去會沉一下 */
+.round-btn { box-shadow: inset 0 -5px 0 var(--press), var(--lift); }
+.round-btn:active { transform: translateY(2px) scale(.97); }
+.act { box-shadow: 0 4px 0 color-mix(in srgb, var(--wood) 60%, var(--ink)); }
+.act.plain { box-shadow: 0 4px 0 var(--press); }
+.act:active { transform: translateY(2px); }
+/* 托盤：像木頭托盤，邊緣淡淡的木紋 */
+.tray2 { box-shadow: var(--sink), inset 0 0 0 4px color-mix(in srgb, var(--wood) 14%, transparent); }
+/* 家長選時間（開始前） */
+.choice { box-shadow: 0 5px 0 var(--press), var(--lift); }
+.choice.on { background: color-mix(in srgb, var(--sun) 22%, var(--panel)); }
+@media (prefers-reduced-motion: reduce) { .big-sun::before { animation: none; } }
 </style>
 
 <div class="app" id="app">
@@ -1500,7 +1662,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     show('setup');
   };
   const startSession = () => {
-    session = { end: Date.now() + settings.play * 60000, warned: false, restEnd: null };
+    session = { end: Date.now() + settings.play * 60000, warned: false, restEnd: null, play: settings.play };
     saveSession(); goMenu(true);
   };
 
@@ -7367,25 +7529,28 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   pb.addEventListener('pointerup', cancelHold); pb.addEventListener('pointerleave', cancelHold); pb.addEventListener('pointercancel', cancelHold);
 
   const sheet = $('sheet');
-  const close = () => { sheet.hidden = true; sheet.innerHTML = ''; };
+  const close = () => { sheet.hidden = true; sheet.innerHTML = ''; sheet.classList.remove('pn-on'); delete sheet.dataset.tab; };
   // 家長確認：答錯一次就關掉，要等一下才能再試（30 秒、60 秒、120 秒…），小孩亂點很難打開
   let gateFails = load('wt_gate', { n: 0, until: 0 });
+  const gateCard = (inner) => `<div class="card gate" role="dialog" aria-modal="true" aria-labelledby="gT"><div class="gate-top"><span aria-hidden="true" style="font-size:28px">🔑</span><h2 id="gT">家長確認</h2></div>${inner}</div>`;
   const openGate = (onOk) => {
+    sheet.classList.remove('pn-on');
     const wait = Math.ceil((gateFails.until - Date.now()) / 1000);
     if (wait > 0) {
-      sheet.innerHTML = `<div class="card"><h2>家長確認</h2><p class="hint">剛剛答錯了，請 ${wait} 秒後再試</p><button class="act plain" id="gx">關閉</button></div>`;
+      sheet.innerHTML = gateCard(`<p class="gate-msg">剛剛答錯了，請 ${wait} 秒後再試</p><button class="act plain" id="gx">關閉</button>`);
       sheet.hidden = false; $('gx').addEventListener('click', close); return;
     }
     const a = 11 + Math.floor(Math.random() * 30), b = 11 + Math.floor(Math.random() * 30), ans = a + b;
     const opts = shuffle([ans, ans + 10, ans - 1, ans + 2, ans - 10, ans + 1]);
-    sheet.innerHTML = `<div class="card"><h2>家長確認</h2><div class="q">${a} + ${b} = ?</div>
+    sheet.innerHTML = gateCard(`<p class="gate-msg">算一算，答對就能打開設定</p><div class="q">${a} + ${b} = ?</div>
       <div class="answers">${opts.map(o => `<button data-v="${o}">${o}</button>`).join('')}</div>
-      <p class="wrong-note" id="wn"></p><button class="act plain" id="gx">取消</button></div>`;
+      <p class="wrong-note" id="wn"></p><button class="act plain" id="gx">取消</button>`);
     sheet.hidden = false;
     let used = false;
     sheet.querySelectorAll('.answers button').forEach(btn => btn.addEventListener('click', () => {
       if (used) return; used = true;
       if (+btn.dataset.v === ans) { gateFails = { n: 0, until: 0 }; save('wt_gate', gateFails); close(); onOk(); return; }
+      btn.classList.add('no');
       gateFails.n++; gateFails.until = Date.now() + 30000 * Math.pow(2, Math.min(gateFails.n - 1, 4)); save('wt_gate', gateFails);
       $('wn').textContent = `答案不對，${Math.round((gateFails.until - Date.now()) / 1000)} 秒後才能再試`;
       setTimeout(close, 1800);
@@ -7393,16 +7558,59 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     $('gx').addEventListener('click', close);
   };
 
+  // ---------- 家長設定外框：左邊分類（像教具櫃的抽屜），右邊內容 ----------
+  const PTABS = [
+    { id: 'time', name: '時間', ic: '☀️', tint: 'var(--sun)' },
+    { id: 'voice', name: '聲音', ic: '🎵', tint: 'var(--water)' },
+    { id: 'menu', name: '選單', ic: '🧺', tint: 'var(--ok)' },
+    { id: 'look', name: '畫面', ic: '🌙', tint: 'var(--lilac)' },
+    { id: 'grow', name: '成長', ic: '🌱', tint: 'var(--land)' },
+  ];
+  let pnTab = 'time';
+  const timeState = () => {
+    const playing = session && session.end && !session.restEnd && session.end > Date.now();
+    const resting = inRest();
+    const left = playing ? Math.max(1, Math.ceil((session.end - Date.now()) / 60000)) : null;
+    const restLeft = resting ? Math.max(1, Math.ceil((session.restEnd - Date.now()) / 60000)) : null;
+    return { playing, resting, left, restLeft, text: resting ? `休息中，還有約 ${restLeft} 分鐘` : playing ? `遊玩中，還有約 ${left} 分鐘` : '目前沒有計時' };
+  };
+  // 每一列：左邊名稱和說明，右邊按鈕
+  const prow = (label, ctrl, hint = '', cls = '') => `<div class="prow ${cls}"><div class="plab"><b>${label}</b>${hint ? `<small>${hint}</small>` : ''}</div><div class="pctl">${ctrl}</div></div>`;
+  // 分段按鈕：opts = [[屬性字串, 文字, 選到了嗎], …]
+  const pseg = (opts, label) => `<div class="pn-seg" role="group" aria-label="${label}">${opts.map(([attr, txt, on]) => `<button class="pill${on ? ' on' : ''}" ${attr} aria-pressed="${on ? 'true' : 'false'}">${txt}</button>`).join('')}</div>`;
+  const pshell = (tabId, title, body, viewKey) => {
+    const t = PTABS.find(x => x.id === tabId) || PTABS[0];
+    const old = sheet.querySelector('.pn-body'), keep = old && sheet.dataset.tab === viewKey ? old.scrollTop : 0;
+    const ts = timeState();
+    sheet.classList.add('pn-on');
+    sheet.innerHTML = `<div class="card pn" role="dialog" aria-modal="true" aria-labelledby="pnT" style="--tint:${t.tint}">
+      <nav class="pn-rail" aria-label="設定分類"><h2 id="pnT">家長設定</h2>
+        ${PTABS.map(x => `<button class="pn-tab${x.id === tabId ? ' on' : ''}" data-ptab="${x.id}" style="--tint:${x.tint}"${x.id === tabId ? ' aria-current="page"' : ''}><span class="pn-ic" aria-hidden="true">${x.ic}</span><span>${x.name}</span></button>`).join('')}
+        <p class="pn-foot">這裡只有大人打得開，改了馬上生效。</p></nav>
+      <section class="pn-main"><header class="pn-head"><h3>${title}</h3><span class="pn-chip ${ts.resting ? 'rest' : ts.playing ? 'play' : ''}"><i></i>${ts.text}</span><button class="pn-x" id="pClose" aria-label="關閉設定">✕</button></header>
+        <div class="pn-body">${body}</div></section></div>`;
+    sheet.dataset.tab = viewKey;
+    sheet.hidden = false;
+    const nb = sheet.querySelector('.pn-body'); if (keep) nb.scrollTop = keep;
+    sheet.querySelectorAll('[data-ptab]').forEach(b => b.addEventListener('click', () => { pnTab = b.dataset.ptab; openPanel(); }));
+    $('pClose').addEventListener('click', close);
+  };
+  const tpic = (g) => `<span class="tp" aria-hidden="true">${g.pic}</span>`;
+  const weekStats = () => {
+    const days = Array.from({ length: 7 }, (_, k) => dayKey(Date.now() - (6 - k) * 864e5));
+    const mins = days.map(k => Math.round(Object.values(dayLog[k] || {}).reduce((a, r) => a + r.ms, 0) / 60000));
+    const top = Math.max(10, ...mins), WD = '日一二三四五六';
+    const bars = `<div class="wkbars" role="img" aria-label="最近 7 天每天玩幾分鐘：${mins.join('、')}">${days.map((k, i) => `<div><b style="height:${Math.round(mins[i] / top * 100)}%"></b><small>${mins[i]}</small><i>${WD[new Date(k).getDay()]}</i></div>`).join('')}</div>`;
+    return { days, mins, bars, total: mins.reduce((a, b) => a + b, 0) };
+  };
+
   const showLog = () => {
     const rows = GAMES.concat(XMG).map(g => ({ g, r: gameLog[g.id] })).filter(x => x.r && x.r.p).sort((a, b) => b.r.last - a.r.last);
     const fmt = (t) => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()}`; };
     const never = GAMES.filter(g => settings.tiles.includes(g.id) && !(gameLog[g.id] && gameLog[g.id].p)).map(g => g.name);
     // 最近 7 天：每天玩幾分鐘（長條）、每款的難度與常放錯的東西、給家長的小建議
-    const days = Array.from({ length: 7 }, (_, k) => dayKey(Date.now() - (6 - k) * 864e5));
-    const mins = days.map(k => Math.round(Object.values(dayLog[k] || {}).reduce((a, r) => a + r.ms, 0) / 60000));
+    const { days, bars } = weekStats();
     const wk = {}; days.forEach(k => Object.entries(dayLog[k] || {}).forEach(([id, r]) => { const w = (wk[id] = wk[id] || { p: 0, d: 0, e: 0, ms: 0 }); w.p += r.p; w.d += r.d; w.e += r.e; w.ms += r.ms; }));
-    const top = Math.max(10, ...mins), WD = '日一二三四五六';
-    const bars = `<div class="wkbars">${days.map((k, i) => `<div><b style="height:${Math.round(mins[i] / top * 100)}%"></b><small>${mins[i]}</small><i>${WD[new Date(k).getDay()]}</i></div>`).join('')}</div>`;
     const tips = [];
     for (const { g } of rows) {
       const w = wk[g.id]; if (!w || NO_LV.includes(g.id)) continue;
@@ -7411,92 +7619,114 @@ body:has(#bed:not([hidden])) { background: #12161F; }
       else if (rate > 3 && w.d >= 2) tips.push(`「${g.name}」最近常放錯，可以陪她一起玩、慢慢示範`);
     }
     const missTop = (r) => Object.entries(r.m || {}).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k, n]) => `${k}（${n}）`).join('、');
-    sheet.innerHTML = `<div class="card"><h2>學習紀錄</h2><p class="hint" style="text-align:left;font-size:15px">只存在這台裝置，小朋友看不到。放錯／答錯多不代表不好，可能是還在探索。</p>
-      <h3 style="margin:6px 0 2px;font-size:17px">最近 7 天每天玩幾分鐘</h3>${bars}
+    pshell('grow', '學習紀錄', `<button class="act plain pn-back" id="lBack">‹ 回到成長</button>
+      <p class="pn-note">只存在這台裝置，小朋友看不到。放錯／答錯多不代表不好，可能是還在探索。</p>
+      <h4 class="pn-group">最近 7 天每天玩幾分鐘</h4>${bars}
       ${tips.length ? `<ul class="tips">${tips.slice(0, 4).map(t => `<li>${t}</li>`).join('')}</ul>` : ''}
-      ${rows.length ? `<table class="log"><tr><th>遊戲</th><th>玩</th><th>完成</th><th>放錯/答錯</th><th>共幾分鐘</th><th>難度</th><th>常放錯</th><th>最近</th></tr>${rows.map(({ g, r }) => `<tr><td>${g.name}</td><td>${r.p}</td><td>${r.d}</td><td>${r.e}</td><td>${Math.round(r.ms / 60000)}</td><td>${NO_LV.includes(g.id) ? '' : lvOf(g.id) + ' 級'}</td><td>${missTop(r)}</td><td>${fmt(r.last)}</td></tr>`).join('')}</table>` : '<p>還沒有紀錄</p>'}
-      ${never.length ? `<p class="hint" style="text-align:left;font-size:15px">選單上還沒玩過：${never.join('、')}</p>` : ''}
-      <div class="row"><button class="act plain" id="lBack">返回</button><button class="act plain" id="lClear">清除紀錄</button></div></div>`;
+      ${rows.length ? `<table class="log"><tr><th>遊戲</th><th>玩</th><th>完成</th><th>放錯/答錯</th><th>共幾分鐘</th><th>難度</th><th>常放錯</th><th>最近</th></tr>${rows.map(({ g, r }) => `<tr><td>${g.name}</td><td>${r.p}</td><td>${r.d}</td><td>${r.e}</td><td>${Math.round(r.ms / 60000)}</td><td>${NO_LV.includes(g.id) ? '' : lvOf(g.id) + ' 級'}</td><td>${missTop(r)}</td><td>${fmt(r.last)}</td></tr>`).join('')}</table>` : '<p class="pn-note">還沒有紀錄，玩過之後這裡會出現每款遊戲的情況。</p>'}
+      ${never.length ? `<p class="pn-note">選單上還沒玩過：${never.join('、')}</p>` : ''}
+      <div class="pn-acts"><button class="act plain" id="lClear">清除紀錄</button></div>`, 'log');
     $('lBack').addEventListener('click', openPanel);
     $('lClear').addEventListener('click', () => { for (const k of Object.keys(gameLog)) delete gameLog[k]; for (const k of Object.keys(dayLog)) delete dayLog[k]; save('wt_log', gameLog); save('wt_days', dayLog); showLog(); });
   };
-  // 難度設定：每款遊戲「自動」或固定 1–3 級；自動時可以設定最高到第幾級
+  // 難度設定：每款遊戲「自動」或固定 1–4 級；自動時可以設定最高到第幾級
   const NO_LV = ['learn', 'princess', 'safe', 'help', 'sleep', 'book', 'plant', 'xmas', 'xsnow'];
   const showLv = () => {
     const rows = GAMES.concat(XMG).filter(g => !NO_LV.includes(g.id)).map(g => {
       const fix = settings.lvFix[g.id] || 0, cur = lvOf(g.id), mx = settings.lvMax[g.id] || LV_TOP;
-      return `<tr><td>${g.name}</td><td>${[0, 1, 2, 3, 4].map(v => `<button class="pill sm${fix === v ? ' on' : ''}" data-lvg="${g.id}" data-lvv="${v}">${v ? v + ' 級' : `自動（${cur}）`}</button>`).join('')}</td><td>${fix ? '' : [1, 2, 3, 4].map(v => `<button class="pill sm${mx === v ? ' on' : ''}" data-mxg="${g.id}" data-mxv="${v}">${v}</button>`).join('')}</td></tr>`;
+      return `<div class="lvrow"><span class="nm">${tpic(g)}${g.name}</span>${pseg([0, 1, 2, 3, 4].map(v => [`data-lvg="${g.id}" data-lvv="${v}"`, v ? v + ' 級' : `自動（${cur}）`, fix === v]), g.name + '的難度')}${fix ? '' : `<span class="mx">最高 ${pseg([1, 2, 3, 4].map(v => [`data-mxg="${g.id}" data-mxv="${v}"`, v, mx === v]), g.name + '自動時最高到第幾級')}</span>`}</div>`;
     }).join('');
-    sheet.innerHTML = `<div class="card"><h2>難度設定</h2><p class="hint" style="text-align:left;font-size:15px">「自動」括號裡是目前的級數。小朋友看不到級數，也沒有分數。最右邊是自動時最高到第幾級。</p>
-      <table class="log lvtab"><tr><th>遊戲</th><th>難度</th><th>最高</th></tr>${rows}</table>
-      <div class="row"><button class="act plain" id="lvBack">返回</button><button class="act plain" id="lvReset">全部回到 2 級</button></div></div>`;
+    pshell('grow', '難度設定', `<button class="act plain pn-back" id="lvBack">‹ 回到成長</button>
+      <p class="pn-note">「自動」括號裡是目前的級數：連續做對變難一點，連續做錯變簡單。「最高」是自動時最多到第幾級。小朋友看不到級數，也沒有分數。</p>
+      <div class="lvlist">${rows}</div>
+      <div class="pn-acts"><button class="act plain" id="lvReset">全部回到 2 級</button></div>`, 'lv');
     sheet.querySelectorAll('[data-lvg]').forEach(b => b.addEventListener('click', () => { const id = b.dataset.lvg, v = +b.dataset.lvv; if (v) settings.lvFix[id] = v; else delete settings.lvFix[id]; saveSettings(); showLv(); }));
     sheet.querySelectorAll('[data-mxg]').forEach(b => b.addEventListener('click', () => { settings.lvMax[b.dataset.mxg] = +b.dataset.mxv; saveSettings(); showLv(); }));
     $('lvBack').addEventListener('click', openPanel);
     $('lvReset').addEventListener('click', () => { settings.lv = {}; saveSettings(); showLv(); });
   };
+
+  const VTINT = ['var(--sun)', 'var(--water)', 'var(--ok)', 'var(--lilac)', 'var(--land)'];
+  const panelBody = {
+    time: () => {
+      const ts = timeState(), P = settings.play, R = settings.rest;
+      // 節奏帶上的「現在」：遊玩中照剩餘時間放在黃色那段，休息中放在藍色那段
+      let now = '';
+      if (ts.playing) { const tot = Math.max(1, session.play || P) * 60000, f = Math.min(1, Math.max(0, 1 - (session.end - Date.now()) / tot)); now = `<i class="rh-now" style="left:${(f * P / (P + R) * 100).toFixed(1)}%"></i>`; }
+      else if (ts.resting) { const f = Math.min(1, Math.max(0, 1 - (session.restEnd - Date.now()) / (R * 60000))); now = `<i class="rh-now" style="left:${((P + f * R) / (P + R) * 100).toFixed(1)}%"></i>`; }
+      return `<div class="rhythm"><div class="rh-track" role="img" aria-label="玩 ${P} 分鐘，然後休息 ${R} 分鐘">
+          <div class="rh-play" style="flex-grow:${P}"><span class="em" aria-hidden="true">🐰</span>玩 <b>${P}</b> 分</div>
+          <div class="rh-rest" style="flex-grow:${R}"><span class="em" aria-hidden="true">🐻</span>休息 <b>${R}</b> 分</div>${now}</div>
+          <div class="rh-cap"><span>時間到會先溫柔提醒，玩完這一回合就去休息</span><span>休息完要大人解鎖</span></div></div>
+        ${prow('遊玩時間', pseg([10, 15, 20].map(v => [`data-k="play" data-v="${v}"`, v + ' 分', P === v]), '遊玩時間'), '下次開始計時就用這個長度')}
+        ${prow('休息時間', pseg([10, 20, 30].map(v => [`data-k="rest" data-v="${v}"`, v + ' 分', R === v]), '休息時間'))}
+        ${prow('睡前故事', pseg([[1, '一晚 1 個'], [2, '一晚 2 個']].map(([v, n]) => [`data-bedn="${v}"`, n, (settings.bedN || 1) === v]), '睡前故事'), '每個約 4–5 分鐘，講完說晚安、畫面變全黑')}
+        <div class="pn-acts"><button class="act go" id="pNew">重新開始計時</button><button class="act plain" id="pRest">現在休息</button></div>
+        <p class="pn-note">小提示：搭配 iPad 的「引導使用模式」，可以把小朋友留在這個畫面。</p>`;
+    },
+    voice: () => `
+      <h4 class="pn-group">中文聲音：點一下就換，也會唸一句給你聽</h4>
+      <div class="vcards">${clips.voices.map((v, i) => `<button class="pill vcard${settings.rec === v ? ' on' : ''}" data-rec="${v}" style="--vt:${VTINT[i % VTINT.length]}" aria-pressed="${settings.rec === v}"><span class="av" aria-hidden="true">${v}</span>姐姐 ${v}<small>${settings.rec === v ? '使用中' : '點我試聽'}</small></button>`).join('') || '<p class="pn-note">聲音包還在載入，等一下再打開看看。</p>'}</div>
+      <h4 class="pn-group">英文聲音</h4>
+      <div class="vcards">${clips.enVoices.map((v, i) => `<button class="pill vcard${enRecV() === v ? ' on' : ''}" data-enrec="${v}" style="--vt:${VTINT[(i + 2) % VTINT.length]}" aria-pressed="${enRecV() === v}"><span class="av" aria-hidden="true">${v === 'K' ? '🍎' : v}</span>${EN_LABEL[v] || v}<small>${enRecV() === v ? '使用中' : '點我試聽'}</small></button>`).join('')}</div>
+      <h4 class="pn-group">音樂和音效</h4>
+      ${prow('聲音', pseg([[1, '開', settings.sound], [0, '關', !settings.sound]].map(([v, n, on]) => [`data-k="sound" data-v="${v}"`, n, on]), '聲音'), '關掉後全部安靜，包含姐姐說話')}
+      ${prow('背景音樂', pseg([['lullaby', '音樂盒'], ['nature', '大自然'], ['xylo', '木琴'], ['off', '關']].map(([v, n]) => [`data-music="${v}"`, n, (settings.music || 'off') === v]), '背景音樂'))}
+      ${prow('音樂音量', pseg([[1, '小'], [2, '中'], [3, '大']].map(([v, n]) => [`data-mv="${v}"`, n, settings.musicVol === v]), '音樂音量'))}
+      ${prow('動物叫聲', pseg([['1', '真實錄音', settings.realFx !== false], ['0', '合成音效', settings.realFx === false]].map(([v, n, on]) => [`data-rfx="${v}"`, n, on]), '動物叫聲'), '真實錄音來自 ESC-50 環境聲音資料集（K. J. Piczak，CC BY-NC 3.0，原始錄音來自 Freesound）')}`,
+    menu: () => {
+      const n = settings.tiles.length;
+      return `<div class="pn-count"><b>${n}</b> 格在選單上 <span class="${n > 12 ? 'warn' : ''}">${n > 12 ? '有點多，建議一次 8–10 格' : '建議一次 8–10 格，每一兩週換幾格'}</span></div>
+        <div class="tgrid tiles-row">${GAMES.map(g => `<button class="pill ptile${settings.tiles.includes(g.id) ? ' on' : ''}" data-tile="${g.id}" aria-pressed="${settings.tiles.includes(g.id)}">${tpic(g)}<span>${g.name}</span></button>`).join('')}</div>
+        <p class="pn-note">「身體小祕密」請家長陪著看。</p>
+        <h4 class="pn-group">換一換</h4>
+        ${prow('選單輪換', pseg([['1', '每週自動換一組', settings.tileRotate], ['0', '我自己選', !settings.tileRotate]].map(([v, n, on]) => [`data-rot="${v}"`, n, on]), '選單輪換'), '自動換：留下最常玩的 5 款，再換 5 款比較久沒玩的')}
+        ${prow('現在就換', '<button class="act plain" id="pTen">換一組 10 格</button>')}
+        ${prow('聖誕節', pseg([['0', '12 月自動出現', !settings.xmasOff], ['1', '不要', settings.xmasOff]].map(([v, n, on]) => [`data-xm="${v}"`, n, on]), '聖誕節'), '12 月「聖誕節」放在選單第一格，主畫面慢慢飄雪')}`;
+    },
+    look: () => `
+      ${prow('夜間模式', pseg([['on', '開', settings.night && !settings.nightAuto], ['off', '關', !settings.night && !settings.nightAuto], ['auto', '傍晚自動', settings.nightAuto]].map(([v, n, on]) => [`data-night="${v}"`, n, on]), '夜間模式'), '傍晚自動：18:00 到早上 7:00 畫面變暗')}
+      ${prow('安靜模式', pseg([[1, '開', settings.calm], [0, '關', !settings.calm]].map(([v, n, on]) => [`data-k="calm" data-v="${v}"`, n, on]), '安靜模式'), '適合容易緊張或比較敏感的孩子：關掉星星雨和跳出來慶祝的小動物、動畫放慢、音效變小聲')}`,
+    grow: () => {
+      const w = weekStats();
+      const auto = GAMES.concat(XMG).filter(g => !NO_LV.includes(g.id) && !settings.lvFix[g.id]).length;
+      return `<h4 class="pn-group">最近 7 天每天玩幾分鐘（共 ${w.total} 分鐘）</h4>${w.bars}
+        <div class="grow-cards">
+          <button class="gcardbtn" id="pLog"><span class="em" aria-hidden="true">📒</span><span>學習紀錄<small>每款玩幾次、常放錯什麼、給家長的小建議</small></span></button>
+          <button class="gcardbtn" id="pLv"><span class="em" aria-hidden="true">🪜</span><span>難度設定<small>${auto} 款自動調整中，也可以固定某一級</small></span></button>
+        </div>`;
+    },
+  };
+  const PTITLE = { time: '時間', voice: '聲音', menu: '選單', look: '畫面', grow: '成長' };
   const openPanel = () => {
-    const pills = (key, vals, unit) => vals.map(v => `<button class="pill${settings[key] === v ? ' on' : ''}" data-k="${key}" data-v="${v}">${v}${unit}</button>`).join('');
-    const left = session && session.end && !session.restEnd ? Math.max(0, Math.ceil((session.end - Date.now()) / 60000)) : null;
-    const restLeft = inRest() ? Math.ceil((session.restEnd - Date.now()) / 60000) : null;
-    const status = restLeft !== null ? `休息中，還有約 ${restLeft} 分鐘` : left !== null ? `遊玩中，還有約 ${left} 分鐘` : '目前沒有計時';
-    sheet.innerHTML = `<div class="card"><h2>家長設定</h2><p class="hint" style="text-align:left">${status}</p>
-      <div class="row"><span>遊玩時間</span>${pills('play', [10, 15, 20], ' 分')}</div>
-      <div class="row"><span>休息時間</span>${pills('rest', [10, 20, 30], ' 分')}</div>
-      <div class="row"><span>背景音樂</span>${[['lullaby', '音樂盒'], ['nature', '大自然'], ['xylo', '木琴'], ['off', '關']].map(([v, n]) => `<button class="pill${(settings.music || 'off') === v ? ' on' : ''}" data-music="${v}">${n}</button>`).join('')}</div>
-      <div class="row"><span>音樂音量</span>${[[1, '小'], [2, '中'], [3, '大']].map(([v, n]) => `<button class="pill${settings.musicVol === v ? ' on' : ''}" data-mv="${v}">${n}</button>`).join('')}</div>
-      <div class="row"><span>難度</span><button class="act plain" id="pLv">難度設定</button><small class="hint" style="font-size:14px">預設會自動調整：連續做對變難一點，連續做錯變簡單</small></div>
-      <div class="row"><span>夜間模式</span><button class="pill${settings.night && !settings.nightAuto ? ' on' : ''}" data-night="on">開</button><button class="pill${!settings.night && !settings.nightAuto ? ' on' : ''}" data-night="off">關</button><button class="pill${settings.nightAuto ? ' on' : ''}" data-night="auto">傍晚自動（18:00–7:00）</button></div>
-      <div class="row"><span>安靜模式</span><button class="pill${settings.calm ? ' on' : ''}" data-k="calm" data-v="1">開</button><button class="pill${!settings.calm ? ' on' : ''}" data-k="calm" data-v="0">關</button><small class="hint" style="font-size:14px">適合容易緊張或比較敏感的孩子：關掉星星雨和跳出來慶祝的小動物、動畫放慢、音效變小聲</small></div>
-      <div class="row tiles-row"><span>選單顯示</span>${GAMES.map(g => `<button class="pill${settings.tiles.includes(g.id) ? ' on' : ''}" data-tile="${g.id}">${g.name}</button>`).join('')}<small class="hint" style="font-size:14px">建議一次 8–10 格，每一兩週換幾格；「身體小祕密」請家長陪著看</small></div>
-      <div class="row"><span>動物叫聲</span><button class="pill${settings.realFx !== false ? ' on' : ''}" data-rfx="1">真實錄音</button><button class="pill${settings.realFx === false ? ' on' : ''}" data-rfx="0">合成音效</button><small class="hint" style="font-size:14px">真實錄音來自 ESC-50 環境聲音資料集（K. J. Piczak，CC BY-NC 3.0，原始錄音來自 Freesound）</small></div>
-      <div class="row"><span>睡前故事</span>${[[1, '一晚 1 個'], [2, '一晚 2 個']].map(([v, n]) => `<button class="pill${(settings.bedN || 1) === v ? ' on' : ''}" data-bedn="${v}">${n}</button>`).join('')}<small class="hint" style="font-size:14px">每個約 4–5 分鐘；講完說晚安，畫面變全黑</small></div>
-      <div class="row"><span>聖誕節</span><button class="pill${!settings.xmasOff ? ' on' : ''}" data-xm="0">12 月自動出現、下雪</button><button class="pill${settings.xmasOff ? ' on' : ''}" data-xm="1">不要</button><small class="hint" style="font-size:14px">12 月「聖誕節」會放在選單第一格，主畫面慢慢飄雪；其他月份可以在「選單顯示」打開</small></div>
-      <div class="row"><span>選單輪換</span><button class="pill${settings.tileRotate ? ' on' : ''}" data-rot="1">每週自動換一組</button><button class="pill${!settings.tileRotate ? ' on' : ''}" data-rot="0">我自己選</button><button class="act plain" id="pTen">現在換一組 10 格</button><small class="hint" style="font-size:14px">自動換：留下最常玩的 5 款，再換 5 款比較久沒玩的</small></div>
-      <div class="row"><button class="act plain" id="pLog">學習紀錄</button></div>
-      <div class="row"><span>錄好的聲音</span>${clips.voices.map(v => `<button class="pill${settings.rec === v ? ' on' : ''}" data-rec="${v}">姐姐 ${v}</button>`).join('')}</div>
-      <div class="row"><span>英文聲音</span>${clips.enVoices.map(v => `<button class="pill${enRecV() === v ? ' on' : ''}" data-enrec="${v}">${EN_LABEL[v] || v}</button>`).join('')}</div>
-      <div class="row"><span>聲音</span><button class="pill${settings.sound ? ' on' : ''}" data-k="sound" data-v="1">開</button><button class="pill${!settings.sound ? ' on' : ''}" data-k="sound" data-v="0">關</button></div>
-      <div class="row"><button class="act" id="pNew">重新開始計時</button><button class="act plain" id="pRest">現在休息</button><button class="act plain" id="pClose">關閉</button></div>
-      <p class="hint" style="text-align:left;font-size:15px">提示：搭配 iPad 的「引導使用模式」可把小孩鎖在這個畫面。</p></div>`;
-    sheet.hidden = false;
-    sheet.querySelectorAll('.pill[data-enrec]').forEach(p => p.addEventListener('click', () => {
-      settings.enRec = p.dataset.enrec; saveSettings(); loadPacks(); unlockAudio(); say('兔子', 'Rabbit'); openPanel();
-    }));
-    sheet.querySelectorAll('.pill[data-rec]').forEach(p => p.addEventListener('click', () => {
-      settings.rec = p.dataset.rec; saveSettings(); loadPacks(); unlockAudio(); say('你好，我們一起幫兔子找家吧'); openPanel();
-    }));
-    sheet.querySelectorAll('.pill[data-music]').forEach(p => p.addEventListener('click', () => {
-      settings.music = p.dataset.music; saveSettings(); unlockAudio(); bgmSync(); openPanel();
-    }));
-    sheet.querySelectorAll('.pill[data-mv]').forEach(p => p.addEventListener('click', () => {
-      settings.musicVol = +p.dataset.mv; saveSettings(); openPanel();
-    }));
-    sheet.querySelectorAll('.pill[data-tile]').forEach(p => p.addEventListener('click', () => {
+    const t = PTABS.find(x => x.id === pnTab) || PTABS[0];
+    pshell(pnTab, `<span aria-hidden="true">${t.ic}</span>${PTITLE[pnTab]}`, panelBody[pnTab](), pnTab);
+    const on = (sel, fn) => sheet.querySelectorAll(sel).forEach(p => p.addEventListener('click', () => fn(p)));
+    const byId = (id, fn) => { const el = $(id); if (el) el.addEventListener('click', fn); };
+    on('.pill[data-enrec]', p => { settings.enRec = p.dataset.enrec; saveSettings(); loadPacks(); unlockAudio(); say('兔子', 'Rabbit'); openPanel(); });
+    on('.pill[data-rec]', p => { settings.rec = p.dataset.rec; saveSettings(); loadPacks(); unlockAudio(); say('你好，我們一起幫兔子找家吧'); openPanel(); });
+    on('.pill[data-music]', p => { settings.music = p.dataset.music; saveSettings(); unlockAudio(); bgmSync(); openPanel(); });
+    on('.pill[data-mv]', p => { settings.musicVol = +p.dataset.mv; saveSettings(); openPanel(); });
+    on('.pill[data-tile]', p => {
       const id = p.dataset.tile, i = settings.tiles.indexOf(id);
       if (i >= 0) { if (settings.tiles.length > 1) settings.tiles.splice(i, 1); } else settings.tiles.push(id);
-      saveSettings(); renderMenu(); openPanel(); sheet.querySelector('.tiles-row').scrollIntoView({ block: 'center' });
-    }));
-    sheet.querySelectorAll('.pill[data-night]').forEach(p => p.addEventListener('click', () => {
-      const v = p.dataset.night; settings.nightAuto = v === 'auto'; if (v !== 'auto') settings.night = v === 'on';
-      saveSettings(); applyNight(); openPanel();
-    }));
-    $('pLog').addEventListener('click', showLog);
-    sheet.querySelectorAll('.pill[data-rfx]').forEach(p => p.addEventListener('click', () => { settings.realFx = p.dataset.rfx === '1'; saveSettings(); unlockAudio(); playFx('woof'); openPanel(); }));
-    sheet.querySelectorAll('.pill[data-bedn]').forEach(p => p.addEventListener('click', () => { settings.bedN = +p.dataset.bedn; saveSettings(); openPanel(); }));
-    sheet.querySelectorAll('.pill[data-xm]').forEach(p => p.addEventListener('click', () => { settings.xmasOff = p.dataset.xm === '1'; saveSettings(); applyNight(); xmasScene(); renderMenu(); openPanel(); }));
-    sheet.querySelectorAll('.pill[data-rot]').forEach(p => p.addEventListener('click', () => { settings.tileRotate = p.dataset.rot === '1'; saveSettings(); openPanel(); }));
-    $('pTen').addEventListener('click', () => { rotateTiles(true); renderMenu(); openPanel(); sheet.querySelector('.tiles-row').scrollIntoView({ block: 'center' }); });
-    $('pLv').addEventListener('click', showLv);
-    sheet.querySelectorAll('.pill[data-k]').forEach(p => p.addEventListener('click', () => {
+      saveSettings(); renderMenu(); openPanel();
+    });
+    on('.pill[data-night]', p => { const v = p.dataset.night; settings.nightAuto = v === 'auto'; if (v !== 'auto') settings.night = v === 'on'; saveSettings(); applyNight(); openPanel(); });
+    on('.pill[data-rfx]', p => { settings.realFx = p.dataset.rfx === '1'; saveSettings(); unlockAudio(); playFx('woof'); openPanel(); });
+    on('.pill[data-bedn]', p => { settings.bedN = +p.dataset.bedn; saveSettings(); openPanel(); });
+    on('.pill[data-xm]', p => { settings.xmasOff = p.dataset.xm === '1'; saveSettings(); applyNight(); xmasScene(); renderMenu(); openPanel(); });
+    on('.pill[data-rot]', p => { settings.tileRotate = p.dataset.rot === '1'; saveSettings(); openPanel(); });
+    on('.pill[data-k]', p => {
       const k = p.dataset.k; let v = k === 'voice' ? p.dataset.v : +p.dataset.v;
       if (k === 'night' || k === 'sound' || k === 'calm') v = !!v;
       settings[k] = v; if (k === 'level') settings.streak = 0; if (k.startsWith('lv')) settings['st' + k.slice(2)] = 0;
       saveSettings(); applyNight(); bgmSync(); openPanel();
-    }));
-    $('pNew').addEventListener('click', () => { close(); unlockAudio(); session = null; saveSession(); showSetup(); });
-    $('pRest').addEventListener('click', () => { close(); if (!session) session = { end: Date.now(), warned: true, restEnd: null }; session.end = Date.now(); enterRest(true); });
-    $('pClose').addEventListener('click', close);
+    });
+    byId('pLog', showLog); byId('pLv', showLv);
+    byId('pTen', () => { rotateTiles(true); renderMenu(); openPanel(); });
+    byId('pNew', () => { close(); unlockAudio(); session = null; saveSession(); showSetup(); });
+    byId('pRest', () => { close(); if (!session) session = { end: Date.now(), warned: true, restEnd: null }; session.end = Date.now(); enterRest(true); });
   };
 
   // ---------- 12 月聖誕佈景：開場和選單飄雪、小聖誕樹，開場的好朋友換成聖誕節的 ----------
