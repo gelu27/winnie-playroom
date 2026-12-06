@@ -6796,7 +6796,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     { k: 'cold', name: '冷冷的冬天', sky: '❄️', bg: '#E4EAF0', say: '今天好冷，風呼呼地吹', slots: [['neck', ['圍巾', '🧣', 'Scarf']], ['hand', ['手套', '🧤', 'Gloves']], ['body', ['外套', '🧥', 'Coat']], ['feet', ['靴子', '🥾', 'Boots']]] },
     { k: 'swim', name: '去海邊玩水', sky: '🏖️', bg: '#D4E8EE', say: '今天要去海邊玩水', slots: [['body', ['泳衣', '🩱', 'Swimsuit']], ['eyes', ['蛙鏡', '🥽', 'Goggles']], ['hand', ['游泳圈', '🛟', 'Swim ring']]] },
   ];
-  const DRESS_POS = { head: [50, 8], eyes: [50, 19], neck: [50, 35], body: [50, 52], hand: [16, 63], feet: [50, 93] };
+  const DRESS_POS = { head: [50, 9], eyes: [50, 24], neck: [50, 38], body: [50, 53], hand: [18, 66], feet: [50, 95] };
   let dressN = 0;
   const startDress = () => {
     const L = lvOf('dress'), W = DRESS_W[dressN++ % (L <= 2 ? 3 : DRESS_W.length)];
