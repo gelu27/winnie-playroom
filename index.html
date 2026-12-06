@@ -607,6 +607,17 @@ svg.ic { display: inline-block; vertical-align: middle; width: 1.2em; height: 1.
 .halfpic svg { width: 100%; height: 100%; }
 .halfpic.L { clip-path: inset(-10% 50% -10% -10%); }
 .halfpic.R { clip-path: inset(-10% -10% -10% 50%); }
+.halfpic.T { clip-path: inset(-10% -10% 50% -10%); }
+.halfpic.B { clip-path: inset(50% -10% -10% -10%); }
+.halfpic.Q { clip-path: inset(-10% 50% 50% -10%); }
+/* 4 級的陷阱選項：同一邊的半張，移到另一半的位置 */
+.halfpic.Ls { clip-path: inset(-10% 50% -10% -10%); transform: translateX(50%); }
+.halfpic.Ts { clip-path: inset(-10% -10% 50% -10%); transform: translateY(50%); }
+.qopt .halfpic.Ls, .qopt .halfpic.Ts { transition: none; }
+.halfbox.hz::after { top: 50%; bottom: auto; left: 8%; right: 8%; border-left: none; border-top: 3px dashed color-mix(in srgb, var(--ink) 25%, transparent); }
+.halfbox.qt::after { top: 8%; bottom: 8%; left: 50%; border-left: 3px dashed color-mix(in srgb, var(--ink) 25%, transparent); box-shadow: none; }
+.halfbox.qt::before { content: ""; position: absolute; left: 8%; right: 8%; top: 50%; border-top: 3px dashed color-mix(in srgb, var(--ink) 25%, transparent); pointer-events: none; transition: opacity .6s ease; }
+.halfbox:has(.full)::before { opacity: 0; }
 /* 2. 摺摺看 */
 .netbox { width: min(46vw, 42vh, 340px); aspect-ratio: 1; border-radius: 30px; background: var(--panel); box-shadow: var(--sink); padding: 14px; box-sizing: border-box; }
 .netbox svg { width: 100%; height: 100%; display: block; }
@@ -1055,6 +1066,11 @@ body:has(#bed:not([hidden])) { background: #12161F; }
 .maze .mwall path, .maze .mwall rect { stroke: #8E6A4A; stroke-width: 12; stroke-linecap: round; fill: none; }
 .maze .mpath { fill: none; stroke: #F2C36B; stroke-width: 22; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
 .maze text { font-size: 62px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.maze .mwhoG { transition: transform .15s linear; pointer-events: none; }
+.maze .mwho { font-size: 72px; }
+.maze .mhalo { fill: #F6E3A8; opacity: .55; }
+.maze .mhint { fill: #E9B85C; opacity: .3; animation: mhint 2.4s ease-in-out infinite; pointer-events: none; }
+@keyframes mhint { 50% { opacity: .7; } }
 .maze .mgoal { animation: breatheS 2s ease-in-out infinite; }
 .maze.won .mwho { animation: hop .6s ease 3; transform-box: fill-box; transform-origin: center; }
 .maze.won .mfloor { fill: #F3E6B8; }
@@ -3448,25 +3464,41 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   };
 
   // ---------- 1. 猜猜另一半 ----------
-  const HALF_ITEMS = [['蘋果','🍎','Apple'],['草莓','🍓','Strawberry'],['蝴蝶','🦋','Butterfly'],['瓢蟲','🐞','Ladybug'],['花','🌸','Flower'],['房子','🏠','House'],['聖誕樹','🎄','Christmas tree'],['貓咪','🐱','Cat'],['小熊','🐻','Bear'],['貓熊','🐼','Panda'],['小豬','🐷','Pig'],['青蛙','🐸','Frog'],['香菇','🍄','Mushroom'],['皇冠','👑','Crown'],['漢堡','🍔','Hamburger'],['杯子蛋糕','🧁','Cupcake'],['鈴鐺','🔔','Bell'],['獅子','🦁','Lion'],['老虎','🐯','Tiger'],['兔子','🐰','Rabbit'],
-    ['西瓜','🍉','Watermelon'],['鳳梨','🍍','Pineapple'],['雨傘','☂️','Umbrella'],['火箭','🚀','Rocket'],['汽車','🚗','Car'],['公車','🚌','Bus'],['帆船','⛵','Sailboat'],['飛機','✈️','Airplane'],['小雞','🐥','Chick'],['企鵝','🐧','Penguin'],['章魚','🐙','Octopus'],['無尾熊','🐨','Koala'],['蛋糕','🍰','Cake'],['冰淇淋','🍦','Ice cream'],['檸檬','🍋','Lemon'],['葡萄','🍇','Grapes'],['太陽','☀️','Sun'],['彩虹','🌈','Rainbow'],['吉他','🎸','Guitar'],['鬧鐘','⏰','Alarm clock']]
-    .map(([name, pic, en]) => ({ name, en, pic }))
-    .concat(['圓形', '三角形', '正方形', '星形', '心形', '菱形', '六邊形'].map(n => { const s = SHAPES.find(x => x.name === n); return { name: n, en: s.en, shape: s }; }));
+  // 2026-12 加深：分組（臉、動物、水果、點心、交通工具、東西、形狀），2 級起選項都是同一組、長得像的
+  // 3 級起也會上下切（看上半、找下半）；4 級：只看到一小塊（四分之一）猜是什麼，或在「同一個東西的另一邊」和真正的另一半之間挑
+  const HALF_GROUPS = {
+    face: [['貓咪','🐱','Cat'],['小熊','🐻','Bear'],['貓熊','🐼','Panda'],['小豬','🐷','Pig'],['青蛙','🐸','Frog'],['獅子','🦁','Lion'],['老虎','🐯','Tiger'],['兔子','🐰','Rabbit'],['無尾熊','🐨','Koala'],['小狗','🐶','Dog'],['狐狸','🦊','Fox'],['猴子','🐵','Monkey'],['倉鼠','🐹','Hamster'],['乳牛','🐮','Cow']],
+    animal: [['蝴蝶','🦋','Butterfly'],['瓢蟲','🐞','Ladybug'],['小雞','🐥','Chick'],['企鵝','🐧','Penguin'],['章魚','🐙','Octopus'],['烏龜','🐢','Turtle'],['螃蟹','🦀','Crab'],['小魚','🐟','Fish'],['鯨魚','🐳','Whale'],['恐龍','🦕','Dinosaur'],['蝸牛','🐌','Snail'],['蜜蜂','🐝','Bee'],['貓頭鷹','🦉','Owl'],['獨角獸','🦄','Unicorn']],
+    fruit: [['蘋果','🍎','Apple'],['草莓','🍓','Strawberry'],['西瓜','🍉','Watermelon'],['鳳梨','🍍','Pineapple'],['檸檬','🍋','Lemon'],['葡萄','🍇','Grapes'],['橘子','🍊','Orange'],['桃子','🍑','Peach'],['梨子','🍐','Pear'],['香蕉','🍌','Banana'],['櫻桃','🍒','Cherry'],['奇異果','🥝','Kiwi'],['番茄','🍅','Tomato']],
+    food: [['漢堡','🍔','Hamburger'],['杯子蛋糕','🧁','Cupcake'],['蛋糕','🍰','Cake'],['冰淇淋','🍦','Ice cream'],['香菇','🍄','Mushroom'],['甜甜圈','🍩','Donut'],['披薩','🍕','Pizza'],['玉米','🌽','Corn'],['紅蘿蔔','🥕','Carrot']],
+    vehicle: [['火箭','🚀','Rocket'],['汽車','🚗','Car'],['公車','🚌','Bus'],['帆船','⛵','Sailboat'],['飛機','✈️','Airplane'],['計程車','🚕','Taxi'],['消防車','🚒','Fire truck'],['腳踏車','🚲','Bicycle'],['火車','🚂','Train'],['直升機','🚁','Helicopter'],['救護車','🚑','Ambulance'],['警車','🚓','Police car']],
+    thing: [['花','🌸','Flower'],['房子','🏠','House'],['聖誕樹','🎄','Christmas tree'],['皇冠','👑','Crown'],['鈴鐺','🔔','Bell'],['雨傘','☂️','Umbrella'],['太陽','☀️','Sun'],['彩虹','🌈','Rainbow'],['吉他','🎸','Guitar'],['鬧鐘','⏰','Alarm clock'],['氣球','🎈','Balloon'],['星星','⭐','Star']],
+  };
+  const HALF_ITEMS = Object.entries(HALF_GROUPS).flatMap(([g, list]) => list.map(([name, pic, en]) => ({ name, en, pic, g })))
+    .concat(['圓形', '三角形', '正方形', '星形', '心形', '菱形', '六邊形'].map(n => { const s = SHAPES.find(x => x.name === n); return { name: n, en: s.en, shape: s, g: 'shape' }; }));
   const hHtml = (it) => it.shape ? pieceSVG(it.shape) : it.pic;
+  // 切法：L＝看左半（找右半）、T＝看上半（找下半）、Q＝只看到左上四分之一
+  const HALF_OTHER = { L: 'R', T: 'B' };
   let halfBag = [];
-  const HALF = { modes: [['q', '']], run: { q: (stage, tray, again) => quizRun(stage, tray, 3, (i) => {
+  const HALF = { modes: [['q', '']], run: { q: (stage, tray, again) => { const L0 = lvOf('half'); quizRun(stage, tray, L0 >= 3 ? 4 : 3, (i) => {
     if (halfBag.length < 1) halfBag = shuffle(HALF_ITEMS);
     const L = lvOf('half'), it = halfBag.pop(), rev = i % 2 === 1;
-    // 3 級：選項是同一類的（形狀配形狀、動物配動物），比較像
-    const pool = L >= 3 ? HALF_ITEMS.filter(x => !!x.shape === !!it.shape) : HALF_ITEMS;
-    const opts = shuffle([it, ...others(pool, it, L)]);
+    const cut = L >= 4 && !rev && Math.random() < .5 ? 'Q' : L >= 3 && Math.random() < .5 ? 'T' : L >= 2 && Math.random() < .25 ? 'T' : 'L';
+    // 1 級：3 個選項、什麼都有；2 級起：同一組（臉配臉、水果配水果）；3 級起 4 個選項
+    const pool = L >= 2 ? HALF_ITEMS.filter(x => x.g === it.g) : HALF_ITEMS;
+    const n = L >= 3 ? 3 : 2;
+    let opts = shuffle([it, ...others(pool, it, n)]).map(o => ({ o, cls: rev ? HALF_OTHER[cut] || 'R' : '' }));
+    // 4 級找另一半：其中一個選項是「同一個東西、但是同一邊」（拼不起來），要看清楚是哪一邊
+    if (L >= 4 && rev && it.g !== 'shape') { const k = opts.findIndex(x => x.o !== it); if (k >= 0) opts[k] = { o: it, cls: cut + 's', same: true }; }
+    opts = shuffle(opts);
+    const ok = opts.findIndex(x => x.o === it && !x.same);
     return {
-      html: `<div class="halfbox"><div class="halfpic L">${hHtml(it)}</div></div>`,
-      opts: opts.map(o => `<div class="halfpic${rev ? ' R' : ''}">${hHtml(o)}</div>`), ok: opts.indexOf(it), cls: 'half',
-      ask: () => say(rev ? '另一半在哪裡呢？找出來拼起來' : '只看到一半，猜猜看是什麼？'),
-      right: (st) => { const p = st.querySelector('.halfpic'); p.classList.remove('L'); p.classList.add('full'); sayName(it.name, it.en, `是${it.name}`); },
+      html: `<div class="halfbox${cut === 'T' ? ' hz' : cut === 'Q' ? ' qt' : ''}"><div class="halfpic ${cut}" data-n="${it.name}">${hHtml(it)}</div></div>`,
+      opts: opts.map(x => `<div class="halfpic ${x.cls}" data-n="${x.same ? '' : x.o.name}">${hHtml(x.o)}</div>`), ok, cls: 'half',
+      ask: () => say(rev ? '另一半在哪裡呢？找出來拼起來' : cut === 'Q' ? '只看到一小塊，猜猜看是什麼？' : '只看到一半，猜猜看是什麼？'),
+      right: (st) => { const p = st.querySelector('.halfpic'); p.classList.remove('L', 'T', 'Q'); p.classList.add('full'); sayName(it.name, it.en, `是${it.name}`); },
     };
-  }, again) } };
+  }, again); } } };
   const startHalf = () => modeGame(HALF);
 
   // ---------- 2. 摺摺看（展開圖和立體） ----------
@@ -4560,6 +4592,8 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     }
     return cells;
   };
+  // 平板好操作（2026-12）：手指不用對準格子，也不用一格一格拖。點一下想去的方向，小動物就自己沿著走道走到下一個岔路口；
+  // 手指按著拖，小動物會跟著手指走（隔著牆也會自己繞過去，最多繞 3 格）；撞牆只輕輕晃一下；停太久會亮出下兩格的小圓點
   const MAZE = { modes: [['q', '']], run: { q: (stage, tray, again) => {
     const L = lvOf('maze'), [W, H] = [[3, 2], [4, 3], [5, 4], [6, 5]][L - 1], C = 100, maze = makeMaze(W, H);
     const pairs = [['🐰', '🥕', '小兔子', '紅蘿蔔'], ['🐶', '🦴', '小狗', '骨頭'], ['🐱', '🐟', '小貓', '小魚'], ['🐝', '🌸', '小蜜蜂', '花'], ['🐼', '🎋', '貓熊', '竹子']];
@@ -4570,35 +4604,120 @@ body:has(#bed:not([hidden])) { background: #12161F; }
       if (c.r && x < W - 1) s += `<path d="M${(x + 1) * C} ${y * C}v${C}"/>`;
       if (c.b && y < H - 1) s += `<path d="M${x * C} ${(y + 1) * C}h${C}"/>`;
     }
-    stage.innerHTML = `<div class="mazewrap"><svg class="maze" viewBox="-8 -8 ${W * C + 16} ${H * C + 16}"><rect x="0" y="0" width="${W * C}" height="${H * C}" rx="14" class="mfloor"/><polyline class="mpath" points=""/><g class="mwall">${s}<rect x="0" y="0" width="${W * C}" height="${H * C}" rx="14" fill="none"/></g>
-      <text class="mgoal" x="${(W - .5) * C}" y="${(H - .5) * C}">${goal}</text><text class="mwho" x="${C / 2}" y="${C / 2}">${who}</text></svg></div>`;
-    const svg = stage.querySelector('svg'), whoEl = svg.querySelector('.mwho'), path = svg.querySelector('.mpath');
-    let cx = 0, cy = 0, trail = [[C / 2, C / 2]], drag = false, done = false, bumps = 0, farHint = false;
+    stage.innerHTML = `<div class="mazewrap"><svg class="maze" viewBox="-8 -8 ${W * C + 16} ${H * C + 16}"><rect x="0" y="0" width="${W * C}" height="${H * C}" rx="14" class="mfloor"/><polyline class="mpath" points=""/><g class="mhints"></g><g class="mwall">${s}<rect x="0" y="0" width="${W * C}" height="${H * C}" rx="14" fill="none"/></g>
+      <text class="mgoal" x="${(W - .5) * C}" y="${(H - .5) * C}">${goal}</text><g class="mwhoG" style="transform:translate(${C / 2}px,${C / 2}px)"><circle class="mhalo" r="42"/><text class="mwho" x="0" y="0">${who}</text></g></svg></div>`;
+    const svg = stage.querySelector('svg'), whoG = svg.querySelector('.mwhoG'), whoEl = svg.querySelector('.mwho'), path = svg.querySelector('.mpath'), hints = svg.querySelector('.mhints');
+    let cx = 0, cy = 0, trail = [[C / 2, C / 2]], drag = false, done = false, bumps = 0, bumpAt = 0, plan = [], ticking = false, finger = null, idleT = 0, hintN = 0, mode = '';
     const open = (x, y, nx, ny) => { if (nx < 0 || ny < 0 || nx >= W || ny >= H) return false; if (nx > x) return !maze[y][x].r; if (nx < x) return !maze[y][nx].r; if (ny > y) return !maze[y][x].b; return !maze[ny][x].b; };
+    const nbrs = (x, y) => [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => [x + dx, y + dy]).filter(([a, b]) => open(x, y, a, b));
+    // 最短路（不含起點）；max 限制最多幾步，超過就當作找不到
+    const route = (tx, ty, max = 99) => {
+      const prev = { [cx + ',' + cy]: null }, q = [[cx, cy, 0]];
+      while (q.length) {
+        const [x, y, d] = q.shift();
+        if (x === tx && y === ty) { const out = []; let k = x + ',' + y; while (prev[k]) { out.unshift(k.split(',').map(Number)); k = prev[k]; } return out; }
+        if (d >= max) continue;
+        for (const [a, b] of nbrs(x, y)) if (!((a + ',' + b) in prev)) { prev[a + ',' + b] = x + ',' + y; q.push([a, b, d + 1]); }
+      }
+      return null;
+    };
+    // 沿著走道一直走，走到岔路口、死路或終點才停
+    const corridor = (dx, dy) => {
+      const out = []; let [x, y, px, py] = [cx, cy, cx, cy];
+      if (!open(x, y, x + dx, y + dy)) return out;
+      [x, y] = [x + dx, y + dy]; out.push([x, y]);
+      while (!(x === W - 1 && y === H - 1)) {
+        const nx = nbrs(x, y).filter(([a, b]) => !(a === px && b === py));
+        if (nx.length !== 1) break;
+        [px, py] = [x, y]; [x, y] = nx[0]; out.push([x, y]);
+      }
+      return out;
+    };
     const loc = (e) => { const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal; return [vb.x + (e.clientX - r.left) / r.width * vb.width, vb.y + (e.clientY - r.top) / r.height * vb.height]; };
-    const move = (e) => {
-      if (done) return;
-      const [px, py] = loc(e), nx = Math.floor(px / C), ny = Math.floor(py / C);
-      if (nx === cx && ny === cy) return;
-      if (Math.abs(nx - cx) + Math.abs(ny - cy) !== 1) { if (e.type === 'pointerdown') { whoEl.classList.remove('hey'); void whoEl.getBBox(); whoEl.classList.add('hey'); if (!farHint) { farHint = true; say(`從${wn}這裡開始，一格一格走`); } } return; }
-      if (!open(cx, cy, nx, ny)) { if (++bumps % 3 === 1) { ding(300); whoEl.classList.remove('bump'); void whoEl.getBBox(); whoEl.classList.add('bump'); } return; }
+    const bump = () => {
+      if (Date.now() - bumpAt < 700) return; bumpAt = Date.now(); bumps++;
+      ding(300); whoEl.classList.remove('bump'); void whoEl.getBBox(); whoEl.classList.add('bump');
+      if (bumps === 4 || bumps === 9) later(showHint, 500);
+    };
+    // 手指往哪個方向：先試偏得比較多的方向，走不通再試另一個方向
+    const dirs = (px, py) => {
+      const dx = px - (cx + .5) * C, dy = py - (cy + .5) * C, ax = Math.abs(dx), ay = Math.abs(dy);
+      const hx = [Math.sign(dx), 0], hy = [0, Math.sign(dy)];
+      const out = ax >= ay ? [hx, hy] : [hy, hx];
+      return out.filter(([a, b], k) => (a || b) && (k === 0 || Math.min(ax, ay) > C * .25));
+    };
+    // 手指在哪裡 → 排好要走的格子
+    const aim = (px, py) => {
+      const fx = Math.max(0, Math.min(W - 1, Math.floor(px / C))), fy = Math.max(0, Math.min(H - 1, Math.floor(py / C)));
+      if ((fx === cx && fy === cy) || Math.hypot(px - (cx + .5) * C, py - (cy + .5) * C) < C * .38) { plan = []; return; }
+      const r = route(fx, fy, 3);
+      if (r && r.length) { plan = r; mode = 'route'; return; }
+      for (const [a, b] of dirs(px, py)) if (open(cx, cy, cx + a, cy + b)) { plan = [[cx + a, cy + b]]; mode = 'dir'; return; }
+      plan = []; bump();
+    };
+    const step = ([nx, ny]) => {
       // 走回頭路就把線收回來
       if (trail.length > 1 && trail[trail.length - 2][0] === (nx + .5) * C && trail[trail.length - 2][1] === (ny + .5) * C) trail.pop(); else trail.push([(nx + .5) * C, (ny + .5) * C]);
-      cx = nx; cy = ny; ding(520 + trail.length * 15);
-      whoEl.setAttribute('x', (cx + .5) * C); whoEl.setAttribute('y', (cy + .5) * C);
+      cx = nx; cy = ny; ding(520 + Math.min(trail.length, 30) * 15);
+      whoG.style.transform = `translate(${(cx + .5) * C}px,${(cy + .5) * C}px)`;
       path.setAttribute('points', trail.map(p => p.join(',')).join(' '));
+      hints.innerHTML = ''; clearTimeout(idleT); idleT = later(showHint, 12000);
       if (cx === W - 1 && cy === H - 1) {
-        done = true; lvOk(); if (bumps < 3) lvOk();
+        done = true; plan = []; lvOk(); if (bumps < 3 && hintN === 0) lvOk();
         svg.classList.add('won'); ding(880); setTimeout(() => ding(1100), 160);
         say(`${wn}找到${gn}了`);
         later(() => finishFree(again), 1600);
       }
     };
-    svg.addEventListener('pointerdown', (e) => { drag = true; try { svg.setPointerCapture(e.pointerId); } catch {} move(e); });
-    svg.addEventListener('pointermove', (e) => { if (drag) move(e); });
-    const up = () => { drag = false; };
+    const tick = () => {
+      if (done) { ticking = false; return; }
+      if (!plan.length && drag && finger) aim(...finger);
+      if (!plan.length) { ticking = false; return; }
+      const nx = plan.shift();
+      if (!open(cx, cy, nx[0], nx[1])) { plan = []; ticking = false; return; }
+      step(nx);
+      later(tick, 150);
+    };
+    const go = () => { if (!ticking && plan.length) { ticking = true; tick(); } };
+    // 小提示：亮出接下來的 2 格（不說答案在哪，只是一點點方向）
+    const showHint = () => {
+      if (done) return;
+      const r = route(W - 1, H - 1); if (!r) return;
+      hintN++;
+      hints.innerHTML = r.slice(0, 2).map(([x, y], k) => `<circle class="mhint" style="animation-delay:${k * .3}s" cx="${(x + .5) * C}" cy="${(y + .5) * C}" r="16"/>`).join('');
+      if (hintN === 1) say('跟著亮亮的圓點走');
+      idleT = later(showHint, 15000);
+    };
+    svg.addEventListener('pointerdown', (e) => {
+      if (done) return;
+      drag = true; try { svg.setPointerCapture(e.pointerId); } catch {}
+      finger = loc(e); aim(...finger); go();
+    });
+    svg.addEventListener('pointermove', (e) => {
+      if (!drag || done) return;
+      finger = loc(e);
+      // 手指換到別的格子，就重新排路線
+      const fx = Math.floor(finger[0] / C), fy = Math.floor(finger[1] / C), last = plan[plan.length - 1];
+      if (mode === 'route' && last && last[0] === fx && last[1] === fy) return;
+      aim(...finger); go();
+    });
+    // 放開手指：如果手指指的地方還沒走到，就朝那個方向沿著走道走到岔路口（手指那一格在路上就停在那裡）
+    const up = () => {
+      if (!drag) return; drag = false;
+      if (!done && finger && (!plan.length || mode === 'dir') && Math.hypot(finger[0] - (cx + .5) * C, finger[1] - (cy + .5) * C) >= C * .38) {
+        const fx = Math.floor(finger[0] / C), fy = Math.floor(finger[1] / C);
+        for (const [a, b] of dirs(...finger)) {
+          let run = corridor(a, b); const k = run.findIndex(([x, y]) => x === fx && y === fy);
+          if (k >= 0) run = run.slice(0, k + 1);
+          if (run.length) { plan = run; mode = 'run'; break; }
+        }
+        go();
+      }
+      finger = null;
+    };
     svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
     tray.innerHTML = ''; roundActive = true;
+    idleT = later(showHint, 15000);
     say(`用手指帶${wn}走，去找${gn}。碰到牆壁要換一條路`);
   } } };
   const startMaze = () => modeGame(MAZE);
