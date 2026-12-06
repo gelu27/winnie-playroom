@@ -1,0 +1,66 @@
+# 自動試玩：每次開 PR（或在 Actions 頁按「Run workflow」）時，
+# 1. 快速檢查程式語法與語音檔是否齊全（幾秒鐘）
+# 2. 用模擬 iPad 把每款遊戲玩一遍（約 10 分鐘）
+# 結果會出現在 PR 下方的勾勾／叉叉，點「Details」→「Summary」看表格。
+name: 自動試玩
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      n:
+        description: '每款遊戲操作幾次'
+        default: '8'
+
+concurrency:
+  group: autotest-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  quick-check:
+    name: 快速檢查
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/check/static-check.js
+
+  play:
+    name: 模擬 iPad 試玩
+    needs: quick-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 安裝瀏覽器
+        run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+      - name: 開本機伺服器
+        run: |
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 2
+      - name: 每款遊戲試玩
+        env:
+          N: ${{ github.event.inputs.n || '8' }}
+          ONLY: animals,colors,shapes,count,tidy,dots,learn,sound,size,shadow,sort,help,puzzle,weather,half,net,clock,abc,kana,zhuyin,mul,add,princess,fruit,keys,safe,xtree,xgift,xdeer,xcookie,xsock,xsnow,xbell,xword
+          OUT: out/play
+        run: node tools/autotest/play.js
+      - name: 判定結果
+        run: node tools/autotest/gate.js out/play/results-ipad-*.json
+      - name: 上傳截圖與紀錄
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: autotest-results
+          path: out/
+          retention-days: 14
