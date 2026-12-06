@@ -831,6 +831,19 @@ svg.ic { display: inline-block; vertical-align: middle; width: 1.2em; height: 1.
 .plweed.away, .plbug.away { transform: translateY(-60px); opacity: 0; }
 .pldays { position: absolute; right: 5%; top: 8%; display: flex; gap: 8px; } .pldays i { width: 18px; height: 18px; border-radius: 50%; background: #D8CFC0; } .pldays i.on { background: var(--ok); }
 .pltools { display: flex; gap: 26px; justify-content: center; } .pltool { font-size: min(10vw, 12vh, 88px); touch-action: none; cursor: grab; padding: 10px 18px; border-radius: 22px; background: var(--bg); box-shadow: var(--lift); }
+/* 教具：水彩紙紋＋木頭厚度（家長 2026-12-06 選「水彩為主＋教具木頭立體感」） */
+:root { --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .38  0 0 0 0 .29  0 0 0 0 .2  0 0 0 .22 0'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>"); --sheen: linear-gradient(160deg, rgba(255,255,255,.4), rgba(255,255,255,0) 42%, rgba(70,45,20,.12)); --thick: 0 4px 0 rgba(110,80,50,.35), 0 9px 14px rgba(70,50,30,.18); }
+.shape-board, .spbox, .bdmat { position: relative; }
+.shape-board::after, .spbox::after, .bdmat::after, .bdrows::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--grain); pointer-events: none; mix-blend-mode: multiply; z-index: 0; }
+.bdrows { position: relative; }
+#app .sz.cube, #app .sz.rods, #app .sz.stair { background-image: var(--grain), var(--sheen); box-shadow: var(--thick), inset 0 1px 0 rgba(255,255,255,.45); }
+#app .sz-rods .sz.rods, #app .sz-stair .sz.stair { box-shadow: 0 3px 0 rgba(110,80,50,.35), 0 6px 10px rgba(70,50,30,.16), inset 0 1px 0 rgba(255,255,255,.45); }
+#app .ctab { background-image: var(--grain), var(--sheen); }
+#app .spbox { background-image: var(--grain), var(--sheen), repeating-linear-gradient(92deg, rgba(0,0,0,0) 0 22px, rgba(110,80,50,.08) 22px 24px); box-shadow: var(--thick), var(--lift); }
+#app .spcell { background-image: var(--grain), linear-gradient(180deg, rgba(70,45,20,.10), rgba(255,255,255,0) 30%); }
+.piece svg > g:first-of-type, .hole svg > g.h, .clock .rim, .clock .ear, .bell svg > path, .sphint svg path { filter: url(#wcInk); }
+.clock .face { fill: #FBF6EC; }
+.clockbox { filter: drop-shadow(0 6px 6px rgba(70,50,30,.18)); }
 /* 認識身體 */
 .kidbox { position: relative; flex: 1 1 0; height: auto; min-height: 0; max-height: min(64vh, 560px); aspect-ratio: 200 / 340; }
 .qz .stage:has(> .kidbox) { overflow: hidden; }
