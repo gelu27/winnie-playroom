@@ -452,6 +452,8 @@ svg.ic { display: inline-block; vertical-align: middle; width: 1.2em; height: 1.
 .pn-count b { font-weight: 400; font-size: 34px; color: var(--ink); font-variant-numeric: tabular-nums; }
 .pn-count .warn { color: color-mix(in srgb, var(--wood) 80%, var(--ink)); }
 .tgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; margin-top: 10px; }
+.tg-head { display: flex; align-items: center; gap: 8px; margin-top: 22px; color: var(--ink); font-size: 18px; }
+.tg-head small { margin-left: auto; font-size: 15px; color: var(--soft); font-variant-numeric: tabular-nums; }
 .pn .ptile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 96px; padding: 10px 4px 8px; border-radius: 20px; border: 3px dashed color-mix(in srgb, var(--ink) 16%, transparent); background: transparent; font-size: 15px; line-height: 1.25; cursor: pointer; color: var(--soft); }
 .ptile .tp { font-size: 32px; line-height: 1; filter: grayscale(.7) opacity(.55); }
 .ptile .tp .txtpic { font-size: 28px; }
@@ -7646,6 +7648,21 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     $('lvReset').addEventListener('click', () => { settings.lv = {}; saveSettings(); showLv(); });
   };
 
+  // 家長選單：依蒙特梭利教室的區域分組（沒分到的放「其他」）
+  const TILE_GROUPS = [
+    ['🧹', '日常生活', 'tidy help dress plant body safe'],
+    ['🎨', '感官與思考', 'colors shapes size shadow sound sort half net puzzle memory pattern place maze bells'],
+    ['🔢', '數學', 'count dots add mul beads spindle clock'],
+    ['🔤', '語文', 'learn abc kana zhuyin sandp keys taigi book'],
+    ['🌏', '自然與世界', 'animals weather world map grow'],
+    ['💗', '心情、律動與故事', 'feel share rhythm princess fruit sleep xmas'],
+  ];
+  const tileGroups = () => {
+    const used = new Set();
+    const out = TILE_GROUPS.map(([ic, nm, ids]) => [ic, nm, ids.split(' ').map(id => GAMES.find(g => g.id === id)).filter(Boolean).map(g => (used.add(g.id), g))]);
+    const rest = GAMES.filter(g => !used.has(g.id)); if (rest.length) out.push(['🧩', '其他', rest]);
+    return out.filter(x => x[2].length);
+  };
   const VTINT = ['var(--sun)', 'var(--water)', 'var(--ok)', 'var(--lilac)', 'var(--land)'];
   const panelBody = {
     time: () => {
@@ -7677,7 +7694,8 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     menu: () => {
       const n = settings.tiles.length;
       return `<div class="pn-count"><b>${n}</b> 格在選單上 <span class="${n > 12 ? 'warn' : ''}">${n > 12 ? '有點多，建議一次 8–10 格' : '建議一次 8–10 格，每一兩週換幾格'}</span></div>
-        <div class="tgrid tiles-row">${GAMES.map(g => `<button class="pill ptile${settings.tiles.includes(g.id) ? ' on' : ''}" data-tile="${g.id}" aria-pressed="${settings.tiles.includes(g.id)}">${tpic(g)}<span>${g.name}</span></button>`).join('')}</div>
+        ${tileGroups().map(([ic, nm, gs]) => `<h4 class="pn-group tg-head"><span aria-hidden="true">${ic}</span>${nm}<small>${gs.filter(g => settings.tiles.includes(g.id)).length} / ${gs.length}</small></h4>
+        <div class="tgrid tiles-row">${gs.map(g => `<button class="pill ptile${settings.tiles.includes(g.id) ? ' on' : ''}" data-tile="${g.id}" aria-pressed="${settings.tiles.includes(g.id)}">${tpic(g)}<span>${g.name}</span></button>`).join('')}</div>`).join('')}
         <p class="pn-note">「身體小祕密」請家長陪著看。</p>
         <h4 class="pn-group">換一換</h4>
         ${prow('選單輪換', pseg([['1', '每週自動換一組', settings.tileRotate], ['0', '我自己選', !settings.tileRotate]].map(([v, n, on]) => [`data-rot="${v}"`, n, on]), '選單輪換'), '自動換：留下最常玩的 5 款，再換 5 款比較久沒玩的')}
