@@ -1066,7 +1066,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
 .maze .mwall path, .maze .mwall rect { stroke: #8E6A4A; stroke-width: 12; stroke-linecap: round; fill: none; }
 .maze .mpath { fill: none; stroke: #F2C36B; stroke-width: 22; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
 .maze text { font-size: 62px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
-.maze .mwhoG { transition: transform .15s linear; pointer-events: none; }
+.maze .mwhoG { transition: transform .13s linear; pointer-events: none; }
 .maze .mwho { font-size: 72px; }
 .maze .mhalo { fill: #F6E3A8; opacity: .55; }
 .maze .mhint { fill: #E9B85C; opacity: .3; animation: mhint 2.4s ease-in-out infinite; pointer-events: none; }
@@ -3483,7 +3483,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   const HALF = { modes: [['q', '']], run: { q: (stage, tray, again) => { const L0 = lvOf('half'); quizRun(stage, tray, L0 >= 3 ? 4 : 3, (i) => {
     if (halfBag.length < 1) halfBag = shuffle(HALF_ITEMS);
     const L = lvOf('half'), it = halfBag.pop(), rev = i % 2 === 1;
-    const cut = L >= 4 && !rev && Math.random() < .5 ? 'Q' : L >= 3 && Math.random() < .5 ? 'T' : L >= 2 && Math.random() < .25 ? 'T' : 'L';
+    const r = Math.random(), cut = L >= 4 && !rev && r < .35 ? 'Q' : r < (L >= 3 ? .5 : L >= 2 ? .25 : 0) + (L >= 4 && !rev ? .35 : 0) ? 'T' : 'L';
     // 1 級：3 個選項、什麼都有；2 級起：同一組（臉配臉、水果配水果）；3 級起 4 個選項
     const pool = L >= 2 ? HALF_ITEMS.filter(x => x.g === it.g) : HALF_ITEMS;
     const n = L >= 3 ? 3 : 2;
@@ -4593,7 +4593,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     return cells;
   };
   // 平板好操作（2026-12）：手指不用對準格子，也不用一格一格拖。點一下想去的方向，小動物就自己沿著走道走到下一個岔路口；
-  // 手指按著拖，小動物會跟著手指走（隔著牆也會自己繞過去，最多繞 3 格）；撞牆只輕輕晃一下；停太久會亮出下兩格的小圓點
+  // 手指按著拖，小動物會跟著手指走（隔著牆也會自己繞過去，最多繞 4 格）；撞牆只輕輕晃一下；停太久會亮出下兩格的小圓點
   const MAZE = { modes: [['q', '']], run: { q: (stage, tray, again) => {
     const L = lvOf('maze'), [W, H] = [[3, 2], [4, 3], [5, 4], [6, 5]][L - 1], C = 100, maze = makeMaze(W, H);
     const pairs = [['🐰', '🥕', '小兔子', '紅蘿蔔'], ['🐶', '🦴', '小狗', '骨頭'], ['🐱', '🐟', '小貓', '小魚'], ['🐝', '🌸', '小蜜蜂', '花'], ['🐼', '🎋', '貓熊', '竹子']];
@@ -4607,7 +4607,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     stage.innerHTML = `<div class="mazewrap"><svg class="maze" viewBox="-8 -8 ${W * C + 16} ${H * C + 16}"><rect x="0" y="0" width="${W * C}" height="${H * C}" rx="14" class="mfloor"/><polyline class="mpath" points=""/><g class="mhints"></g><g class="mwall">${s}<rect x="0" y="0" width="${W * C}" height="${H * C}" rx="14" fill="none"/></g>
       <text class="mgoal" x="${(W - .5) * C}" y="${(H - .5) * C}">${goal}</text><g class="mwhoG" style="transform:translate(${C / 2}px,${C / 2}px)"><circle class="mhalo" r="42"/><text class="mwho" x="0" y="0">${who}</text></g></svg></div>`;
     const svg = stage.querySelector('svg'), whoG = svg.querySelector('.mwhoG'), whoEl = svg.querySelector('.mwho'), path = svg.querySelector('.mpath'), hints = svg.querySelector('.mhints');
-    let cx = 0, cy = 0, trail = [[C / 2, C / 2]], drag = false, done = false, bumps = 0, bumpAt = 0, plan = [], ticking = false, finger = null, idleT = 0, hintN = 0, mode = '';
+    let cx = 0, cy = 0, trail = [[C / 2, C / 2]], drag = false, done = false, bumps = 0, bumpAt = 0, plan = [], ticking = false, finger = null, downAt = null, idleT = 0, hintN = 0, mode = '';
     const open = (x, y, nx, ny) => { if (nx < 0 || ny < 0 || nx >= W || ny >= H) return false; if (nx > x) return !maze[y][x].r; if (nx < x) return !maze[y][nx].r; if (ny > y) return !maze[y][x].b; return !maze[ny][x].b; };
     const nbrs = (x, y) => [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => [x + dx, y + dy]).filter(([a, b]) => open(x, y, a, b));
     // 最短路（不含起點）；max 限制最多幾步，超過就當作找不到
@@ -4622,8 +4622,8 @@ body:has(#bed:not([hidden])) { background: #12161F; }
       return null;
     };
     // 沿著走道一直走，走到岔路口、死路或終點才停
-    const corridor = (dx, dy) => {
-      const out = []; let [x, y, px, py] = [cx, cy, cx, cy];
+    const corridor = (dx, dy, x = cx, y = cy) => {
+      const out = []; let [px, py] = [x, y];
       if (!open(x, y, x + dx, y + dy)) return out;
       [x, y] = [x + dx, y + dy]; out.push([x, y]);
       while (!(x === W - 1 && y === H - 1)) {
@@ -4650,7 +4650,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     const aim = (px, py) => {
       const fx = Math.max(0, Math.min(W - 1, Math.floor(px / C))), fy = Math.max(0, Math.min(H - 1, Math.floor(py / C)));
       if ((fx === cx && fy === cy) || Math.hypot(px - (cx + .5) * C, py - (cy + .5) * C) < C * .38) { plan = []; return; }
-      const r = route(fx, fy, 3);
+      const r = route(fx, fy, 4);
       if (r && r.length) { plan = r; mode = 'route'; return; }
       for (const [a, b] of dirs(px, py)) if (open(cx, cy, cx + a, cy + b)) { plan = [[cx + a, cy + b]]; mode = 'dir'; return; }
       plan = []; bump();
@@ -4676,7 +4676,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
       const nx = plan.shift();
       if (!open(cx, cy, nx[0], nx[1])) { plan = []; ticking = false; return; }
       step(nx);
-      later(tick, 150);
+      later(tick, 130);
     };
     const go = () => { if (!ticking && plan.length) { ticking = true; tick(); } };
     // 小提示：亮出接下來的 2 格（不說答案在哪，只是一點點方向）
@@ -4691,7 +4691,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     svg.addEventListener('pointerdown', (e) => {
       if (done) return;
       drag = true; try { svg.setPointerCapture(e.pointerId); } catch {}
-      finger = loc(e); aim(...finger); go();
+      finger = loc(e); downAt = [finger, Date.now()]; aim(...finger); go();
     });
     svg.addEventListener('pointermove', (e) => {
       if (!drag || done) return;
@@ -4712,6 +4712,11 @@ body:has(#bed:not([hidden])) { background: #12161F; }
           if (run.length) { plan = run; mode = 'run'; break; }
         }
         go();
+      }
+      // 點一下（不是拖）附近的格子：走到那裡之後，如果前面還是一條沒有岔路的走道，就順著走下去
+      else if (!done && finger && mode === 'route' && plan.length && downAt && Date.now() - downAt[1] < 400 && Math.hypot(finger[0] - downAt[0][0], finger[1] - downAt[0][1]) < C * .3) {
+        const e1 = plan[plan.length - 1], e0 = plan[plan.length - 2] || [cx, cy];
+        if (!(e1[0] === W - 1 && e1[1] === H - 1)) { const more = corridor(e1[0] - e0[0], e1[1] - e0[1], e1[0], e1[1]); if (nbrs(...e1).length === 2) plan = plan.concat(more); }
       }
       finger = null;
     };
