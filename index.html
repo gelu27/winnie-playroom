@@ -4209,6 +4209,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     const c = SCN[k], id = 'sky' + k;
     let s = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.sky[0]}"/><stop offset="1" stop-color="${c.sky[1]}"/></linearGradient></defs><rect width="800" height="450" fill="url(#${id})"/>`;
     s += `<circle cx="${c.sun[0]}" cy="${c.sun[1]}" r="${c.big ? 64 : 44}" fill="#F3D79A" opacity=".55"/><circle cx="${c.sun[0]}" cy="${c.sun[1]}" r="${c.big ? 40 : 28}" fill="#F0C988" opacity=".8"/>`;
+    s += `<g opacity=".8"><ellipse cx="250" cy="120" rx="60" ry="18" fill="url(#gwCloud)"/><ellipse cx="285" cy="108" rx="38" ry="16" fill="url(#gwCloud)"/><ellipse cx="470" cy="170" rx="50" ry="14" fill="url(#gwCloud)"/></g>`;
     s += `<g filter="url(#gwS)"><path d="${c.far[1]}" fill="${c.far[0]}" opacity=".85"/>`;
     if (c.snow) s += `<clipPath id="snw${k}"><rect width="800" height="150"/></clipPath><path d="${c.far[1]}" fill="#FBFAF6" opacity=".9" clip-path="url(#snw${k})"/>`;
     if (c.sea) s += `<path d="M0 450V325H800V450Z" fill="#A8D0DE"/><path d="${c.far[1]}" fill="${c.far[0]}"/>`;
@@ -4259,6 +4260,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     fly: (stage, tray, again) => {
       const L = lvOf('world'), TRIPS = L === 4 ? 4 : 3, PS = .8;
       let trip = 0, busy = false, mission = null, wrong = 0;
+      worldAt = 'tw';  // 每次都從台灣出發
       stage.innerHTML = `<div class="world"><div class="wbox">${worldMap(L)}</div><div class="wscene" hidden></div></div>`;
       const svg = stage.querySelector('.wmap'), fsv = stage.querySelector('.wfly'), pilot = fsv.querySelector('.pilot'), trail = fsv.querySelector('.ftrail'), scene = stage.querySelector('.wscene');
       const at = (k) => NEP(...CONT[k].at);
@@ -4295,7 +4297,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
         set = shuffle(set);
         const first = !passport()[k]; passport()[k] = 1; saveSettings();
         scene.hidden = false; scene.style.setProperty('--c', C.c);
-        scene.innerHTML = `<div class="wpost">${sceneSVG(k)}<div class="wtitle">${C.name}<small>${C.en}</small></div><div class="wstamp" style="--c:${C.c}">${stampIcon(k)}</div>${set.map((x, i) => `<button class="wit w${x[4]}${focus === x ? ' focus' : ''}" data-i="${i}" style="left:${SPOT[i][0]}%;top:${SPOT[i][1]}%;animation-delay:${(.4 + i * .3).toFixed(2)}s" aria-label="${x[0]}"><span class="wpic">${x[4] === 'c' ? `<span class="wpole"></span><span class="wflag">${x[1]}</span>` : x[1]}</span><span class="wlab">${x[0]}</span></button>`).join('')}<button class="round-btn wgo" aria-label="繼續飛">✈️</button></div>`;
+        scene.innerHTML = `<div class="wpost">${sceneSVG(k)}<div class="wtitle">${C.name}<small>${C.en}</small></div><div class="wstamp" style="--c:${C.c}">${stampIcon(k)}</div>${set.map((x, i) => `<button class="wit w${x[4]}${focus === x ? ' focus' : ''}" data-i="${i}" style="left:${SPOT[i][0]}%;top:${x[0] === '鯨魚' ? 79 : SPOT[i][1]}%;animation-delay:${(.4 + i * .3).toFixed(2)}s" aria-label="${x[0]}"><span class="wpic">${x[4] === 'c' ? `<span class="wpole"></span><span class="wflag">${x[1]}</span>` : x[1]}</span><span class="wlab">${x[0]}</span></button>`).join('')}<button class="round-btn wgo" aria-label="繼續飛">✈️</button></div>`;
         sayName(C.name, C.en, [C.say, `歡迎來到${C.name}`].filter(Boolean));
         later(() => { scene.querySelector('.wstamp')?.classList.add('on'); ding(first ? 980 : 760); }, 1400);
         const seen = new Set();
@@ -4845,7 +4847,8 @@ body:has(#bed:not([hidden])) { background: #12161F; }
         mapPuzzle(stage, tray, { vb: vbOf(k).slice(), minAr: innerWidth > innerHeight ? 1.25 : .9, cls: 'c', bg, sil: .5, again,
           pieces: use.map(([code, n], i) => ({ k: code, name: n[0], en: n[1], c: NPAL[i % NPAL.length], d: GEO.ctry[code], cap: [n[2], n[4]],
             card: `<span class="mpflag">${n[5]}</span><b>${n[0]}</b><small>${n[1]}</small><span class="mpcapt">🏛️ 首都 ${n[2]}</span><span class="mpic">${n[6]}</span>`,
-            speak: () => sayName(n[0], n[1], [n[0], `首都是${n[2]}`, n[7]]) })),
+            // 1 級只說國名和一句介紹（3 歲聽太長會分心），2 級以上加首都
+            speak: () => sayName(n[0], n[1], L === 1 ? [n[0], n[7]] : [n[0], `首都是${n[2]}`, n[7]]) })),
           intro: `把${C.name}的國家放回去`, outro: `${C.name}的國家都拼好了`, wait: 5600, done: () => { done[k] = 1; saveSettings(); } });
       }));
     },
