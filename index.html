@@ -693,7 +693,7 @@ svg.ic { display: inline-block; vertical-align: middle; width: 1.2em; height: 1.
 .pitem.on { outline: 4px solid var(--wood); }
 .mk { width: 52px; height: 52px; border-radius: 50%; box-shadow: inset 0 -6px 0 rgba(0,0,0,.08); }
 .safe { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 4vw, 40px); height: 100%; width: 100%; }
-.safe .pr-stage { height: 100%; }
+.safe .pr-stage { height: 100%; width: auto; margin: 0; }
 .safe-card { max-width: 440px; background: var(--panel); border-radius: 30px; padding: 20px 26px; box-shadow: var(--lift); text-align: center; }
 .safe-card .si { font-size: clamp(54px, 8vw, 84px); line-height: 1.1; }
 .safe-card p { font-size: clamp(22px, 3.2vw, 32px); margin: 8px 0 0; line-height: 1.5; }
@@ -822,9 +822,13 @@ svg.ic { display: inline-block; vertical-align: middle; width: 1.2em; height: 1.
 .pldays { position: absolute; right: 5%; top: 8%; display: flex; gap: 8px; } .pldays i { width: 18px; height: 18px; border-radius: 50%; background: #D8CFC0; } .pldays i.on { background: var(--ok); }
 .pltools { display: flex; gap: 26px; justify-content: center; } .pltool { font-size: min(10vw, 12vh, 88px); touch-action: none; cursor: grab; padding: 10px 18px; border-radius: 22px; background: var(--bg); box-shadow: var(--lift); }
 /* 認識身體 */
-.kidbox { position: relative; height: min(62vh, 560px); aspect-ratio: 200 / 340; }
-.kidbox.face { aspect-ratio: 120 / 112; }
-.kidbox.face .kidspot { width: 20%; font-size: min(7vw, 8vh, 70px); }
+.kidbox { position: relative; flex: 1 1 0; height: auto; min-height: 0; max-height: min(64vh, 560px); aspect-ratio: 200 / 340; }
+.qz .stage:has(> .kidbox) { overflow: hidden; }
+.kidpart { width: 100%; height: 100%; display: block; }
+.item.kidpiece { width: clamp(96px, 13vw, 140px); height: clamp(80px, 11vw, 120px); padding: 6px; background: var(--bg); border-radius: 22px; box-shadow: var(--lift); box-sizing: border-box; }
+.qopt.kidopt { padding: 8px; } .qopt.kidopt .kidpart { width: 100%; height: 100%; }
+.kidbox.face { aspect-ratio: 124 / 118; flex: none; height: min(50vh, 430px); max-height: none; }
+.kidbox.face .kidspot { width: 14%; font-size: min(7vw, 8vh, 70px); }
 .kidbox .kid { width: 100%; height: 100%; display: block; }
 .kidhits { position: absolute; inset: 0; }
 .kidhit { position: absolute; width: 12%; min-width: 44px; aspect-ratio: 1; transform: translate(-50%, -50%); border: none; border-radius: 50%; background: transparent; cursor: pointer; padding: 0; }
@@ -847,7 +851,7 @@ svg.ic { display: inline-block; vertical-align: middle; width: 1.2em; height: 1.
 .drspot.done { border-style: solid; border-color: var(--ok); }
 @media (max-height: 520px) and (orientation: landscape) {
   .plbox { height: min(50vh, 540px); }
-  .kidbox { height: min(66vh, 560px); } .kidbox.face { height: min(62vh, 560px); } .drkid { height: min(66vh, 540px); }
+  .kidbox { max-height: min(66vh, 560px); } .item.kidpiece { width: 92px; height: 62px; } .kidbox.face { height: min(62vh, 560px); } .drkid { height: min(66vh, 540px); }
   /* 手機橫放：拼臉、穿衣服把托盤放右邊，人物才放得下 */
   #play:has(.kidbox.face), #play:has(.drkid) { display: grid; grid-template-columns: minmax(0, 1fr) min(34vw, 240px); grid-template-rows: minmax(0, 1fr); gap: 10px; }
   #play:has(.kidbox.face) .board, #play:has(.drkid) .board { grid-column: 1; grid-row: 1; min-height: 0; }
@@ -916,11 +920,11 @@ body:has(#bed:not([hidden])) { background: #12161F; }
 .tips { text-align: left; font-size: 15px; margin: 4px 0 10px; padding-left: 20px; }
 .pill.sm { padding: 6px 10px; font-size: 15px; margin: 2px; }
 .lvtab td { padding: 4px 6px; }
-.pr-stage { position: relative; }
+.pr-stage { position: relative; width: min(100%, 720px); margin: 0 auto; }
 .pr-bg { position: absolute; inset: 0; border-radius: 26px; z-index: 0; overflow: hidden; }
-.pr-bg span { position: absolute; left: 6%; bottom: 6%; font-size: clamp(50px, 9vw, 96px); letter-spacing: 30px; opacity: .85; }
+.pr-bg svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .pr-stage .princess { position: relative; z-index: 1; }
-.bgprev { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 12px; font-size: 40px; }
+.bgprev { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 12px; font-size: 40px; overflow: hidden; } .bgprev svg { width: 100%; height: 100%; }
 .listen.bigpic { font-size: clamp(80px, 12vw, 130px); width: auto; height: auto; padding: 10px 24px; }
 .zycol { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.05; position: relative; font-size: .9em; }
 .zycol b { font-weight: inherit; }
@@ -1324,6 +1328,19 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     <g filter="url(#wcF2)"><path class="wc-far" d="M0 700 Q300 650 600 690 T1200 670 V800 H0z" opacity=".55"/><path class="wc-near" d="M0 760 Q400 720 760 750 T1200 740 V800 H0z" opacity=".8"/></g>
     <rect width="1200" height="800" filter="url(#wcP2)"/>
   </svg>
+<svg id="artDefs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+  <filter id="wcInk" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="3" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.34  0 0 0 0 0.26  0 0 0 0.09 0" result="ga"/><feComposite in="ga" in2="d" operator="in" result="gg"/><feMerge><feMergeNode in="d"/><feMergeNode in="gg"/></feMerge></filter>
+  <radialGradient id="gSkin" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#FBE6D6"/><stop offset=".75" stop-color="#F3D1B8"/><stop offset="1" stop-color="#E8BC9D"/></radialGradient>
+  <linearGradient id="gSkinL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9BFA1"/><stop offset=".45" stop-color="#F6DBC6"/><stop offset="1" stop-color="#EBC2A5"/></linearGradient>
+  <linearGradient id="gHair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E6C52"/><stop offset="1" stop-color="#6A4D39"/></linearGradient>
+  <radialGradient id="gShirt" cx=".45" cy=".35" r=".8"><stop offset="0" stop-color="#D7E6DE"/><stop offset=".7" stop-color="#B7D0C6"/><stop offset="1" stop-color="#9DBCB0"/></radialGradient>
+  <linearGradient id="gShort" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9BE9E"/><stop offset="1" stop-color="#BE9C7B"/></linearGradient>
+  <linearGradient id="gShoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D7A088"/><stop offset="1" stop-color="#B97F67"/></linearGradient>
+  <radialGradient id="gFur" cx=".42" cy=".36" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#FBF6EE"/><stop offset="1" stop-color="#EDE2D3"/></radialGradient>
+  <radialGradient id="gEarIn" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#F6C9C3"/><stop offset="1" stop-color="#EDB2AC"/></radialGradient>
+  <radialGradient id="gBlush" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F2A9A0" stop-opacity=".75"/><stop offset="1" stop-color="#F2A9A0" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gHi" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs></svg>
 <div class="app" id="app">
   <!-- 開場 -->
   <section class="screen" id="start">
@@ -3799,45 +3816,81 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   const startAdd = () => modeGame(ADD);
 
   // ---------- 10. 兔兔公主換裝＋身體小祕密 ----------
-  let [B_BODY, B_HEAD] = FRIENDS.bunny.split(/(?=<ellipse cx="78" cy="38")/);
-  B_BODY = B_BODY.replace(/<path d="M64 222h72[^>]*\/>/, ''); // 公主穿泳衣，不要原本的小褲子
-  const B_ARMS = B_BODY.split(/(?=<rect x="70")/)[0];
-  const P_SUIT = `<path d="M62 150q38 12 76 0l3 12v76q-41 16-82 0v-76z" fill="#9DB8CF" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/><path d="M84 153q16 9 32 0" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>`;
-  const st5 = (cx, cy, r, c) => `<polygon points="${Array.from({ length: 10 }, (_, k) => { const rr = k % 2 ? r * .45 : r, a = k * Math.PI / 5; return `${(cx + rr * Math.sin(a)).toFixed(1)},${(cy - rr * Math.cos(a)).toFixed(1)}`; }).join(' ')}" fill="${c}" stroke="${OL}" stroke-width="1.5" stroke-linejoin="round"/>`;
-  const dressArt = (c, extra = '') => ({
-    body: `<path d="M66 146q34 12 68 0l6 52 34 74q-74 22-148 0l34-74z" fill="${c}" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/><path d="M62 198h76" stroke="${tone(c, -.25)}" stroke-width="7"/><path d="M80 214l-14 56M100 216v62M120 214l14 56" stroke="${tone(c, -.15)}" stroke-width="2" opacity=".6"/>${extra}`,
-    puff: `<circle cx="64" cy="160" r="14" fill="${c}" stroke="${OL}" stroke-width="2.5"/><circle cx="136" cy="160" r="14" fill="${c}" stroke="${OL}" stroke-width="2.5"/>`,
-  });
-  const shoeArt = (c, op = 1) => [0, 40].map(dx => `<path d="M${62 + dx} 300q18-14 36 0v6q0 8-8 8H${70 + dx}q-8 0-8-8z" fill="${c}" fill-opacity="${op}" stroke="${OL}" stroke-width="2.5"/><circle cx="${80 + dx}" cy="292" r="4" fill="${tone(c, -.2)}"/>`).join('');
+  // 兔兔公主（水彩 Q 版，和完成時跳出來的小兔子同一個造型：大頭、圓身體、短腿）
+  const BL = '#8A6F5C';
+  const B_BODY = `<g stroke="${BL}" stroke-width="2.6" stroke-linejoin="round">
+    <ellipse cx="100" cy="320" rx="60" ry="6" fill="#5A4A3A" opacity=".12" stroke="none"/>
+    <circle cx="138" cy="246" r="13" fill="url(#gFur)"/>
+    <rect x="74" y="240" width="23" height="58" rx="11.5" fill="url(#gFur)"/><rect x="103" y="240" width="23" height="58" rx="11.5" fill="url(#gFur)"/>
+    <ellipse cx="82" cy="302" rx="18" ry="10" fill="url(#gFur)"/><ellipse cx="118" cy="302" rx="18" ry="10" fill="url(#gFur)"/>
+    <path d="M70 168q30-12 60 0q16 42 6 86q-36 14-72 0q-10-44 6-86z" fill="url(#gFur)"/>
+    <ellipse cx="100" cy="222" rx="22" ry="25" fill="#fff" stroke="none" opacity=".8"/>
+  </g>`;
+  const B_ARMS = `<g stroke="${BL}" stroke-width="2.6">${limb(74, 182, 52, 232, 19, '#F7F1E8').replaceAll(OL, BL)}${limb(126, 182, 148, 232, 19, '#F7F1E8').replaceAll(OL, BL)}
+    <circle cx="50" cy="236" r="11.5" fill="url(#gFur)"/><circle cx="150" cy="236" r="11.5" fill="url(#gFur)"/></g>`;
+  const B_HEAD = `<g stroke="${BL}" stroke-width="2.6" stroke-linejoin="round">
+    <path d="M76 88C60 44 62 8 80 6s24 38 16 80z" fill="url(#gFur)"/><path d="M124 88c16-44 14-80-4-82s-24 38-16 80z" fill="url(#gFur)"/>
+    <path d="M80 80C70 48 71 22 80 20s14 28 10 58z" fill="url(#gEarIn)" stroke="none"/><path d="M120 80c10-32 9-58 0-60s-14 28-10 58z" fill="url(#gEarIn)" stroke="none"/>
+    <ellipse cx="100" cy="122" rx="62" ry="52" fill="url(#gFur)"/></g>
+    <ellipse cx="78" cy="126" rx="7.5" ry="9.5" fill="#4A3628"/><ellipse cx="122" cy="126" rx="7.5" ry="9.5" fill="#4A3628"/>
+    <circle cx="80.5" cy="122" r="3" fill="#fff"/><circle cx="124.5" cy="122" r="3" fill="#fff"/><circle cx="76" cy="130" r="1.4" fill="#fff" opacity=".7"/><circle cx="120" cy="130" r="1.4" fill="#fff" opacity=".7"/>
+    <ellipse cx="58" cy="148" rx="13" ry="8" fill="url(#gBlush)"/><ellipse cx="142" cy="148" rx="13" ry="8" fill="url(#gBlush)"/>
+    <path d="M96 138h8l-4 4.5z" fill="#E59A93" stroke="#E59A93" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M91 147q4.5 5 9 0q4.5 5 9 0" stroke="#4A3628" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  const P_SUIT_D = 'M72 176q28 10 56 0q10 38 6 76q-34 13-68 0q-4-38 6-76z';
+  const P_SUIT = `<path d="${P_SUIT_D}" fill="#A9C4D8" stroke="${BL}" stroke-width="2.6" stroke-linejoin="round"/><path d="M76 180l-2-12M124 180l2-12" stroke="#A9C4D8" stroke-width="6" stroke-linecap="round"/><path d="M86 186q14 8 28 0" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>`;
+  const st5 = (cx, cy, r, c) => `<polygon points="${Array.from({ length: 10 }, (_, k) => { const rr = k % 2 ? r * .45 : r, a = k * Math.PI / 5; return `${(cx + rr * Math.sin(a)).toFixed(1)},${(cy - rr * Math.cos(a)).toFixed(1)}`; }).join(' ')}" fill="${c}" stroke="${BL}" stroke-width="1.5" stroke-linejoin="round"/>`;
+  // 衣服：上身＋蓬蓬裙；淡淡的水彩漸層（上亮下深）＋裙擺陰影
+  let pdN = 0;
+  const dressArt = (c, extra = '') => {
+    const id = 'pd' + (pdN++);
+    return {
+      body: `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${tone(c, .35)}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${tone(c, -.12)}"/></linearGradient></defs>
+        <path d="M74 170q26 12 52 0l6 44q24 34 38 76q-70 18-140 0q14-42 38-76z" fill="url(#${id})" stroke="${BL}" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M68 214q32 8 64 0" stroke="${tone(c, -.28)}" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M84 222q-12 30-22 66M100 224v70M116 222q12 30 22 66" stroke="${tone(c, -.2)}" stroke-width="2" fill="none" opacity=".55"/>
+        <path d="M36 288q16 8 32 2q16 8 32 2q16 8 32 2q16 8 32-4" stroke="#fff" stroke-width="3" fill="none" opacity=".55"/>${extra}`,
+      puff: `<g stroke="${BL}" stroke-width="2.6"><ellipse cx="74" cy="182" rx="15" ry="13" fill="url(#${id})"/><ellipse cx="126" cy="182" rx="15" ry="13" fill="url(#${id})"/></g>`,
+    };
+  };
+  const shoeArt = (c, op = 1) => [0, 36].map(dx => `<path d="M${65 + dx} 306q17-16 34 0v3q0 8-8 8H${73 + dx}q-8 0-8-8z" fill="${c}" fill-opacity="${op}" stroke="${BL}" stroke-width="2.5"/><circle cx="${82 + dx}" cy="300" r="4" fill="${tone(c, -.2)}" stroke="${BL}" stroke-width="1.2"/>`).join('');
+  // 背景：水彩小場景（不用 emoji）
+  const PBG = {
+    castle: `<path d="M0 230q100-30 200-6t200-10v86H0z" fill="#CFDDB7"/><g fill="#E9E1F0" stroke="#B5A8C6" stroke-width="2"><rect x="250" y="120" width="110" height="110"/><rect x="236" y="90" width="34" height="140"/><rect x="340" y="90" width="34" height="140"/><rect x="286" y="70" width="38" height="70"/></g><g fill="#CDB6DA"><path d="M232 92l21-36 21 36z"/><path d="M336 92l21-36 21 36z"/><path d="M282 72l23-40 23 40z"/></g><path d="M292 230v-34q13-16 26 0v34z" fill="#B9A1C9"/><g fill="#F3DC8C"><circle cx="253" cy="120" r="5"/><circle cx="357" cy="120" r="5"/><circle cx="305" cy="104" r="6"/></g><path d="M305 32v-14l14 6z" fill="#E9A8B6"/>`,
+    garden: `<path d="M0 210q120-26 220 0t180-8v98H0z" fill="#C8DCAE"/><path d="M0 250q140-20 400 6v44H0z" fill="#B5CF99"/>${[[40, 232, '#F2B8C6'], [90, 256, '#F3DC8C'], [150, 240, '#FBF6EC'], [250, 252, '#E8B4C8'], [320, 236, '#F3DC8C'], [370, 258, '#F2B8C6']].map(([x, y, c]) => `<path d="M${x} ${y + 26}v-24" stroke="#86A872" stroke-width="3"/><g fill="${c}">${[0, 72, 144, 216, 288].map(a => `<circle cx="${(x + 8 * Math.sin(a * Math.PI / 180)).toFixed(1)}" cy="${(y - 8 * Math.cos(a * Math.PI / 180)).toFixed(1)}" r="6"/>`).join('')}</g><circle cx="${x}" cy="${y}" r="4.5" fill="#E3A35C"/>`).join('')}<g transform="translate(320 120)" fill="#C9B6E4" opacity=".9"><ellipse cx="-9" cy="-5" rx="10" ry="7" transform="rotate(-25)"/><ellipse cx="9" cy="-5" rx="10" ry="7" transform="rotate(25)"/><ellipse cx="-6" cy="7" rx="6" ry="5"/><ellipse cx="6" cy="7" rx="6" ry="5"/><path d="M0-8v18" stroke="#8A6F5C" stroke-width="2"/></g>`,
+    beach: `<rect y="170" width="400" height="60" fill="#B9D6E2"/><path d="M0 200q50-10 100 0t100 0t100 0t100 0" stroke="#fff" stroke-width="4" fill="none" opacity=".7"/><path d="M0 228q200-20 400 0v72H0z" fill="#EEDDB8"/><path d="M330 290q-6-70 10-120" stroke="#A88560" stroke-width="9" fill="none" stroke-linecap="round"/><g fill="#93B67E"><path d="M340 170q-40-10-58 14q30-18 58-14z"/><path d="M340 170q36-16 58 6q-30-12-58-6z"/><path d="M340 170q-10-30 10-46q-4 26-10 46z"/><path d="M340 170q-30 6-40 34q20-26 40-34z"/></g><path d="M70 270q12-18 24 0z" fill="#F2C9B6" stroke="#C99A80" stroke-width="2"/>`,
+    night: `<path d="M330 40a30 30 0 1 0 22 50a26 26 0 1 1-22-50z" fill="#F3E6B0"/>${[[60, 60], [120, 110], [200, 50], [250, 130], [380, 150], [30, 150], [160, 160]].map(([x, y], k) => st5(x, y, k % 2 ? 5 : 7, '#F3E6B0').replace(`stroke="${BL}"`, 'stroke="none"')).join('')}<path d="M0 250q120-30 220-4t180-6v60H0z" fill="#5C6A6A"/>`,
+  };
+  const pbgSvg = (k) => `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g filter="url(#wcInk)">${PBG[k]}</g></svg>`;
   const P_ITEMS = [
-    { cat: 'dress', id: 'pink', name: '粉紅蓬蓬裙', c: '#EAB0BE', art: dressArt('#EAB0BE', `<circle cx="70" cy="252" r="4" fill="#fff" opacity=".8"/><circle cx="130" cy="252" r="4" fill="#fff" opacity=".8"/><circle cx="100" cy="258" r="4" fill="#fff" opacity=".8"/>`) },
-    { cat: 'dress', id: 'blue', name: '藍色禮服', c: '#A9C6E0', art: dressArt('#A9C6E0', `<path d="M50 262q50 14 100 0" stroke="#fff" stroke-width="4" fill="none" opacity=".7"/>`) },
-    { cat: 'dress', id: 'purple', name: '紫色星星裙', c: '#C3ADDF', art: dressArt('#C3ADDF', st5(78, 238, 6, '#F3DC8C') + st5(118, 250, 6, '#F3DC8C') + st5(98, 228, 5, '#F3DC8C')) },
-    { cat: 'dress', id: 'yellow', name: '黃色公主裙', c: '#EDD082', art: dressArt('#EDD082', `<path d="M42 266q14-10 28 0q14-10 30 0q14-10 30 0q14-10 28 0" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/>`) },
-    { cat: 'dress', id: 'green', name: '綠色花花裙', c: '#A9CFA4', art: dressArt('#A9CFA4', [[74, 240], [100, 256], [126, 240], [88, 266], [114, 266]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#F2B8C6"/><circle cx="${x}" cy="${y}" r="2" fill="#F3DC8C"/>`).join('')) },
-    { cat: 'dress', id: 'snow', name: '白色雪花裙', c: '#EEF1F4', art: dressArt('#EEF1F4', [[78, 236], [118, 248], [98, 262]].map(([x, y]) => `<path d="M${x - 6} ${y}h12M${x} ${y - 6}v12M${x - 4} ${y - 4}l8 8M${x + 4} ${y - 4}l-8 8" stroke="#9DBBD0" stroke-width="2" stroke-linecap="round"/>`).join('')) },
-    { cat: 'crown', id: 'bow', name: '蝴蝶結', art: `<path d="M100 60l-24-14v28zM100 60l24-14v28z" fill="#E79AAE" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="100" cy="60" r="7" fill="#D9707E" stroke="${OL}" stroke-width="2"/>` },
+    { cat: 'dress', id: 'pink', name: '粉紅蓬蓬裙', c: '#EAB0BE', art: dressArt('#EAB0BE', [[70, 262], [130, 262], [100, 272], [86, 244], [114, 244]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="#fff" opacity=".8"/>`).join('')) },
+    { cat: 'dress', id: 'blue', name: '藍色禮服', c: '#A9C6E0', art: dressArt('#A9C6E0', `<path d="M48 262q52 16 104 0" stroke="#fff" stroke-width="4" fill="none" opacity=".7"/><path d="M90 190l10 8 10-8" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/>`) },
+    { cat: 'dress', id: 'purple', name: '紫色星星裙', c: '#C3ADDF', art: dressArt('#C3ADDF', st5(76, 256, 6, '#F3DC8C') + st5(122, 262, 6, '#F3DC8C') + st5(100, 240, 5, '#F3DC8C') + st5(58, 280, 4, '#F3DC8C') + st5(142, 280, 4, '#F3DC8C')) },
+    { cat: 'dress', id: 'yellow', name: '黃色公主裙', c: '#EDD082', art: dressArt('#EDD082', `<path d="M40 272q15-12 30 0q15-12 30 0q15-12 30 0q15-12 30 0" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/><circle cx="100" cy="194" r="5" fill="#F2B8C6" stroke="${BL}" stroke-width="1.2"/>`) },
+    { cat: 'dress', id: 'green', name: '綠色花花裙', c: '#A9CFA4', art: dressArt('#A9CFA4', [[74, 250], [100, 266], [126, 250], [86, 280], [114, 280], [56, 282], [144, 282]].map(([x, y]) => `<g fill="#F2B8C6">${[0, 90, 180, 270].map(a => `<circle cx="${x + 4 * Math.round(Math.sin(a * Math.PI / 180))}" cy="${y - 4 * Math.round(Math.cos(a * Math.PI / 180))}" r="3.4"/>`).join('')}</g><circle cx="${x}" cy="${y}" r="2.4" fill="#F3DC8C"/>`).join('')) },
+    { cat: 'dress', id: 'snow', name: '白色雪花裙', c: '#EEF1F4', art: dressArt('#EEF1F4', [[76, 250], [124, 256], [100, 274], [58, 280], [142, 282]].map(([x, y]) => `<path d="M${x - 6} ${y}h12M${x} ${y - 6}v12M${x - 4} ${y - 4}l8 8M${x + 4} ${y - 4}l-8 8" stroke="#9DBBD0" stroke-width="2" stroke-linecap="round"/>`).join('')) },
+    { cat: 'crown', id: 'bow', name: '蝴蝶結', art: `<g transform="translate(132 82) rotate(18)"><path d="M0 0l-22-13v26zM0 0l22-13v26z" fill="#E79AAE" stroke="${BL}" stroke-width="2.5" stroke-linejoin="round"/><circle r="6.5" fill="#D9707E" stroke="${BL}" stroke-width="2"/></g>` },
     { cat: 'shoes', id: 'golds', name: '金色鞋', art: shoeArt('#E8C877') },
-    { cat: 'jewel', id: 'bag', name: '小包包', top: true, art: `<path d="M152 214q8-22 16 0" stroke="${OL}" stroke-width="3" fill="none"/><rect x="146" y="212" width="28" height="22" rx="6" fill="#E79AAE" stroke="${OL}" stroke-width="2.5"/><circle cx="160" cy="222" r="3" fill="#F3DC8C"/>` },
-    { cat: 'bg', id: 'castle', name: '城堡', bg: 'linear-gradient(#E6E0F0, #F3EDE2)', deco: '🏰' },
-    { cat: 'bg', id: 'garden', name: '花園', bg: 'linear-gradient(#DDEBF0, #E3EED6)', deco: '🌷🌼🦋' },
-    { cat: 'bg', id: 'beach', name: '海邊', bg: 'linear-gradient(#D6E8F0, #F0E6CF)', deco: '🌊🐚🌴' },
-    { cat: 'bg', id: 'night', name: '星空', bg: 'linear-gradient(#5E6A8C, #8E86A8)', deco: '🌙⭐✨' },
-    { cat: 'crown', id: 'gold', name: '金色皇冠', art: `<path d="M70 72l4-30 14 16 12-24 12 24 14-16 4 30z" fill="#E8C877" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="86" cy="64" r="4" fill="#E79AAE"/><circle cx="100" cy="62" r="5" fill="#8FB2CF"/><circle cx="114" cy="64" r="4" fill="#E79AAE"/>` },
-    { cat: 'crown', id: 'flower', name: '花圈', art: [[60, 80], [72, 68], [86, 61], [100, 59], [114, 61], [128, 68], [140, 80]].map(([x, y], k) => `<circle cx="${x}" cy="${y}" r="8" fill="${['#F2B8C6', '#F3DC8C', '#FBF6EC'][k % 3]}" stroke="${OL}" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="2.5" fill="#E3A35C"/>`).join('') },
-    { cat: 'crown', id: 'star', name: '星星髮箍', art: `<path d="M64 80q36-30 72 0" stroke="#C9CED6" stroke-width="6" fill="none" stroke-linecap="round"/>${st5(100, 56, 14, '#F3DC8C')}` },
+    { cat: 'jewel', id: 'bag', name: '小包包', top: true, art: `<path d="M150 242q8-20 16 0" stroke="${BL}" stroke-width="3" fill="none"/><rect x="144" y="240" width="30" height="24" rx="7" fill="#E79AAE" stroke="${BL}" stroke-width="2.5"/><path d="M146 248h26" stroke="#D9707E" stroke-width="2"/><circle cx="159" cy="252" r="3.4" fill="#F3DC8C" stroke="${BL}" stroke-width="1"/>` },
+    { cat: 'bg', id: 'castle', name: '城堡', bg: 'linear-gradient(#E6E0F0, #F3EDE2)' },
+    { cat: 'bg', id: 'garden', name: '花園', bg: 'linear-gradient(#DDEBF0, #EEF2E2)' },
+    { cat: 'bg', id: 'beach', name: '海邊', bg: 'linear-gradient(#D6E8F0, #EEF0EA)' },
+    { cat: 'bg', id: 'night', name: '星空', bg: 'linear-gradient(#5E6A8C, #8E86A8)' },
+    { cat: 'crown', id: 'gold', name: '金色皇冠', art: `<path d="M72 84l4-34 14 17 10-26 10 26 14-17 4 34q-28 7-56 0z" fill="#EBCF84" stroke="${BL}" stroke-width="2.5" stroke-linejoin="round"/><path d="M76 78q24 5 48 0" stroke="#D6B060" stroke-width="2" fill="none"/><circle cx="87" cy="72" r="4" fill="#E79AAE"/><circle cx="100" cy="70" r="5" fill="#8FB2CF"/><circle cx="113" cy="72" r="4" fill="#E79AAE"/><circle cx="100" cy="40" r="3.5" fill="#FBF6EC" stroke="${BL}" stroke-width="1.2"/>` },
+    { cat: 'crown', id: 'flower', name: '花圈', art: [[44, 108], [52, 92], [64, 80], [80, 72], [100, 69], [120, 72], [136, 80], [148, 92], [156, 108]].map(([x, y], k) => `<circle cx="${x}" cy="${y}" r="8.5" fill="${['#F2B8C6', '#F3DC8C', '#FBF6EC'][k % 3]}" stroke="${BL}" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="2.8" fill="#E3A35C"/>`).join('') + `<path d="M58 86l-6-6M142 86l6-6" stroke="#93B67E" stroke-width="4" stroke-linecap="round"/>` },
+    { cat: 'crown', id: 'star', name: '星星髮箍', art: `<path d="M44 110q56-74 112 0" stroke="#C9CED6" stroke-width="6" fill="none" stroke-linecap="round"/>${st5(100, 66, 15, '#F3DC8C')}` },
     { cat: 'shoes', id: 'pinks', name: '粉紅鞋', art: shoeArt('#E79AAE') },
-    { cat: 'shoes', id: 'glass', name: '玻璃鞋', art: shoeArt('#CFE6F0', .9) + st5(98, 290, 5, '#fff') },
+    { cat: 'shoes', id: 'glass', name: '玻璃鞋', art: shoeArt('#CFE6F0', .9) + st5(82, 298, 4.5, '#fff') + st5(118, 298, 4.5, '#fff') },
     { cat: 'shoes', id: 'reds', name: '紅色鞋', art: shoeArt('#D9707E') },
-    { cat: 'jewel', id: 'pearl', name: '珍珠項鍊', art: Array.from({ length: 9 }, (_, k) => { const t = k / 8; return `<circle cx="${76 + 48 * t}" cy="${(150 + 64 * t * (1 - t)).toFixed(1)}" r="4.2" fill="#FBF6EC" stroke="${OL}" stroke-width="1.2"/>`; }).join('') },
-    { cat: 'jewel', id: 'heart', name: '愛心項鍊', art: `<path d="M78 150q22 22 44 0" stroke="#E8C877" stroke-width="2.5" fill="none"/><path d="M100 178c-8-6-12-10-12-15a6 6 0 0 1 12-2a6 6 0 0 1 12 2c0 5-4 9-12 15z" fill="#E07A8C" stroke="${OL}" stroke-width="1.5"/>` },
-    { cat: 'jewel', id: 'wand', name: '魔法棒', top: true, art: `<path d="M158 222L178 170" stroke="#C9A0B8" stroke-width="5" stroke-linecap="round"/>${st5(180, 164, 13, '#F3DC8C')}` },
-    { cat: 'blush', id: 'blush', name: '腮紅', c: '#E98A9A', face: true, art: `<ellipse cx="64" cy="118" rx="12" ry="8" fill="#E98A9A" opacity=".6"/><ellipse cx="136" cy="118" rx="12" ry="8" fill="#E98A9A" opacity=".6"/>` },
-    { cat: 'lips', id: 'red', name: '紅色口紅', c: '#D9667A', face: true, art: `<path d="M93 125q3.5-4 7-1q3.5-3 7 1q-3.5 5-7 5q-3.5 0-7-5z" fill="#D9667A"/>` },
-    { cat: 'lips', id: 'pinkl', name: '粉紅口紅', c: '#EBA0B2', face: true, art: `<path d="M93 125q3.5-4 7-1q3.5-3 7 1q-3.5 5-7 5q-3.5 0-7-5z" fill="#EBA0B2"/>` },
-    { cat: 'eye', id: 'purplee', name: '紫色眼影', c: '#B79AD6', face: true, art: `<path d="M69 93q9-10 18 0M113 93q9-10 18 0" stroke="#B79AD6" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>` },
-    { cat: 'eye', id: 'bluee', name: '藍色眼影', c: '#92B6D6', face: true, art: `<path d="M69 93q9-10 18 0M113 93q9-10 18 0" stroke="#92B6D6" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>` },
-    { cat: 'lash', id: 'lash', name: '長睫毛', c: '#6E5A44', face: true, art: `<path d="M71 97l-4-4M75 94l-2-5M113 94l-2-5M117 97l-4-4M85 94l2-5M89 97l4-4M129 97l4-4M125 94l2-5" stroke="${OL}" stroke-width="2" stroke-linecap="round"/>` },
+    { cat: 'jewel', id: 'pearl', name: '珍珠項鍊', art: Array.from({ length: 9 }, (_, k) => { const t = k / 8; return `<circle cx="${(78 + 44 * t).toFixed(1)}" cy="${(172 + 60 * t * (1 - t)).toFixed(1)}" r="4.4" fill="#FBF6EC" stroke="${BL}" stroke-width="1.2"/>`; }).join('') },
+    { cat: 'jewel', id: 'heart', name: '愛心項鍊', art: `<path d="M78 170q22 22 44 0" stroke="#E8C877" stroke-width="2.5" fill="none"/><path d="M100 198c-8-6-12-10-12-15a6 6 0 0 1 12-2a6 6 0 0 1 12 2c0 5-4 9-12 15z" fill="#E07A8C" stroke="${BL}" stroke-width="1.5"/>` },
+    { cat: 'jewel', id: 'wand', name: '魔法棒', top: true, art: `<path d="M152 240L174 184" stroke="#C9A0B8" stroke-width="5" stroke-linecap="round"/>${st5(176, 178, 13, '#F3DC8C')}` },
+    { cat: 'blush', id: 'blush', name: '腮紅', c: '#E98A9A', face: true, art: `<ellipse cx="58" cy="148" rx="13" ry="8.5" fill="#E98A9A" opacity=".55"/><ellipse cx="142" cy="148" rx="13" ry="8.5" fill="#E98A9A" opacity=".55"/>` },
+    { cat: 'lips', id: 'red', name: '紅色口紅', c: '#D9667A', face: true, art: `<path d="M93 149q3.5-4 7-1q3.5-3 7 1q-3.5 5-7 5q-3.5 0-7-5z" fill="#D9667A"/>` },
+    { cat: 'lips', id: 'pinkl', name: '粉紅口紅', c: '#EBA0B2', face: true, art: `<path d="M93 149q3.5-4 7-1q3.5-3 7 1q-3.5 5-7 5q-3.5 0-7-5z" fill="#EBA0B2"/>` },
+    { cat: 'eye', id: 'purplee', name: '紫色眼影', c: '#B79AD6', face: true, art: `<path d="M69 115q9-9 18 0M113 115q9-9 18 0" stroke="#B79AD6" stroke-width="5" fill="none" stroke-linecap="round" opacity=".75"/>` },
+    { cat: 'eye', id: 'bluee', name: '藍色眼影', c: '#92B6D6', face: true, art: `<path d="M69 115q9-9 18 0M113 115q9-9 18 0" stroke="#92B6D6" stroke-width="5" fill="none" stroke-linecap="round" opacity=".75"/>` },
+    { cat: 'lash', id: 'lash', name: '長睫毛', c: '#6E5A44', face: true, art: `<path d="M71 120l-5-3M73 117l-3-5M77 116l-1-5M129 120l5-3M127 117l3-5M123 116l1-5" stroke="#4A3628" stroke-width="2" stroke-linecap="round"/>` },
   ];
   const P_TABS = [['dress', '👗', '衣服'], ['crown', '👑', '頭飾'], ['shoes', '👠', '鞋子'], ['jewel', '💎', '飾品'], ['face', '💄', '化妝'], ['bg', '🏞️', '背景']];
   const P_FACE = ['blush', 'lips', 'eye', 'lash'];
@@ -3848,15 +3901,15 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     const d = !safe && pItem('dress'), get = (c) => !safe && pItem(c);
     const face = P_FACE.map(get).filter(Boolean).map(x => x.art).join('');
     const j = get('jewel');
-    return `<svg class="princess" viewBox="0 0 200 340" aria-hidden="true">${B_BODY}${P_SUIT}${safe ? '<path class="glow" d="M62 150q38 12 76 0l3 12v76q-41 16-82 0v-76z"/>' : ''}${(get('shoes') || {}).art || ''}${d ? d.art.body : ''}${B_ARMS}${d ? d.art.puff : ''}${j && !j.top ? j.art : ''}${B_HEAD}${face}${(get('crown') || {}).art || ''}${j && j.top ? j.art : ''}</svg>`;
+    return `<svg class="princess" viewBox="0 0 200 340" aria-hidden="true"><g filter="url(#wcInk)">${B_BODY}${P_SUIT}${(get('shoes') || {}).art || ''}${d ? d.art.body : ''}${B_ARMS}${d ? d.art.puff : ''}${j && !j.top ? j.art : ''}${B_HEAD}${face}${(get('crown') || {}).art || ''}${j && j.top ? j.art : ''}</g>${safe ? `<path class="glow" d="${P_SUIT_D}"/>` : ''}</svg>`;
   };
-  const prBg = () => { const b = pItem('bg'); return b ? `<div class="pr-bg" style="background:${b.bg}"><span>${b.deco}</span></div>` : ''; };
+  const prBg = () => { const b = pItem('bg'); return b ? `<div class="pr-bg" style="background:${b.bg}">${pbgSvg(b.id)}</div>` : ''; };
   const pPrev = (it) => {
-    if (it.bg) return `<span class="bgprev" style="background:${it.bg}">${[...it.deco][0]}</span>`;
+    if (it.bg) return `<span class="bgprev" style="background:${it.bg}">${pbgSvg(it.id)}</span>`;
     if (it.face) return `<span class="mk" style="background:${it.c}"></span>`;
-    const box = { dress: '20 136 160 150', crown: '54 34 92 54', shoes: '56 280 88 38', jewel: it.id === 'wand' ? '140 140 60 90' : '68 140 64 46' }[it.cat];
+    const box = { dress: '24 162 152 146', crown: it.id === 'bow' ? '104 58 56 50' : '38 30 124 86', shoes: '58 288 84 34', jewel: it.id === 'wand' ? '140 160 52 94' : it.id === 'bag' ? '136 226 46 44' : '70 160 60 44' }[it.cat];
     const art = it.cat === 'dress' ? it.art.body + it.art.puff : it.art;
-    return `<svg viewBox="${box}" aria-hidden="true">${art}</svg>`;
+    return `<svg viewBox="${box}" aria-hidden="true"><g filter="url(#wcInk)">${art}</g></svg>`;
   };
   const SAFE_STEPS = [
     { t: '穿泳衣蓋住的地方，是我們的隱私部位，是自己的小祕密', i: '🩱' },
@@ -6586,28 +6639,47 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     else say('今天也要澆水、曬太陽喔');
   };
   // ---------- 認識身體與五官 ----------
-  // 部位：[名字, 英文, x, y（在 200×340 的小朋友圖上）, 第幾級開始出現, 圖]
-  const BODY_PARTS = [['眼睛', 'Eyes', 100, 64, 1, '👀'], ['鼻子', 'Nose', 100, 82, 1, '👃'], ['嘴巴', 'Mouth', 100, 100, 1, '👄'], ['耳朵', 'Ears', 148, 74, 1, '👂'],
-    ['頭髮', 'Hair', 100, 26, 2, '💇'], ['手', 'Hand', 32, 212, 2, '✋'], ['腳', 'Foot', 122, 324, 2, '🦶'], ['肚子', 'Tummy', 100, 186, 3, '🫃'],
-    ['膝蓋', 'Knee', 82, 268, 3, '🦵'], ['肩膀', 'Shoulder', 64, 132, 3, '🤷'], ['脖子', 'Neck', 100, 120, 4, '🧣'], ['手肘', 'Elbow', 44, 172, 4, '💪'], ['眉毛', 'Eyebrows', 84, 50, 4, '🤨']];
-  const KID_SVG = `<svg class="kid" viewBox="0 0 200 340" aria-hidden="true">
-    <path d="M84 112h32v14H84z" fill="#F2CDB0"/>
-    <path d="M62 128q38-12 76 0l6 96H56z" fill="#9DBBD0"/>
-    <path d="M62 132q-18 30-28 78" stroke="#F2CDB0" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M138 132q18 30 28 78" stroke="#F2CDB0" stroke-width="16" fill="none" stroke-linecap="round"/>
-    <path d="M62 132q-6 10-10 24" stroke="#9DBBD0" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M138 132q6 10 10 24" stroke="#9DBBD0" stroke-width="18" fill="none" stroke-linecap="round"/>
-    <circle cx="32" cy="214" r="11" fill="#F2CDB0"/><circle cx="168" cy="214" r="11" fill="#F2CDB0"/>
-    <path d="M58 222h84l-4 30H62z" fill="#B49A7E"/>
-    <path d="M82 248v68M118 248v68" stroke="#F2CDB0" stroke-width="18" stroke-linecap="round"/>
-    <ellipse cx="78" cy="324" rx="16" ry="8" fill="#C9785A"/><ellipse cx="122" cy="324" rx="16" ry="8" fill="#C9785A"/>
-    <circle cx="100" cy="72" r="46" fill="#F6D9C2"/>
-    <circle cx="53" cy="76" r="9" fill="#F2CDB0"/><circle cx="147" cy="76" r="9" fill="#F2CDB0"/>
-    <path d="M54 66q0-44 46-44t46 44q-10-24-46-24t-46 24z" fill="#6B4E3A"/>
-    <path d="M76 54q8-4 16 0M108 54q8-4 16 0" stroke="#6B4E3A" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <circle class="kf" cx="84" cy="66" r="5" fill="#3E342A"/><circle class="kf" cx="116" cy="66" r="5" fill="#3E342A"/>
-    <path class="kf" d="M98 76q2 8 4 0" stroke="#C99A80" stroke-width="3" fill="none"/>
-    <path class="kf" d="M88 94q12 10 24 0" stroke="#C9655A" stroke-width="4" fill="none" stroke-linecap="round"/>
-    <circle cx="72" cy="84" r="6" fill="#F2B8A8" opacity=".6"/><circle cx="128" cy="84" r="6" fill="#F2B8A8" opacity=".6"/>
-  </svg>`;
+  // 部位：[名字, 英文, x, y（在 200×340 的小朋友圖上）, 第幾級開始出現, 圖示（從小朋友圖裁一塊）, 另一邊 [x, y]]
+  const BODY_PARTS = [['眼睛', 'Eyes', 82, 82, 1, '70 66 60 30', [118, 82]], ['鼻子', 'Nose', 100, 94, 1, '84 80 32 26'], ['嘴巴', 'Mouth', 100, 108, 1, '82 92 36 30'], ['耳朵', 'Ears', 148, 88, 1, '36 70 32 36', [52, 88]],
+    ['頭髮', 'Hair', 100, 34, 2, '44 14 112 60'], ['手', 'Hand', 36, 225, 2, '16 196 46 46', [164, 225]], ['腳', 'Foot', 118, 325, 2, '96 300 48 38', [82, 325]], ['肚子', 'Tummy', 100, 188, 3, '66 150 68 64'],
+    ['膝蓋', 'Knee', 83, 276, 3, '66 256 34 40', [117, 276]], ['肩膀', 'Shoulder', 64, 146, 3, '40 128 52 44', [136, 146]], ['脖子', 'Neck', 100, 128, 4, '80 110 40 34'], ['手肘', 'Elbow', 45, 190, 4, '26 168 40 44', [155, 190]], ['眉毛', 'Eyebrows', 82, 62, 4, '68 52 64 22', [118, 62]]];
+  const KID_SVG = `<svg class="kid" viewBox="0 0 200 340" aria-hidden="true"><g filter="url(#wcInk)" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="100" cy="334" rx="62" ry="5" fill="#5A4A3A" opacity=".12" stroke="none"/>
+    <g stroke="#8A6F5C" stroke-width="2.4">
+    <rect x="72" y="236" width="22" height="80" rx="11" fill="url(#gSkinL)"/><rect x="106" y="236" width="22" height="80" rx="11" fill="url(#gSkinL)"/>
+    <path d="M76 276q7 4 14 0M110 276q7 4 14 0" fill="none" stroke-width="1.8" opacity=".7"/>
+    <rect x="72" y="300" width="22" height="16" rx="4" fill="#FBF7EE"/><rect x="106" y="300" width="22" height="16" rx="4" fill="#FBF7EE"/>
+    <path d="M96 332h-32q-4-16 12-20h10q10 0 10 10z" fill="url(#gShoe)"/><path d="M104 332h32q4-16-12-20h-10q-10 0-10 10z" fill="url(#gShoe)"/>
+    <path d="M70 152q-18 22-26 40t-8 30" fill="none" stroke-width="22"/><path d="M130 152q18 22 26 40t8 30" fill="none" stroke-width="22"/>
+    </g>
+    <path d="M70 152q-18 22-26 40t-8 30" fill="none" stroke="url(#gSkinL)" stroke-width="17.5"/><path d="M130 152q18 22 26 40t8 30" fill="none" stroke="url(#gSkinL)" stroke-width="17.5"/>
+    <path d="M44 186q3 3 3 7M156 186q-3 3-3 7" fill="none" stroke="#C99C80" stroke-width="1.8" opacity=".8"/>
+    <g stroke="#8A6F5C" stroke-width="2.4">
+    <ellipse cx="45" cy="219" rx="4.5" ry="6" transform="rotate(-30 45 219)" fill="url(#gSkin)"/><ellipse cx="155" cy="219" rx="4.5" ry="6" transform="rotate(30 155 219)" fill="url(#gSkin)"/><circle cx="36" cy="225" r="11" fill="url(#gSkin)"/><circle cx="164" cy="225" r="11" fill="url(#gSkin)"/><path d="M30 230q4 3 8 2M170 230q-4 3-8 2" fill="none" stroke-width="1.6"/>
+    <path d="M60 210h80l5 38q-20 7-40 0l-5-14-5 14q-20 7-40 0z" fill="url(#gShort)"/>
+    <rect x="89" y="114" width="22" height="28" rx="8" fill="url(#gSkinL)"/>
+    <path d="M66 142q34-14 68 0l6 72q-40 10-80 0z" fill="url(#gShirt)"/>
+    <path d="M68 141q-16 6-24 26l18 9 8-14z" fill="url(#gShirt)"/><path d="M132 141q16 6 24 26l-18 9-8-14z" fill="url(#gShirt)"/>
+    <path d="M88 137q12 9 24 0" fill="none"/>
+    </g>
+    <path d="M90 121q10 6 20 0" fill="none" stroke="#D4A688" stroke-width="3" opacity=".6"/>
+    <ellipse cx="100" cy="190" rx="20" ry="14" fill="url(#gHi)"/>
+    <g transform="translate(120 168)" opacity=".85"><circle r="4.5" cy="-4.5" fill="#F3D9A0"/><circle r="4.5" cx="4.5" fill="#F3D9A0"/><circle r="4.5" cy="4.5" fill="#F3D9A0"/><circle r="4.5" cx="-4.5" fill="#F3D9A0"/><circle r="3" fill="#E7B77A"/></g>
+    <g stroke="#8A6F5C" stroke-width="2.4">
+    <g class="kear"><ellipse cx="52" cy="88" rx="10" ry="13" fill="url(#gSkin)"/><path d="M51 82q-4 6 0 12" fill="none" stroke-width="1.8"/></g><g class="kear"><ellipse cx="148" cy="88" rx="10" ry="13" fill="url(#gSkin)"/><path d="M149 82q4 6 0 12" fill="none" stroke-width="1.8"/></g>
+    <path d="M50 96q-14-74 50-76t50 76q-6-36-50-38t-50 38z" fill="url(#gHair)" stroke="none"/>
+    <ellipse cx="100" cy="80" rx="50" ry="48" fill="url(#gSkin)"/>
+    <path d="M50 80q-6-56 50-58q56 2 50 58q-6-22-22-30q-10 12-28 9q-14-3-24-10q-20 8-26 31z" fill="url(#gHair)"/>
+    </g>
+    <path d="M70 40q16-10 34-10" fill="none" stroke="#fff" stroke-width="4" opacity=".28"/>
+    <path class="kbrow" d="M74 64q8-5 16 0M110 64q8-5 16 0" fill="none" stroke="#6A4D39" stroke-width="3"/>
+    <g class="kf"><ellipse cx="82" cy="81" rx="5.5" ry="7" fill="#3E342A"/><ellipse cx="118" cy="81" rx="5.5" ry="7" fill="#3E342A"/><circle cx="84" cy="78" r="2" fill="#fff"/><circle cx="120" cy="78" r="2" fill="#fff"/></g>
+    <path class="kf" d="M97 92q3 4 6 0" fill="none" stroke="#C99A80" stroke-width="2.6"/>
+    <path class="kf" d="M90 102q10 3 20 0q-2 11-10 11t-10-11z" fill="#C9786E" stroke="#8A6F5C" stroke-width="1.8"/>
+    <ellipse cx="68" cy="97" rx="11" ry="7" fill="url(#gBlush)"/><ellipse cx="132" cy="97" rx="11" ry="7" fill="url(#gBlush)"/>
+  </g></svg>`;
+  // 從小朋友圖裁出一個部位當選項圖示（畫風一致，不用 emoji）
+  const kidPart = (p) => KID_SVG.replace('viewBox="0 0 200 340"', `viewBox="${p[5]}"`).replace('class="kid"', 'class="kidpart"');
   const BODY_USE = [['聞花香', '🌸', '鼻子'], ['聽音樂', '🎵', '耳朵'], ['看圖畫', '🖼️', '眼睛'], ['吃飯', '🍙', '嘴巴'], ['拍拍手', '👏', '手'], ['踢球', '⚽', '腳'],
     ['摸摸小貓', '🐱', '手'], ['唱歌', '🎤', '嘴巴'], ['看星星', '⭐', '眼睛'], ['聽鈴聲', '🔔', '耳朵'], ['走路', '🚶', '腳'], ['聞麵包香', '🍞', '鼻子']];
   const bodyPool = () => { const L = lvOf('body'); return BODY_PARTS.filter(p => p[4] <= L); };
@@ -6615,7 +6687,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     // 在哪裡：點小朋友身上的部位
     tap: (stage, tray, again) => {
       const pool = bodyPool(); let i = 0, last = null; const N = 4;
-      stage.innerHTML = `<div class="kidbox">${KID_SVG}<div class="kidhits">${pool.map(p => `<button class="kidhit" data-n="${p[0]}" style="left:${p[2] / 2}%;top:${p[3] / 3.4}%" aria-label="${p[0]}"></button>`).join('')}</div><div class="prog" aria-hidden="true">${'<i></i>'.repeat(N)}</div></div>`;
+      stage.innerHTML = `<div class="kidbox">${KID_SVG}<div class="kidhits">${pool.flatMap(p => [[p[2], p[3]], ...(p[6] ? [p[6]] : [])].map(([x, y]) => `<button class="kidhit" data-n="${p[0]}" style="left:${x / 2}%;top:${y / 3.4}%" aria-label="${p[0]}"></button>`)).join('')}</div><div class="prog" aria-hidden="true">${'<i></i>'.repeat(N)}</div></div>`;
       tray.innerHTML = '';
       let ans = null, wrong = 0;
       const ask = () => { let p; do { p = pool[rnd(pool.length)]; } while (p === last && pool.length > 1); last = ans = p; wrong = 0; say(`${p[0]}在哪裡？`); };
@@ -6631,15 +6703,22 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     },
     // 拼臉：把眼睛、鼻子、嘴巴、耳朵放到臉上
     face: (stage, tray, again) => {
-      // 只放大臉的部分（viewBox 40 16 120 112）
-      stage.innerHTML = `<div class="kidbox face">${KID_SVG.replace('viewBox="0 0 200 340"', 'viewBox="40 16 120 112"')}</div>`;
-      const box = stage.firstChild; box.querySelectorAll('.kf').forEach(e => e.style.opacity = 0);
-      const FP = [['眼睛', 'Eyes', 100, 64, '👀'], ['鼻子', 'Nose', 100, 82, '👃'], ['嘴巴', 'Mouth', 100, 100, '👄'], ['耳朵', 'Ear', 51, 76, '👂'], ['耳朵', 'Ear', 149, 76, '👂']];
+      // 只放大臉的部分（viewBox 38 16 124 118）
+      const VB = [38, 16, 124, 118];
+      stage.innerHTML = `<div class="kidbox face">${KID_SVG.replace('viewBox="0 0 200 340"', `viewBox="${VB.join(' ')}"`)}</div>`;
+      const box = stage.firstChild, kf = box.querySelectorAll('.kf'), kear = box.querySelectorAll('.kear');
+      const crop = (vb, els) => `<svg class="kidpart" viewBox="${vb}" aria-hidden="true"><g filter="url(#wcInk)" stroke="#8A6F5C" stroke-width="2.4">${els.map(e => e.outerHTML).join('')}</g></svg>`;
+      // [名字, 英文, x, y, 圖示裁切, 放好後要顯示的部位]
+      const FP = [['眼睛', 'Eyes', 100, 81, '72 68 56 26', [kf[0]]], ['鼻子', 'Nose', 100, 94, '92 86 16 12', [kf[1]]], ['嘴巴', 'Mouth', 100, 108, '84 96 32 22', [kf[2]]], ['耳朵', 'Ear', 50, 88, '38 72 26 32', [kear[0]]], ['耳朵', 'Ear', 150, 88, '136 72 26 32', [kear[1]]]];
       const parts = lvOf('body') >= 3 ? FP : FP.slice(0, 4);
-      const targets = parts.map(p => { const el = document.createElement('div'); el.className = 'kidspot'; el.style.cssText = `left:${(p[2] - 40) / 1.2}%;top:${(p[3] - 16) / 1.12}%`; box.appendChild(el); return { el, k: p[0], single: true }; });
-      dragMatch(targets, shuffle(parts).map(p => ({ k: p[0], name: p[0], en: p[1], pic: p[4], cls: 'item' })), {
+      const pics = parts.map(p => crop(p[4], p[5]));
+      [...kf, ...kear].forEach(e => e.style.opacity = 0);
+      const targets = parts.map(p => { const el = document.createElement('div'); el.className = 'kidspot'; el.style.cssText = `left:${(p[2] - VB[0]) / VB[2] * 100}%;top:${(p[3] - VB[1]) / VB[3] * 100}%`; box.appendChild(el); return { el, k: p[0] + (p[0] === '耳朵' ? p[2] : ''), p, single: true }; });
+      // 耳朵兩邊都可以放：拖到哪一邊就放哪一邊
+      const ears = targets.filter(t => t.p[0] === '耳朵'); ears.forEach(t => { t.k = '耳朵'; });
+      dragMatch(targets, shuffle(parts.map((p, i) => [p, pics[i]])).map(([p, pic]) => ({ k: p[0], name: p[0], en: p[1], pic, cls: 'item kidpiece' })), {
         margin: 34,
-        put: (t, g) => { g.el.classList.add('done'); g.el.innerHTML = `<span class="pop">${t.pic}</span>`; sayName(t.name, t.en); if (t.k === '眼睛') box.querySelectorAll('.kf')[0].style.opacity = box.querySelectorAll('.kf')[1].style.opacity = 1; if (t.k === '鼻子') box.querySelectorAll('.kf')[2].style.opacity = 1; if (t.k === '嘴巴') box.querySelectorAll('.kf')[3].style.opacity = 1; },
+        put: (t, g) => { g.el.classList.add('done'); g.p[5].forEach(e => { e.style.transition = 'opacity .5s'; e.style.opacity = 1; }); sayName(t.name, t.en); },
         onDone: () => { say('臉拼好了，笑一個'); finishFree(again); },
       });
       roundActive = true; say('小朋友的臉還沒畫好，把眼睛、鼻子、嘴巴、耳朵放上去');
@@ -6650,7 +6729,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
       const parts = BODY_PARTS.filter(p => ['眼睛', '鼻子', '嘴巴', '耳朵', '手', '腳'].includes(p[0]));
       const right = parts.find(p => p[0] === u[2]), opts = shuffle([right, ...shuffle(parts.filter(p => p !== right)).slice(0, L <= 1 ? 1 : L === 4 ? 3 : 2)]);
       return {
-        name: u[0], html: `<div class="bigpic">${u[1]}</div>`, opts: opts.map(p => p[5]), ok: opts.indexOf(right),
+        name: u[0], html: `<div class="bigpic">${u[1]}</div>`, opts: opts.map(kidPart), cls: 'kidopt', ok: opts.indexOf(right),
         ask: () => say(`${u[0]}，要用身體的哪裡呢？`),
         right: () => sayName(right[0], right[1], `用${right[0]}${u[0]}`),
       };
