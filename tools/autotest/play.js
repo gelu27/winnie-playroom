@@ -22,7 +22,8 @@ const INIT = () => {
   const play = HTMLMediaElement.prototype.play;
   HTMLMediaElement.prototype.play = function () {
     const src = this.src || ''; L('audio', src.startsWith('blob:') ? 'blob' : src.replace(location.origin + '/', ''));
-    const p = play.call(this); if (p && p.catch) p.catch(e => L('audioerr', String(e && e.name) + ' ' + src.slice(-40)));
+    const p = play.call(this); if (p && p.catch) p.catch(e => L(e && e.name === 'AbortError' ? 'audioabort' : 'audioerr', String(e && e.name) + ' ' + src.slice(-40)));
+    // AbortError＝這句還沒播完就被下一句換掉或按暫停（正常操作），不是檔案載入失敗；真正載入失敗會是 NotSupportedError 或下面的 error 事件
     return p;
   };
   document.addEventListener('error', (e) => { if (e.target && e.target.tagName === 'AUDIO') L('audioerr', 'load ' + e.target.src); }, true);
