@@ -8334,10 +8334,10 @@ body:has(#bed:not([hidden])) { background: #12161F; }
       }));
       roundActive = true; say('點一下恐龍，聽聽看牠叫什麼名字');
     },
-    // 餵恐龍：把食物拖給恐龍。1 級 2 隻（樹葉／肉），2 級 3 隻，3 級 4 隻（多了吃魚的棘龍），4 級 5 隻
+    // 餵恐龍：把食物拖給恐龍。1 級 2 隻（樹葉／肉），2 級 3 隻，3 級 4 隻（多了吃魚的棘龍），4 級 5 隻，5 級 6 隻
     feed: (stage, tray, again) => {
       dnScene(stage);
-      const L = lvOf('dino'), n = [2, 3, 4, 5][L - 1];
+      const L = lvOf('dino'), n = [2, 3, 4, 5, 6][L - 1];
       let pool = L <= 2 ? DINOS.filter(d => d.food !== 'fish') : DINOS;
       const pick = [shuffle(pool.filter(d => d.food === 'leaf'))[0], shuffle(pool.filter(d => d.food === 'meat'))[0]];
       if (L >= 3) pick.push(DINOS.find(d => d.k === 'spino'));
@@ -8357,7 +8357,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     // 寶寶找媽媽：把小恐龍拖到媽媽旁邊。1–2 級看得到媽媽的顏色，3–4 級媽媽變成影子
     mom: (stage, tray, again) => {
       dnScene(stage);
-      const L = lvOf('dino'), n = [2, 3, 4, 5][L - 1], shadow = L >= 3;
+      const L = lvOf('dino'), n = [2, 3, 4, 5, 6][L - 1], shadow = L >= 3;
       const list = shuffle(DINOS).slice(0, n);
       stage.innerHTML = `<div class="dnrow">${list.map(d => `<div class="dnslot dnmom${shadow ? ' shade' : ''}" data-k="${d.k}"><div class="dnwho">${dnSVG(d.k)}</div><div class="dnbaby"></div></div>`).join('')}</div>`;
       const targets = [...stage.querySelectorAll('.dnmom')].map(el => ({ el, k: el.dataset.k, single: true }));
@@ -8368,7 +8368,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     },
     // 我是誰：1–2 級聽名字找恐龍，3–4 級聽線索猜（選項也比較多）；一回合 4 題
     guess: (stage, tray, again) => (dnScene(stage), quizRun)(stage, tray, 4, () => {
-      const L = lvOf('dino'), d = DINOS[rnd(DINOS.length)], opts = shuffle([d, ...others(DINOS, d, [1, 2, 2, 3][L - 1])]);
+      const L = lvOf('dino'), d = DINOS[rnd(DINOS.length)], opts = shuffle([d, ...others(DINOS, d, [1, 2, 2, 3, 4][L - 1])]);
       const clue = L >= 3, ask = () => say(clue ? d.clue : ['哪一隻是', d.zh]);
       return {
         name: d.zh, html: `<button class="listen bigpic" aria-label="再聽一次">${clue ? '🔍' : '👂'}</button>`, opts: opts.map(o => `<span class="dnopt">${dnSVG(o.k)}</span>`), ok: opts.indexOf(d), cls: 'dnq',
