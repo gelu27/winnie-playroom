@@ -52,7 +52,7 @@ jobs:
       - name: 每款遊戲試玩
         env:
           N: ${{ github.event.inputs.n || '8' }}
-          ONLY: animals,colors,shapes,count,tidy,dots,learn,sound,size,shadow,sort,help,puzzle,weather,half,net,clock,abc,kana,zhuyin,mul,add,princess,fruit,keys,safe,xtree,xgift,xdeer,xcookie,xsock,xsnow,xbell,xword
+          ONLY: animals,colors,shapes,count,tidy,dots,learn,sound,size,shadow,sort,help,puzzle,weather,half,net,clock,abc,kana,zhuyin,mul,add,princess,fruit,keys,safe,xtree,xgift,xdeer,xcookie,xsock,xsnow,xbell,xword,dino
           OUT: out/play
         run: node tools/autotest/play.js
       - name: 判定結果
