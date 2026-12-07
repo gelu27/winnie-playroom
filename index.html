@@ -80,6 +80,9 @@ h1 { font-size: clamp(28px, 5vw, 44px); margin: 0; font-weight: 400; letter-spac
 #start h1 { font-size: clamp(34px, 6vw, 56px); position: relative; z-index: 1; }
 #start h1 small { display: block; font-size: .42em; color: var(--soft); letter-spacing: .12em; margin-top: 6px; }
 #start .hint { position: relative; z-index: 1; }
+/* 開場的真實時鐘（裝置時間） */
+#start .nowclk { position: relative; z-index: 1; margin: 0; font-size: clamp(20px, 2.6vw, 26px); color: var(--ink, #4A4237); letter-spacing: .06em; }
+#start .hint.closed { color: #8A6F5C; font-size: 20px; line-height: 1.6; max-width: 34em; }
 .friends { display: flex; gap: clamp(10px, 2.4vw, 22px); font-size: clamp(34px, 6vw, 52px); line-height: 1; position: relative; z-index: 1; }
 .friends span { animation: bob 3.2s ease-in-out infinite; }
 .friends span:nth-child(2n) { animation-delay: -1.6s; }
@@ -468,6 +471,8 @@ svg.ic { display: inline-block; vertical-align: middle; width: 1.2em; height: 1.
 .rh-now { position: absolute; top: -10px; height: 26px; width: 6px; margin-left: -3px; border-radius: 3px; background: var(--ink); opacity: .7; font-style: normal; }
 .rh-now::before { content: "現在"; position: absolute; top: -26px; left: 50%; transform: translateX(-50%); font-size: 14px; white-space: nowrap; }
 .rh-cap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 16px; color: var(--soft); }
+.pn-today { margin: 4px 0 6px; font-size: 16px; color: var(--soft); }
+.pn-today b { color: var(--ink, #4A4237); }
 .pn-acts { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
 /* 聲音：姐姐小卡，點一下就換聲音並試聽 */
 .vcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; width: 100%; }
@@ -1131,6 +1136,47 @@ body:has(#bed:not([hidden])) { background: #12161F; }
 .mcont { border: none; border-radius: 22px; background: var(--panel); box-shadow: var(--lift); padding: 10px 10px 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; font-family: var(--font); color: var(--ink); font-size: clamp(18px, 2.4vw, 24px); min-height: 120px; }
 .mcont svg { width: 100%; height: clamp(70px, 13vh, 120px); }
 .mcont.hop { animation: wHop .6s ease; }
+.ncard2 { display: flex; align-items: center; justify-content: center; gap: clamp(10px, 2.4vw, 28px); width: 100%; height: 100%; min-height: 0; }
+.ncard2 .nmap, .nwhere .nmap { flex: 1 1 58%; max-width: 62%; height: 100%; max-height: 58vh; min-height: 0; border-radius: 22px; box-shadow: var(--lift); background: #DCE8EC; }
+.ninfo { flex: 0 1 auto; display: flex; flex-direction: column; gap: 8px; }
+.nhead { display: flex; align-items: center; gap: 12px; } .nhead .nflag { font-size: clamp(48px, 9vw, 96px); line-height: 1; }
+.nhead b { font-size: clamp(26px, 3.6vw, 40px); display: flex; flex-direction: column; color: var(--ink); } .nhead small { font-size: .5em; opacity: .7; font-weight: normal; }
+.ninfo .ncap { font-size: clamp(20px, 2.8vw, 30px); text-align: left; margin: 0; flex-basis: auto; }
+.nrow { border: none; background: var(--panel); border-radius: 18px; box-shadow: var(--lift); display: flex; align-items: center; gap: 12px; padding: 6px 16px 6px 10px; min-height: 64px; font-family: var(--font); color: var(--ink); font-size: clamp(20px, 2.6vw, 28px); cursor: pointer; text-align: left; }
+.nrow .npic { font-size: clamp(46px, 6vw, 72px); line-height: 1; width: 1em; height: 1em; display: inline-flex; align-items: center; justify-content: center; }
+.nrow .npic svg { width: 1em; height: 1em; }
+.nrow .nlab small { display: block; font-size: .62em; opacity: .7; }
+.nani2 .npic { filter: brightness(0) opacity(.42); transition: filter 1.4s ease; }
+.nani2.show .npic { filter: none; }
+.nrow.hop { animation: wHop .6s ease; }
+.nmap .nland { fill: #E6D7B5; stroke: #fff; stroke-width: .7; cursor: pointer; transition: fill .5s; }
+.nmap .nland.me { fill: #E39A84; }
+.nmap .nland.no { animation: nNo .6s ease; } @keyframes nNo { 50% { fill: #CFC6B4; } }
+.nmap .nland.hint-me { animation: nHint 1.8s ease-in-out 3; } @keyframes nHint { 50% { fill: #F0C98A; } }
+.nmap .nhit { fill: transparent; cursor: pointer; }
+.nmap .npulse { fill: none; stroke: #C9564A; stroke-width: 1.2; transform-box: fill-box; transform-origin: center; animation: nPulse 2.6s ease-out infinite; }
+@keyframes nPulse { 0% { opacity: .75; transform: scale(.5); } 100% { opacity: 0; transform: scale(1.25); } }
+.nmap .ncapst text { fill: var(--ink); stroke: #fff; paint-order: stroke; text-anchor: middle; font-weight: 700; font-family: var(--font); }
+.nmap .ninset { pointer-events: none; opacity: .92; }
+.nwhere { display: flex; flex-direction: column; align-items: center; width: 100%; height: 100%; gap: 6px; }
+.nwhere .nmap { flex: 1 1 auto; width: 100%; max-width: 980px; max-height: none; }
+.nwhere.done .nland:not(.me) { fill: #EEE6D3; }
+.nwflag { display: flex; align-items: center; gap: 12px; font-size: clamp(26px, 3.6vw, 40px); color: var(--ink); } .nwflag .nflag { font-size: clamp(44px, 7vw, 80px); line-height: 1; }
+.nbook { display: flex; flex-direction: column; width: 100%; height: 100%; gap: 10px; min-height: 0; }
+.nbcard { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; } .nbhi { font-size: 16vh; opacity: .5; }
+.nblist { flex: 0 0 auto; max-height: 32%; overflow-y: auto; display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: center; -webkit-overflow-scrolling: touch; padding: 4px; }
+.nbgrp { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.nbk { font-size: 16px; padding: 2px 8px; border-radius: 10px; background: color-mix(in srgb, var(--c) 40%, var(--panel)); color: var(--ink); }
+.nbf { border: none; background: var(--panel); border-radius: 12px; font-size: 32px; min-width: 52px; min-height: 52px; box-shadow: var(--lift); cursor: pointer; } .nbf.on { outline: 3px solid var(--wood); }
+@media (max-aspect-ratio: 1/1) { .ncard2 { flex-direction: column; height: auto; } .ncard2 .nmap { max-width: 100%; width: 100%; flex: 0 0 auto; height: 30vh; } .ninfo { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .nbook { overflow-y: auto; } .nbcard { flex: 0 0 auto; } .nblist { max-height: none; overflow: visible; } }
+@media (max-width: 600px), (max-height: 500px) { .seg:has(button:nth-child(5)) { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding: 2px 4px 6px; -webkit-overflow-scrolling: touch; } .seg:has(button:nth-child(5)) button { flex: 0 0 auto; }
+  body:has(.qmain .ncard2) #tray2 { display: none; }
+  .ncard2 { flex-direction: row; height: 100%; } .ncard2 .nmap { flex: 1 1 55%; height: 100%; max-height: none; width: auto; max-width: 60%; }
+  .ninfo { flex-direction: column; flex-wrap: nowrap; gap: 4px; } .nhead .nflag { font-size: 36px; } .nhead b { font-size: 20px; } .ninfo .ncap { font-size: 16px; }
+  .nrow { font-size: 15px; } .nrow .npic { font-size: 34px; } }
+@media (max-width: 600px) and (orientation: portrait) { .ncard2 { flex-direction: column; } .ncard2 .nmap { flex: 0 0 auto; width: 100%; max-width: 100%; height: 36vh; } .ninfo { flex-direction: row; flex-wrap: wrap; justify-content: center; } }
+@media (max-width: 600px) { .seg:has(button:nth-child(5)) { gap: 6px; } .seg:has(button:nth-child(5)) button { padding: 6px 12px; font-size: 17px; min-height: 48px; } .nrow { min-height: 52px; padding: 4px 10px 4px 6px; } }
 @media (orientation: portrait) { .mpick { grid-template-columns: repeat(3, minmax(100px, 170px)); } }
 /* 手機橫放（高度很矮）：明信片裡的東西跟著明信片的高度縮小，拼圖片小一點，地圖才有位置 */
 .wpic { font-size: min(clamp(60px, 9.5vw, 108px), 21cqh); }
@@ -1504,7 +1550,8 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     <h1>Winnie Tai 遊戲室<small>Winnie's Playroom</small></h1>
     <div class="friends" aria-hidden="true"><span>🐰</span><span>🐻</span><span>🐢</span><span>🐥</span><span>🦒</span></div>
     <button class="big-sun" id="startBtn" aria-label="開始">開始</button>
-    <p class="hint">點太陽開始</p>
+    <p class="nowclk" id="nowClk" aria-live="off"></p>
+    <p class="hint" id="startHint">點太陽開始</p>
   </section>
 
   <!-- 家長選時間 -->
@@ -1596,13 +1643,26 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   // ---------- 儲存 ----------
   const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-  const settings = Object.assign({ lvCount: 1, stCount: 0, lvTidy: 1, stTidy: 0, lvColors: 1, stColors: 0, lvShapes: 1, stShapes: 0, play: 15, rest: 20, night: false, sound: true, music: 'shuffle', musicVol: 1, level: 1, streak: 0, voice: 'sister', voiceName: '', rec: 'A', enRec: 'A' }, load('wt_settings', {}));
+  const settings = Object.assign({ lvCount: 1, stCount: 0, lvTidy: 1, stTidy: 0, lvColors: 1, stColors: 0, lvShapes: 1, stShapes: 0, play: 15, rest: 20, autoGo: true, dayMax: 60, hrs: [7, 20], night: false, sound: true, music: 'shuffle', musicVol: 1, level: 1, streak: 0, voice: 'sister', voiceName: '', rec: 'A', enRec: 'A' }, load('wt_settings', {}));
   // 舊的背景音樂（音樂盒、大自然、木琴）已移除，改成三首原創曲輪流
   if (['lullaby', 'nature', 'xylo'].includes(settings.music)) settings.music = 'shuffle';
   // 輕柔的姐姐聲：音調只微調，避免變得像機器
   const VOICES = { girl: { pitch: 1.4, rate: 0.9 }, sister: { pitch: 1.12, rate: 0.88 } };
   let session = load('wt_session', null); // { end, warned, restEnd }
   const saveSettings = () => save('wt_settings', settings);
+  // ---------- 真實世界的時間：用裝置時鐘 ----------
+  // 每天可以玩的時段＋一天最多幾分鐘；在範圍內，小朋友點太陽就直接開始（不用每次請大人設定）
+  let todayUse = load('wt_today', { d: '', min: 0 });
+  const ymd = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  const today = () => { if (todayUse.d !== ymd()) { todayUse = { d: ymd(), min: 0 }; save('wt_today', todayUse); } return todayUse; };
+  const useMin = (m) => { const t = today(); t.min = Math.max(0, t.min + m); save('wt_today', t); };
+  const clockTxt = (t = Date.now()) => { const d = new Date(t), h = d.getHours(), m = String(d.getMinutes()).padStart(2, '0'); return `${h < 5 ? '半夜' : h < 12 ? '早上' : h < 13 ? '中午' : h < 18 ? '下午' : '晚上'} ${h % 12 || 12}:${m}`; };
+  const hrTxt = (h) => `${h < 12 ? '早上' : h < 13 ? '中午' : h < 18 ? '下午' : '晚上'} ${h % 12 || 12} 點`;
+  const hrs = () => Array.isArray(settings.hrs) && settings.hrs.length === 2 ? settings.hrs : [7, 20];
+  const inHours = () => { const d = new Date(), h = d.getHours() + d.getMinutes() / 60, [a, b] = hrs(); return h >= a && h < b; };
+  const dayLeft = () => settings.dayMax ? Math.max(0, settings.dayMax - today().min) : Infinity;
+  const autoOn = () => settings.autoGo !== false;
+  const canAuto = () => autoOn() && inHours() && dayLeft() >= 5;
   if (!settings.v3) { settings.voice = 'sister'; settings.v3 = true; saveSettings(); } // 第三版改用輕柔姐姐聲
   // 家長設定不再提供「用裝置語音」，之前選了的改回錄好的聲音（沒有錄音的句子程式仍會自動用裝置語音補）
   if (settings.rec === 'off' || settings.enRec === 'off') { if (settings.rec === 'off') settings.rec = 'A'; if (settings.enRec === 'off') settings.enRec = 'K'; saveSettings(); }
@@ -1910,21 +1970,36 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     unlockAudio();
     if (inRest()) return enterRest(false);
     if (session && session.end > Date.now()) return goMenu(true);
+    if (canAuto()) return startSession();
+    if (autoOn()) return showClosed();
     openGate(showSetup);
   });
+  // 不在可以玩的時段、或今天玩夠了：開場畫面告訴小朋友（大人可以長按右下角進設定，按「重新開始計時」）
+  const showClosed = () => {
+    const h = $('startHint'), d = new Date(), [a, b] = hrs(), hr = d.getHours() + d.getMinutes() / 60;
+    h.classList.add('closed');
+    if (hr >= b || hr < 5) { h.textContent = `現在是${clockTxt()}，遊戲室關門睡覺了，明天${hrTxt(a)}再來玩`; say('晚安，小朋友，明天又是新的一天。'); }
+    else if (hr < a) h.textContent = `現在是${clockTxt()}，遊戲室${hrTxt(a)}才開門喔`;
+    else { h.textContent = `今天已經玩了 ${today().min} 分鐘，明天再來玩`; say('太陽下山囉，我們休息一下'); }
+    clearTimeout(showClosed.t); showClosed.t = setTimeout(startHintReset, 15000);
+  };
+  const startHintReset = () => { const h = $('startHint'); if (h) { h.classList.remove('closed'); h.textContent = '點太陽開始'; } };
   const showSetup = () => {
     const box = $('setupChoices'); box.innerHTML = '';
     for (const m of [10, 15, 20]) {
       const b = document.createElement('button');
       b.className = 'choice' + (m === settings.play ? ' on' : '');
       b.innerHTML = `${m}<small>分鐘</small>`;
-      b.addEventListener('click', () => { settings.play = m; saveSettings(); startSession(); });
+      b.addEventListener('click', () => { settings.play = m; saveSettings(); startSession(true); });
       box.appendChild(b);
     }
     show('setup');
   };
-  const startSession = () => {
-    session = { end: Date.now() + settings.play * 60000, warned: false, restEnd: null, play: settings.play };
+  // 自動開始時，今天剩下的時間不夠一整段就玩剩下的；大人手動開始不受每天上限限制
+  const startSession = (manual) => {
+    const len = manual === true ? settings.play : Math.max(1, Math.min(settings.play, dayLeft()));
+    session = { end: Date.now() + len * 60000, warned: false, restEnd: null, play: len };
+    useMin(len); startHintReset();
     saveSession(); goMenu(true);
   };
 
@@ -3932,7 +4007,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
       stage.innerHTML = `<div class="qmain">${q.html}</div><div class="prog" aria-hidden="true">${Array.from({ length: n }, (_, k) => `<i${k < i ? ' class="on"' : ''}></i>`).join('')}</div>`;
       tray.innerHTML = '';
       const win = (b) => {
-        if (done) return; done = true; if (b) b.classList.add('right'); if (!wrong) lvOk();
+        if (done) return; done = true; if (b) b.classList.add('right'); if (!wrong && !q.missed) lvOk();
         ding(880); stage.querySelectorAll('.prog i')[i].classList.add('on');
         q.right(stage);
         later(() => { if (++i < n) next(); else { tray.innerHTML = ''; finishFree(again); } }, q.wait || 2800);
@@ -4726,9 +4801,168 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     澳洲: ['坎培拉', 'Canberra', '袋鼠', '🦘', '代表動物'], 紐西蘭: ['威靈頓', 'Wellington', '奇異鳥', KIWI, '代表動物'],
   };
   const nationAll = () => Object.keys(PLACES).flatMap(k => PLACES[k].filter(x => x[4] === 'c').map(x => [...x, k]));
-  const nationSay = (it, L) => { const n = NATION[it[0]]; return n ? [it[3], ...(L >= 3 ? [`${it[0]}的首都是${n[0]}`] : []), `${it[0]}的${n[4]}是${n[2]}`] : [it[0], it[3]]; };
-  const nationCard = (it) => { const n = NATION[it[0]]; return `<div class="ncard"><span class="nflag">${it[1]}</span>${n && n[3] ? `<span class="nani">${n[3]}</span>` : ''}${n ? `<div class="ncap">🏛️ 首都 ${n[0]}${n[3] ? '' : `　${n[4]} ${n[2]}`}</div>` : ''}</div>`; };
-  const WORLD = { modes: [['fly', '✈️ 開飛機'], ['dive', '🤿 潛水艇'], ['flag', '🏳️ 國旗'], ['nani', '🦘 國家動物']], run: {
+  const nationSay = (it, L) => { const n = NATION[it[0]]; return n ? [it[3], ...(L >= 3 ? [`${it[0]}的首都是${n[0]}`] : []), `${it[0]}的${n[4]}是${n[2]}`, ...(L >= 2 && NFLW[nInfo(it[0]).code] ? [flwLine(nInfo(it[0]))] : [])] : [it[0], it[3]]; };
+  // ---- 國家小卡：地圖上的國土與首都、代表動物輪廓、國花 ----
+  // 國花資料：[名字, 畫法, 叫法, 顏色]。沒有法定國花的說「代表花」；加拿大、紐西蘭是植物（楓樹、銀蕨）。查不到公認的國花就不放
+  const NFLW = {
+    TWN: ['梅花', 'plum', '國花'], CHN: ['牡丹', 'peony', '代表花'], JPN: ['櫻花', 'cherry', '代表花'], KOR: ['木槿花', 'hibiscus', '國花'], IND: ['蓮花', 'lotus', '國花'],
+    THA: ['阿勃勒', 'cassia', '國花'], VNM: ['蓮花', 'lotus', '代表花'], IDN: ['茉莉花', 'jasmine', '國花'], PHL: ['茉莉花', 'jasmine', '國花'],
+    FRA: ['鳶尾花', 'iris', '代表花'], ESP: ['康乃馨', 'carnation', '代表花'], GBR: ['玫瑰花', 'rose', '代表花'], DEU: ['矢車菊', 'cornflower', '代表花'], NOR: ['石南花', 'heather', '代表花'],
+    NLD: ['鬱金香', 'tulip', '代表花'], CHE: ['雪絨花', 'edelweiss', '代表花'], EGY: ['藍睡蓮', 'lotus', '代表花', '#8FA9D6'], ZAF: ['帝王花', 'protea', '國花'],
+    USA: ['玫瑰花', 'rose', '國花'], CAN: ['楓樹', 'maple', '代表植物'], MEX: ['大理花', 'dahlia', '國花'], CUB: ['野薑花', 'ginger', '國花'], GTM: ['白色修女蘭', 'orchid', '國花', '#F6F1E6'],
+    BRA: ['黃花風鈴木', 'trumpet', '代表花'], ARG: ['雞冠刺桐', 'ceibo', '國花'], PER: ['坎圖花', 'trumpet', '國花', '#D9605E'], CHL: ['智利鐘花', 'bell', '國花'], COL: ['嘉德麗雅蘭', 'orchid', '國花'], VEN: ['嘉德麗雅蘭', 'orchid', '國花'],
+    AUS: ['金合歡', 'wattle', '國花'], NZL: ['銀蕨', 'fern', '代表植物'],
+  };
+  // 上面 NATION 沒有的國家的代表動物：[動物, 圖, 叫法]
+  const NANI2 = {
+    CHN: ['貓熊', '🐼', '代表動物'], MNG: ['馬', '🐎', '代表動物'], VNM: ['水牛', '🐃', '代表動物'], IDN: ['科摩多龍', '🦎', '國家動物'], PHL: ['菲律賓鷹', '🦅', '國鳥'],
+    ESP: ['公牛', '🐂', '代表動物'], DEU: ['老鷹', '🦅', '代表動物'], NOR: ['獅子', '🦁', '代表動物'], GRC: ['海豚', '🐬', '代表動物'],
+    MAR: ['獅子', '🦁', '代表動物'], ETH: ['獅子', '🦁', '代表動物'], NGA: ['老鷹', '🦅', '代表動物'], TZA: ['長頸鹿', '🦒', '國家動物'], MDG: ['狐猴', null, '代表動物'],
+    CUB: ['古巴咬鵑', '🐦', '國鳥'], GTM: ['綠咬鵑', '🐦', '國鳥'], CHL: ['安地斯神鷹', '🦅', '代表動物'], COL: ['安地斯神鷹', '🦅', '國鳥'], VEN: ['黃擬鸝', '🐦', '國鳥'], PNG: ['天堂鳥', '🐦', '國鳥'],
+  };
+  const FOL = '#8A6F5C';
+  const fRing = (n, d, r0, fill, a0 = 0, sw = 2) => Array.from({ length: n }, (_, i) => `<path d="${d}" fill="${fill}" stroke="${FOL}" stroke-width="${sw}" stroke-linejoin="round" transform="rotate(${(a0 + i * 360 / n).toFixed(1)})${r0 ? ` translate(0 ${-r0})` : ''}"/>`).join('');
+  const fStem = (d = 'M0 10C-2 30 2 40 0 50') => `<path d="${d}" fill="none" stroke="#7FA067" stroke-width="4" stroke-linecap="round"/>`;
+  const fDots = (pts, c = '#E9C25A', r = 2.6) => pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('');
+  // 國花圖（水彩、柔和色）；玫瑰、鬱金香、楓葉用貼紙圖
+  const flowerArt = (kind, col) => {
+    const P = {
+      plum: () => fRing(5, 'M0 0m-15 -20a15 15 0 1 0 30 0a15 15 0 1 0 -30 0', 0, col || '#F7E4E8') + `<circle r="9" fill="#F0C9D2"/>` + fDots([[0, -6], [5, -2], [4, 5], [-4, 5], [-5, -2]], '#D9A440'),
+      cherry: () => fRing(5, 'M0 0C-15 -8 -18 -30 -7 -40L0 -33 7 -40C18 -30 15 -8 0 0Z', 0, col || '#F3C6CF') + `<circle r="6" fill="#E59AAE"/>` + fDots([[0, -4], [4, 1], [-4, 1]], '#C9864A', 2),
+      peony: () => fRing(8, 'M0 0C-18 -10 -16 -40 0 -42C16 -40 18 -10 0 0Z', 0, '#EBA9B8', 0) + fRing(7, 'M0 0C-13 -8 -12 -28 0 -30C12 -28 13 -8 0 0Z', 0, '#F2C2CC', 25) + fRing(5, 'M0 0C-8 -5 -8 -16 0 -17C8 -16 8 -5 0 0Z', 0, '#E58FA3', 10) + `<circle r="4" fill="#EBC85A"/>`,
+      lotus: () => `<path d="M-40 26Q0 44 40 26Q0 34 -40 26Z" fill="#9CC28A" stroke="${FOL}" stroke-width="2"/>` + [-64, 64, -34, 34, 0].map(a => `<path d="M0 22C-13 4 -9 -22 0 -36C9 -22 13 4 0 22Z" fill="${col || '#EBAAC0'}" stroke="${FOL}" stroke-width="2" transform="rotate(${a} 0 22)"/>`).join(''),
+      hibiscus: () => fRing(5, 'M0 0C-24 -8 -26 -40 0 -42C26 -40 24 -8 0 0Z', 0, col || '#D9AEDB', 18) + `<circle r="11" fill="#B4587A" opacity=".85"/><path d="M0 0L14 -30" stroke="#B4587A" stroke-width="3"/>` + fDots([[14, -30], [18, -28], [11, -34]]),
+      cassia: () => `<path d="M-34 -42Q-6 -40 2 -10" fill="none" stroke="#7FA067" stroke-width="4" stroke-linecap="round"/>` + [[-16, -30], [-4, -24], [-14, -16], [4, -12], [-6, -6], [8, 2], [-4, 6], [4, 16], [-8, 18], [2, 28], [-2, 38]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${7 - i * .28}" fill="#EDCB4F" stroke="${FOL}" stroke-width="1.6"/>`).join(''),
+      jasmine: () => [[-14, -12, 1], [16, -4, .8], [-2, 20, .7]].map(([x, y, s]) => `<g transform="translate(${x} ${y}) scale(${s})">${fRing(5, 'M0 0C-7 -6 -6 -20 0 -24C6 -20 7 -6 0 0Z', 0, '#FBF7EE', 0, 2.2)}<circle r="4" fill="#EAD99A"/></g>`).join('') + `<path d="M24 22l8 6M30 16l7 2" stroke="#7FA067" stroke-width="4" stroke-linecap="round"/>`,
+      iris: () => fStem('M0 14C0 30 0 40 0 50') + [-120, 0, 120].map(a => `<path d="M0 0C-14 6 -20 30 0 40C20 30 14 6 0 0Z" fill="#9C86C9" stroke="${FOL}" stroke-width="2" transform="rotate(${a + 180})"/><path d="M0 8L0 30" stroke="#EBC85A" stroke-width="4" stroke-linecap="round" transform="rotate(${a + 180})"/>`).join('') + [-60, 60, 180].map(a => `<path d="M0 0C-9 -6 -10 -28 0 -36C10 -28 9 -6 0 0Z" fill="#B7A6DA" stroke="${FOL}" stroke-width="2" transform="rotate(${a + 180})"/>`).join(''),
+      carnation: () => fStem('M0 8C0 28 -2 40 0 50') + `<path d="M-8 4L0 16 8 4Z" fill="#8DB27A" stroke="${FOL}" stroke-width="2"/><path d="M-30 -2L-26 -14-32 -22-22 -26-22 -36-12 -34-6 -42 0 -34 6 -42 12 -34 22 -36 22 -26 32 -22 26 -14 30 -2 18 0 10 6 0 2-10 6-18 0Z" fill="${col || '#DE7C7A'}" stroke="${FOL}" stroke-width="2" stroke-linejoin="round"/><path d="M-18 -10L-12 -22-4 -14 4 -24 12 -14 18 -20" fill="none" stroke="#B85A5C" stroke-width="2"/>`,
+      cornflower: () => fRing(12, 'M-5 -14L-9 -38-4 -34 0 -42 4 -34 9 -38 5 -14Z', 0, '#7D9AD8', 0, 1.6) + `<circle r="13" fill="#56649E" stroke="${FOL}" stroke-width="1.6"/>` + fDots([[-4, -4], [4, -3], [0, 5], [6, 5], [-6, 4]], '#9AA9DE', 2),
+      heather: () => `<path d="M-6 50C-4 20 2 0 8 -42" fill="none" stroke="#7FA067" stroke-width="4" stroke-linecap="round"/>` + [[-1, 26], [0, 14], [2, 2], [4, -10], [6, -22], [7, -34]].flatMap(([x, y], i) => [[x - 10 + i * .8, y], [x + 10 - i * .8, y - 4]]).map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="6" ry="7.5" fill="#C99BD2" stroke="${FOL}" stroke-width="1.6"/>`).join(''),
+      edelweiss: () => fRing(9, 'M0 -8C-8 -18 -6 -34 0 -40C6 -34 8 -18 0 -8Z', 0, '#F4F1E6', 0, 2) + `<circle r="11" fill="#E6DDB8" stroke="${FOL}" stroke-width="1.6"/>` + fDots([[-4, -4], [4, -4], [0, 4], [-6, 4], [6, 4], [0, -8]], '#C9B66A', 2.4),
+      protea: () => fStem('M0 26C0 36 0 44 0 50') + `<ellipse cx="0" cy="-6" rx="18" ry="22" fill="#F1DCC8" stroke="${FOL}" stroke-width="2"/>` + [-70, -46, -22, 0, 22, 46, 70].map(a => `<path d="M0 28C-10 14 -10 -16 0 -34C10 -16 10 14 0 28Z" fill="#E6A1A8" stroke="${FOL}" stroke-width="2" transform="rotate(${a} 0 28)"/>`).join('') + `<path d="M-12 -14q12 -14 24 0" fill="none" stroke="#C9A58A" stroke-width="2"/>`,
+      dahlia: () => fRing(12, 'M0 -10L-7 -30 0 -42 7 -30Z', 0, '#D9767F', 0, 1.6) + fRing(10, 'M0 -6L-6 -20 0 -29 6 -20Z', 0, '#E89AA0', 18, 1.6) + `<circle r="9" fill="#EBC85A" stroke="${FOL}" stroke-width="1.6"/>`,
+      ginger: () => fStem('M0 18C0 32 0 42 0 50') + [[-24, -14, -50], [24, -14, 50], [-16, 10, -120], [16, 10, 120]].map(([x, y, a]) => `<ellipse cx="${x}" cy="${y}" rx="18" ry="13" fill="#FBF7EE" stroke="${FOL}" stroke-width="2" transform="rotate(${a} ${x} ${y})"/>`).join('') + `<path d="M0 0L0 -30" stroke="#E2D4A2" stroke-width="3"/><circle cy="-30" r="3" fill="#D9B95A"/>`,
+      orchid: () => { const c = col || '#C9A2D8'; return [-150, 150, 0].map(a => `<path d="M0 0C-7 -10 -6 -32 0 -40C6 -32 7 -10 0 0Z" fill="${c}" stroke="${FOL}" stroke-width="2" transform="rotate(${a})"/>`).join('') + [-70, 70].map(a => `<path d="M0 0C-16 -8 -20 -34 0 -38C20 -34 16 -8 0 0Z" fill="${c}" stroke="${FOL}" stroke-width="2" transform="rotate(${a})"/>`).join('') + `<path d="M0 2C-16 6 -18 30 0 34C18 30 16 6 0 2Z" fill="${col ? '#EBD7A8' : '#A9649A'}" stroke="${FOL}" stroke-width="2"/><circle cy="2" r="5" fill="#EBC85A"/>`; },
+      trumpet: () => { const c = col || '#EBC84E'; return `<path d="M0 50V6" stroke="#7FA067" stroke-width="4" stroke-linecap="round"/>` + [[-90, -14], [-35, -26], [35, -26], [90, -14], [0, -40]].map(([a, l]) => `<g transform="rotate(${a} 0 6)"><path d="M-3 6L-4 ${l + 6}-12 ${l - 6}Q0 ${l - 12} 12 ${l - 6}L4 ${l + 6} 3 6Z" fill="${c}" stroke="${FOL}" stroke-width="2" stroke-linejoin="round"/></g>`).join(''); },
+      bell: () => `<path d="M-30 -44Q10 -46 16 -20" fill="none" stroke="#7FA067" stroke-width="4" stroke-linecap="round"/>` + [[16, -18, 0], [-14, -6, 14]].map(([x, y, a]) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-6 0C-14 10 -16 34 -18 44Q0 50 18 44C16 34 14 10 6 0Z" fill="#C9505A" stroke="${FOL}" stroke-width="2"/><path d="M-6 6L-8 40M6 6L8 40" stroke="#E08A8A" stroke-width="2"/></g>`).join(''),
+      ceibo: () => `<path d="M0 50V-30" stroke="#7FA067" stroke-width="4" stroke-linecap="round"/>` + [[-1, -30], [1, -14], [-1, 2], [1, 18]].map(([s, y], i) => `<path d="M0 ${y}C${s * 6} ${y - 18} ${s * 26} ${y - 22} ${s * 32} ${y - 8}C${s * 20} ${y - 10} ${s * 8} ${y - 4} 0 ${y}Z" fill="#D45A50" stroke="${FOL}" stroke-width="2" transform="scale(${i % 2 ? 1 : -1} 1)"/>`).join(''),
+      wattle: () => `<path d="M-30 50C-10 20 0 0 10 -40M-2 10L28 -6M4 -14L-26 -30" fill="none" stroke="#7FA067" stroke-width="3.5" stroke-linecap="round"/>` + [[10, -40], [28, -6], [-26, -30], [18, -26], [-14, -10], [26, 10], [-20, 14], [6, -2]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8" fill="#EFCB45" stroke="#D2A93A" stroke-width="2" stroke-dasharray="2 2"/>`).join(''),
+      fern: () => `<path d="M0 50C2 10 -4 -20 6 -44" fill="none" stroke="#7E9A84" stroke-width="3.5" stroke-linecap="round"/>` + Array.from({ length: 9 }, (_, i) => { const y = 38 - i * 9.5, w = 26 - i * 2.4, x = 1 - i * .2; return `<path d="M${x} ${y}Q${x - w * .6} ${y - 8} ${x - w} ${y - 2}Q${x - w * .5} ${y + 2} ${x} ${y}ZM${x} ${y}Q${x + w * .6} ${y - 8} ${x + w} ${y - 2}Q${x + w * .5} ${y + 2} ${x} ${y}Z" fill="${i % 2 ? '#B7CBBA' : '#A2BBA7'}" stroke="${FOL}" stroke-width="1.4"/>`; }).join(''),
+    };
+    const EMO = { rose: '🌹', tulip: '🌷', maple: '🍁' };
+    if (EMO[kind]) return EMO[kind];
+    return `<svg class="flw" viewBox="-50 -50 100 100" aria-hidden="true"><g filter="url(#wcInk)">${(P[kind] || P.plum)()}</g></svg>`;
+  };
+  // 用中文國名查國家：代碼、哪一洲、NATIONS 那一列、代表動物、國花
+  let NIDX = null;
+  const nInfo = (zh) => {
+    if (!NIDX) { NIDX = {}; Object.entries(NATIONS).forEach(([k, o]) => Object.entries(o).forEach(([code, n]) => { NIDX[n[0]] = { code, k, n }; NIDX[code] = NIDX[n[0]]; })); }
+    const r = NIDX[zh]; if (!r) return null;
+    const old = NATION[r.n[0]];
+    const PIC = { 老鷹: '🦅', 金鵰: '🦅', 棕灶鳥: '🐦' };
+    return { ...r, ani: old ? [old[2], old[3] || PIC[old[2]] || null, old[4]] : NANI2[r.code] || null, flw: NFLW[r.code] || null };
+  };
+  const aniLine = (I) => I.ani && `${I.n[0]}的${I.ani[2]}是${I.ani[0]}`;
+  const flwLine = (I) => I.flw && `${I.n[0]}的${I.flw[2]}是${I.flw[0]}`;
+  // 有錄音的句子才唸（某一句沒錄好時，不要整串都變成裝置語音）
+  const recOnly = (lines) => { lines = lines.filter(Boolean); if (!recDir()) return lines; const zf = (p) => clips.zh[p] || ((clips.zhv || {})[settings.rec] || {})[p]; const ok = lines.filter(zf); return ok.length ? ok : lines.slice(0, 1); };
+  // 地圖：這一洲的取景，國土上色、首都紅星、左上角小小的世界地圖標出在哪裡
+  const nStar = (cx, cy, r) => Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .45 : r; return `${(cx + q * Math.cos(a)).toFixed(2)} ${(cy + q * Math.sin(a)).toFixed(2)}`; }).join('L');
+  // 國家輪廓的範圍（路徑是 M 絕對座標＋l 相對座標）
+  const nBoxC = {};
+  const nBox = (code) => {
+    if (nBoxC[code]) return nBoxC[code];
+    const t = (GEO.ctry[code] || '').match(/[MmLlZz]|-?\d*\.?\d+/g) || [];
+    let c = 'M', x = 0, y = 0, sx = 0, sy = 0, X0 = 1e9, Y0 = 1e9, X1 = -1e9, Y1 = -1e9;
+    for (let i = 0; i < t.length;) {
+      if (/[A-Za-z]/.test(t[i])) { c = t[i++]; if (c === 'z' || c === 'Z') { x = sx; y = sy; } continue; }
+      const a = +t[i++], b = +t[i++];
+      if (c === 'M' || c === 'L') { x = a; y = b; } else { x += a; y += b; }
+      if (c === 'M' || c === 'm') { sx = x; sy = y; c = c === 'M' ? 'L' : 'l'; }
+      X0 = Math.min(X0, x); Y0 = Math.min(Y0, y); X1 = Math.max(X1, x); Y1 = Math.max(Y1, y);
+    }
+    return (nBoxC[code] = [X0, Y0, X1 - X0, Y1 - Y0]);
+  };
+  // 小卡的地圖：以國家為中心放大（小國家也看得清楚），周圍留一些鄰居
+  const nViewC = (code) => { const [x, y, w, h] = nBox(code), AR = 1.55; let W = Math.min(520, Math.max(150, w * 2.4, h * 2.4 * AR)); const H = W / AR; return [x + w / 2 - W / 2, y + h / 2 - H / 2, W, H]; };
+  const nViewOf = (k) => { const v = GEO.view[k]; const [x, y, w, h] = v, p = .06; return [x - w * p, y - h * p, w * (1 + p * 2), h * (1 + p * 2)]; };
+  const nationMapSVG = (I, opt = {}) => {
+    geoDefs();
+    const vb = opt.pick ? nViewOf(I.k) : nViewC(I.code), [vx, vy, vw, vh] = vb, cap = I.n[4] && NEP(...I.n[4]);
+    const lands = Object.entries(GEO.cont).map(([q, d]) => `<path d="${d}" fill="${q === I.k ? '#EDE3CC' : '#F1ECE1'}"/>`).join('');
+    const pins = (opt.pick || [I.code]).map(c => `<path class="nland${c === I.code && !opt.pick ? ' me' : ''}" data-c="${c}" d="${GEO.ctry[c]}"/>`).join('');
+    const hit = opt.pick ? opt.pick.map(c => { const r = nInfo(c), p = NEP(...r.n[4]); return `<circle class="nhit" data-c="${c}" cx="${p[0]}" cy="${p[1]}" r="${(vw * .035).toFixed(1)}"/>`; }).join('') : '';
+    const star = cap && !opt.pick ? `<g class="ncapst"><circle class="npulse" cx="${cap[0]}" cy="${cap[1]}" r="${(vw * .045).toFixed(1)}"/><path d="M${nStar(cap[0], cap[1], vw * .02)}Z" fill="#C9564A" stroke="#fff" stroke-width="${(vw * .004).toFixed(2)}" stroke-linejoin="round"/><text x="${cap[0]}" y="${(cap[1] + vw * .065).toFixed(1)}" font-size="${(vw * .038).toFixed(1)}" style="stroke-width:${(vw * .008).toFixed(2)}px">${I.n[2]}</text></g>` : '';
+    // 小世界地圖：整個世界縮小放在左上角，紅框是現在看的地方
+    const iw = vw * .3, ih = iw * GEO.H / 1000;
+    const inset = `<g class="ninset" transform="translate(${(vx + vw * .02).toFixed(1)} ${(vy + vh * .02).toFixed(1)}) scale(${(iw / 1000).toFixed(4)})"><rect width="1000" height="${GEO.H}" rx="40" fill="#E3EDF0" stroke="#B9C9CF" stroke-width="10"/>${Object.values(GEO.cont).map(d => `<path d="${d}" fill="#D9CFB8"/>`).join('')}<rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" fill="none" stroke="#C9564A" stroke-width="14" rx="10"/></g>`;
+    return `<svg class="nmap" viewBox="${vb.map(v => v.toFixed(1)).join(' ')}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" fill="#DCE8EC"/><g filter="url(#gwF)">${lands}</g><g class="nlands">${pins}</g>${hit}${star}${inset}</svg>`;
+  };
+  // 國家小卡（國旗、地圖、首都、代表動物剪影→點了變彩色、國花）
+  const nationCard2 = (I, o = {}) => {
+    const n = I.n, a = I.ani, f = I.flw;
+    return `<div class="ncard2">${nationMapSVG(I)}<div class="ninfo"><div class="nhead"><span class="nflag">${n[5]}</span><b>${n[0]}<small>${n[1]}</small></b></div><div class="ncap">🏛️ 首都 ${n[2]}</div>`
+      + (a ? `<button class="nrow nani2${o.reveal ? ' show' : ''}" data-say="ani">${a[1] ? `<span class="npic">${a[1]}</span>` : ''}<span class="nlab"><small>${a[2]}</small>${a[0]}</span></button>` : '')
+      + (f ? `<button class="nrow nflw" data-say="flw"><span class="npic">${flowerArt(f[1], f[3])}</span><span class="nlab"><small>${f[2]}</small>${f[0]}</span></button>` : '')
+      + `</div></div>`;
+  };
+  // 卡片上的動物、國花可以點來聽；動物剪影過一下會變成彩色
+  const wireCard = (root, I) => {
+    root.querySelectorAll('.nrow').forEach(b => b.addEventListener('click', () => {
+      b.classList.add('show'); b.classList.remove('hop'); void b.offsetWidth; b.classList.add('hop');
+      if (b.dataset.say === 'ani') sayName(I.ani[0], '', recOnly([aniLine(I)])); else sayName(I.flw[0], '', recOnly([flwLine(I)]));
+    }));
+    const m = root.querySelector('.nmap'); if (m) m.addEventListener('click', () => sayName(I.n[2], I.n[3], recOnly([`${I.n[0]}的首都是${I.n[2]}`, `首都是${I.n[2]}`]).slice(0, 1)));
+    later(() => root.querySelectorAll('.nani2').forEach(b => b.classList.add('show')), 2600);
+  };
+  // 國家在哪裡：看國旗，在地圖上點出這個國家（1 級 3 國選、2 級 4 國、3 級 6 國、4 級整洲）
+  const nWhere = (stage, tray, again) => quizRun(stage, tray, 3, () => {
+    const L = lvOf('world'), ks = ['as', 'eu', 'af', 'na', 'sa', 'oc'], k = ks[rnd(ks.length)];
+    const all = Object.keys(NATIONS[k]), pick = all.slice(0, L === 1 ? 3 : L === 2 ? 4 : L === 3 ? 6 : all.length);
+    const code = pick[rnd(pick.length)], I = nInfo(code);
+    const Q = {
+      name: I.n[0],
+      html: `<div class="nwhere"><div class="nwflag"><span class="nflag">${I.n[5]}</span>${L >= 3 ? '' : `<b>${I.n[0]}</b>`}</div>${nationMapSVG(I, { pick: shuffle(pick) })}</div>`,
+      ask: () => say(recOnly([`找找看，${I.n[0]}在哪裡？`, I.n[0]])[0]),
+      mount: (st, tr, win) => {
+        let wrong = 0;
+        const tap = (c, el) => {
+          if (st.querySelector('.nwhere.done')) return;
+          if (c === code) {
+            st.querySelector('.nwhere').classList.add('done');
+            st.querySelectorAll(`.nland[data-c="${c}"]`).forEach(p => p.classList.add('me'));
+            return win(null);
+          }
+          const W = nInfo(c), p = st.querySelector(`.nland[data-c="${c}"]`);
+          p.classList.remove('no'); void p.getBBox(); p.classList.add('no');
+          sayName(W.n[0], W.n[1], W.n[0]);
+          Q.missed = true;
+          if (++wrong >= 2) { const me = st.querySelector(`.nland[data-c="${code}"]`); me.classList.remove('hint-me'); void me.getBBox(); me.classList.add('hint-me'); }
+        };
+        st.querySelectorAll('.nland, .nhit').forEach(el => el.addEventListener('click', () => tap(el.dataset.c, el)));
+      },
+      right: (st) => { const qm = st.querySelector('.qmain'); qm.innerHTML = nationCard2(I); wireCard(qm, I); sayName(I.n[0], I.n[1], recOnly([I.n[7], ...(L >= 2 ? [`首都是${I.n[2]}`] : []), aniLine(I), ...(L >= 3 ? [flwLine(I)] : [])])); },
+      wait: L >= 2 ? 9000 : 7000,
+    };
+    return Q;
+  }, again);
+  // 國家圖鑑：點國旗看國家小卡（自由看，不計分）
+  const nBook = (stage, tray) => {
+    const NM = { as: '亞洲', eu: '歐洲', af: '非洲', na: '北美洲', sa: '南美洲', oc: '大洋洲' };
+    stage.innerHTML = `<div class="nbook"><div class="nbcard"><div class="nbhi">🌏</div></div><div class="nblist">${Object.entries(NATIONS).map(([k, o]) => `<div class="nbgrp"><span class="nbk" style="--c:${CONT[k].c}">${NM[k]}</span>${Object.values(o).map(n => `<button class="nbf" data-n="${n[0]}" aria-label="${n[0]}">${n[5]}</button>`).join('')}</div>`).join('')}</div></div>`;
+    tray.innerHTML = '';
+    roundActive = true; say(recOnly(['點一面國旗，認識這個國家', '點一點國旗'])[0]);
+    const card = stage.querySelector('.nbcard');
+    stage.querySelectorAll('.nbf').forEach(b => b.addEventListener('click', () => {
+      stage.querySelectorAll('.nbf.on').forEach(x => x.classList.remove('on')); b.classList.add('on');
+      const I = nInfo(b.dataset.n); ding(760);
+      card.innerHTML = nationCard2(I); wireCard(card, I);
+      sayName(I.n[0], I.n[1], recOnly([I.n[0], `首都是${I.n[2]}`, I.n[7]]));
+    }));
+  };
+  const WORLD = { modes: [['fly', '✈️ 開飛機'], ['dive', '🤿 潛水艇'], ['flag', '🏳️ 國旗'], ['where', '🗺️ 國家在哪裡'], ['nani', '🦘 國家動物'], ['book', '📖 國家圖鑑']], run: {
+    where: (stage, tray, again) => nWhere(stage, tray, again),
+    book: (stage, tray) => nBook(stage, tray),
     // 國旗：聽國家的名字，找出它的國旗；答對後說一個小知識
     flag: (stage, tray, again) => quizRun(stage, tray, 3, () => {
       const L = lvOf('world'), all = nationAll();
@@ -4738,8 +4972,8 @@ body:has(#bed:not([hidden])) { background: #12161F; }
       return {
         name: it[0], html: `<div class="bigpic">${cap ? '🏛️' : '🌏'}</div>${cap ? `<div class="ncap">${NATION[it[0]][0]}</div>` : ''}`, opts: opts.map(x => x[1]), ok: opts.indexOf(it),
         ask: () => say(cap ? `${NATION[it[0]][0]}是哪一個國家的首都？` : `${it[0]}的國旗是哪一個？`),
-        right: (st) => { st.querySelectorAll('.bigpic, .ncap').forEach(e => e.remove()); st.insertAdjacentHTML('afterbegin', nationCard(it)); sayName(it[0], it[2], nationSay(it, L)); },
-        wait: L >= 3 ? 7600 : 6200,
+        right: (st) => { const I = nInfo(it[0]), qm = st.querySelector('.qmain'); qm.innerHTML = nationCard2(I); wireCard(qm, I); sayName(it[0], it[2], recOnly(nationSay(it, L))); },
+        wait: L >= 3 ? 10000 : L === 2 ? 8600 : 6800,
       };
     }, again),
     // 國家動物：看動物，找是哪一國的國旗
@@ -4752,8 +4986,8 @@ body:has(#bed:not([hidden])) { background: #12161F; }
       return {
         name: n[2], html: `<div class="bigpic">${n[3]}</div>`, opts: opts.map(x => x[1]), ok: opts.indexOf(it),
         ask: () => say(`${n[2]}是哪一個國家的${n[4]}？`),
-        right: (st) => { st.querySelectorAll('.bigpic').forEach(e => e.remove()); st.insertAdjacentHTML('afterbegin', nationCard(it)); sayName(it[0], it[2], nationSay(it, L)); },
-        wait: L >= 3 ? 7600 : 6200,
+        right: (st) => { const I = nInfo(it[0]), qm = st.querySelector('.qmain'); qm.innerHTML = nationCard2(I, { reveal: true }); wireCard(qm, I); sayName(it[0], it[2], recOnly(nationSay(it, L))); },
+        wait: L >= 3 ? 10000 : L === 2 ? 8600 : 6800,
       };
     }, again),
     fly: (stage, tray, again) => {
@@ -8338,6 +8572,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
 
   const tick = () => {
     const now = Date.now();
+    if (current === 'start') { const c = $('nowClk'), t = clockTxt(now); if (c.textContent !== t) c.textContent = t; }
     // 太陽位置
     if (session && session.end && !session.restEnd) {
       const total = settings.play * 60000;
@@ -8421,7 +8656,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     const resting = inRest();
     const left = playing ? Math.max(1, Math.ceil((session.end - Date.now()) / 60000)) : null;
     const restLeft = resting ? Math.max(1, Math.ceil((session.restEnd - Date.now()) / 60000)) : null;
-    return { playing, resting, left, restLeft, text: resting ? `休息中，還有約 ${restLeft} 分鐘` : playing ? `遊玩中，還有約 ${left} 分鐘` : '目前沒有計時' };
+    return { playing, resting, left, restLeft, text: resting ? `休息中，還有約 ${restLeft} 分鐘（到${clockTxt(session.restEnd)}）` : playing ? `遊玩中，還有約 ${left} 分鐘（玩到${clockTxt(session.end)}）` : '目前沒有計時' };
   };
   // 每一列：左邊名稱和說明，右邊按鈕
   const prow = (label, ctrl, hint = '', cls = '') => `<div class="prow ${cls}"><div class="plab"><b>${label}</b>${hint ? `<small>${hint}</small>` : ''}</div><div class="pctl">${ctrl}</div></div>`;
@@ -8521,7 +8756,10 @@ body:has(#bed:not([hidden])) { background: #12161F; }
       return `<div class="rhythm"><div class="rh-track" role="img" aria-label="玩 ${P} 分鐘，然後休息 ${R} 分鐘">
           <div class="rh-play" style="flex-grow:${P}"><span class="em" aria-hidden="true">🐰</span>玩 <b>${P}</b> 分</div>
           <div class="rh-rest" style="flex-grow:${R}"><span class="em" aria-hidden="true">🐻</span>休息 <b>${R}</b> 分</div>${now}</div>
-          <div class="rh-cap"><span>時間到會先溫柔提醒，玩完這一回合就去休息</span><span>休息完要大人解鎖</span></div></div>
+          <div class="rh-cap"><span>時間到會先溫柔提醒，玩完這一回合就去休息</span><span>${autoOn() ? '休息完，在時段內點太陽就能再玩' : '休息完要大人解鎖'}</span></div></div>
+        <div class="pn-today"><b>現在 ${clockTxt()}</b>（裝置時鐘）　今天已玩 <b>${today().min}</b>${settings.dayMax ? ` / ${settings.dayMax}` : ''} 分鐘</div>
+        ${prow('自動開始', pseg([[1, '開', autoOn()], [0, '關', !autoOn()]].map(([v, n, on]) => [`data-ago="${v}"`, n, on]), '自動開始'), autoOn() ? '在下面的時段內，小朋友點太陽就開始計時，不用每次設定' : '每次開始都要大人算算式、選時間')}
+        ${autoOn() ? prow('每天最多', pseg([30, 45, 60, 90, 0].map(v => [`data-dmax="${v}"`, v ? v + ' 分' : '不限', (settings.dayMax || 0) === v]), '每天最多'), '照裝置日期算，過了半夜 12 點重新計算') + prow('可以玩的時段', pseg([6, 7, 8, 9].map(v => [`data-hra="${v}"`, hrTxt(v), hrs()[0] === v]), '幾點開始') + pseg([18, 19, 20, 21].map(v => [`data-hrb="${v}"`, hrTxt(v), hrs()[1] === v]), '幾點結束'), `${hrTxt(hrs()[0])}到${hrTxt(hrs()[1])}；時段外點太陽會說「明天再來玩」`) : ''}
         ${prow('遊玩時間', pseg([10, 15, 20].map(v => [`data-k="play" data-v="${v}"`, v + ' 分', P === v]), '遊玩時間'), '下次開始計時就用這個長度')}
         ${prow('休息時間', pseg([10, 20, 30].map(v => [`data-k="rest" data-v="${v}"`, v + ' 分', R === v]), '休息時間'))}
         ${prow('睡前故事', pseg([[1, '一晚 1 個'], [2, '一晚 2 個']].map(([v, n]) => [`data-bedn="${v}"`, n, (settings.bedN || 1) === v]), '睡前故事'), '每個約 4–5 分鐘，講完說晚安、畫面變全黑')}
@@ -8590,8 +8828,12 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     });
     byId('pLog', showLog); byId('pLv', showLv);
     byId('pTen', () => { rotateTiles(true); renderMenu(); openPanel(); });
-    byId('pNew', () => { close(); unlockAudio(); session = null; saveSession(); showSetup(); });
-    byId('pRest', () => { close(); if (!session) session = { end: Date.now(), warned: true, restEnd: null }; session.end = Date.now(); enterRest(true); });
+    on('.pill[data-ago]', p => { settings.autoGo = p.dataset.ago === '1'; saveSettings(); openPanel(); });
+    on('.pill[data-dmax]', p => { settings.dayMax = +p.dataset.dmax; saveSettings(); openPanel(); });
+    on('.pill[data-hra]', p => { settings.hrs = [+p.dataset.hra, hrs()[1]]; saveSettings(); openPanel(); });
+    on('.pill[data-hrb]', p => { settings.hrs = [hrs()[0], +p.dataset.hrb]; saveSettings(); openPanel(); });
+    byId('pNew', () => { close(); unlockAudio(); if (session && !session.restEnd && session.end > Date.now()) useMin(-Math.floor((session.end - Date.now()) / 60000)); session = null; saveSession(); showSetup(); });
+    byId('pRest', () => { close(); if (session && !session.restEnd && session.end > Date.now()) useMin(-Math.floor((session.end - Date.now()) / 60000)); if (!session) session = { end: Date.now(), warned: true, restEnd: null }; session.end = Date.now(); enterRest(true); });
   };
 
   // ---------- 12 月聖誕佈景：開場和選單飄雪、小聖誕樹，開場的好朋友換成聖誕節的 ----------
