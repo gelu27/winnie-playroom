@@ -1416,6 +1416,8 @@ body:has(#bed:not([hidden])) { background: #12161F; }
 .xwcards { width: min(100%, 980px); }
 .lcard .svgem, .qopt .svgem { width: 1em; height: 1em; }
 /* 恐龍世界 */
+.board.dnworld { position: relative; isolation: isolate; }
+.board.dnworld > .dnbg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; border-radius: inherit; opacity: .9; }
 .dncards { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); width: min(100%, 1000px); }
 .dncard { flex-direction: column; gap: 2px; font-size: 16px; aspect-ratio: auto; min-height: 130px; padding: 8px 6px; }
 .dncard .dnsvg { width: 100%; height: auto; max-height: 120px; }
@@ -7878,11 +7880,17 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   // 4 種玩法：認識恐龍（點卡片聽名字和小知識）、餵恐龍（吃葉子、吃肉還是吃魚）、寶寶找媽媽（3 級以上媽媽變成影子）、猜猜我是誰（3 級以上聽線索猜）
   // 圖：側面、圓圓的眼睛、微笑，不露牙齒，水彩筆觸（wcInk）；顏色低彩度
   const DN_S = `stroke="#8A6F5C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"`;
-  const dnEye = (x, y) => `<circle cx="${x}" cy="${y}" r="4.2" fill="#4A3A30"/><circle cx="${x + 1.4}" cy="${y - 1.5}" r="1.5" fill="#fff"/>`;
+  // 眼睛：棕色虹膜＋深色瞳孔＋兩個反光，上面一條眼皮線
+  const dnEye = (x, y) => `<path d="M${x - 6} ${y - 4.5} Q${x} ${y - 9.5} ${x + 6} ${y - 4.5}" fill="none" stroke="#6E5444" stroke-width="1.6" stroke-linecap="round" opacity=".7"/><circle cx="${x}" cy="${y}" r="4.8" fill="#6B5040"/><circle cx="${x + .4}" cy="${y + .3}" r="3" fill="#2F241D"/><circle cx="${x + 1.6}" cy="${y - 1.7}" r="1.6" fill="#fff"/><circle cx="${x - 1.6}" cy="${y + 1.8}" r=".8" fill="#fff" opacity=".8"/>`;
   const dnBlush = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="4.5" ry="2.6" fill="#E9A99A" opacity=".55"/>`;
   const dnSmile = (d) => `<path d="${d}" fill="none" stroke="#6E5444" stroke-width="2" stroke-linecap="round"/>`;
   const dnBody = (d, c) => `<path d="${d}" fill="${c}" ${DN_S}/><path d="${d}" fill="url(#dnShade)"/>`;
-  const dnLeg = (x, top, c, w = 14, h = 26) => `<path d="M${x} ${top} V${top + h - 4} Q${x} ${top + h} ${x + 4} ${top + h} H${x + w - 4} Q${x + w} ${top + h} ${x + w} ${top + h - 4} V${top}Z" fill="${c}" ${DN_S}/>`;
+  // 腿：上粗下細、膝蓋有一點弧度，腳底三個米色小爪子
+  const dnLeg = (x, top, c, w = 14, h = 26) => { const b = top + h, cl = [0, 1, 2].map(i => x + 1.5 + i * (w - 1) / 2.4);
+    return `<path d="M${x} ${top} C${x - 1} ${top + h * .45} ${x + 1.5} ${top + h * .7} ${x + .5} ${b - 6} Q${x - 3} ${b} ${x + 2} ${b} H${x + w + 2} Q${x + w + 5} ${b} ${x + w} ${b - 5} C${x + w + 1} ${top + h * .6} ${x + w + 2.5} ${top + h * .3} ${x + w} ${top}Z" fill="${c}" ${DN_S}/>`
+      + `<path d="M${x + w * .36} ${b - 5} v4 M${x + w * .7} ${b - 5} v4" stroke="#8A6F5C" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>`
+      + cl.map(cx => `<path d="M${cx - 2.6} ${b + .5} q2.6 -4.6 5.2 0z" fill="#F3E8D2" stroke="#8A6F5C" stroke-width="1.1" stroke-linejoin="round"/>`).join('')
+      + `<path d="M${x + w * .7} ${top + 4} C${x + w * .9} ${top + h * .35} ${x + w * .8} ${top + h * .6} ${x + w * .75} ${b - 8}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>`; };
   const DN_ART = {
     trex: (c = '#A9C08C', d = '#93AD78') => `${dnLeg(48, 78, d, 13, 30)}
       ${dnBody('M6 72 C28 62 50 52 70 50 C82 46 90 36 98 26 C104 16 120 12 134 16 C148 20 154 30 152 38 C150 46 140 48 128 48 C120 50 114 54 110 62 C106 76 98 86 84 88 C68 90 48 86 34 82 C22 78 12 76 6 72Z', c)}
@@ -7911,12 +7919,39 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     para: (c = '#C9B9D6', d = '#B3A2C2') => `<path d="M118 24 C106 14 90 8 78 10 C82 18 96 24 112 32Z" fill="#E3A48E" ${DN_S}/>${dnLeg(52, 76, d, 13, 32)}
       ${dnBody('M6 70 C28 62 50 52 70 50 C82 46 92 40 100 32 C106 24 118 20 128 24 C140 28 150 34 152 42 C153 48 146 50 138 48 C128 48 120 50 114 58 C108 76 98 86 84 88 C68 90 48 86 34 82 C22 78 12 74 6 70Z', c)}
       ${dnLeg(70, 80, c, 16, 28)}<path d="M108 62 C114 64 118 68 116 72" fill="none" ${DN_S}/>${dnEye(124, 32)}${dnBlush(132, 41)}${dnSmile('M138 44 C143 45 148 44 151 42')}`,
-    raptor: (c = '#D9C28E', d = '#C4AB78') => `${dnLeg(60, 76, d, 10, 30)}<path d="M4 58 C30 60 50 60 64 58" fill="none" stroke="#8A6F5C" stroke-width="12" stroke-linecap="round"/><path d="M4 58 C30 60 50 60 64 58" fill="none" stroke="${c}" stroke-width="7.6" stroke-linecap="round"/><path d="M2 54 L10 50 L8 58 L14 54 L12 62Z" fill="#B98E64" ${DN_S} stroke-width="1.6"/>
+    raptor: (c = '#D9C28E', d = '#C4AB78') => `${dnLeg(60, 76, d, 10, 30)}${dnBody('M60 52 C42 52 22 54 4 57 C20 62 42 66 62 66Z', c)}<path d="M8 55 L0 51 L4 57 L-1 61 L9 60Z" fill="#B98E64" ${DN_S} stroke-width="1.6"/>
       ${dnBody('M54 58 C64 46 82 42 96 40 C104 32 110 24 120 22 C132 20 144 24 148 30 C150 36 144 38 134 38 C124 40 116 44 112 52 C108 68 96 78 80 78 C66 78 56 70 54 58Z', c)}
-      <path d="M92 56 C100 60 104 66 100 72 C96 70 92 66 90 62Z" fill="#B98E64" ${DN_S}/><path d="M110 24 C106 18 104 14 104 10 C110 14 114 18 116 22Z M118 21 C116 16 116 12 118 8 C122 12 124 16 124 21Z" fill="#B98E64" ${DN_S} stroke-width="1.6"/>
+      <path d="M92 56 C100 60 104 66 100 72 C96 70 92 66 90 62Z" fill="#B98E64" ${DN_S}/><path d="M114 24 C106 20 98 22 92 28 C100 29 106 29 112 30Z M120 21 C112 15 104 15 98 18 C104 20 110 22 116 25Z" fill="#B98E64" ${DN_S} stroke-width="1.6"/>
       ${dnLeg(72, 76, c, 10, 30)}${dnEye(128, 28)}${dnBlush(134, 35)}${dnSmile('M136 36 C141 37 145 35 147 33')}`,
   };
-  const dnSVG = (k, extra = '') => `<svg class="dnsvg" viewBox="0 0 160 112" aria-hidden="true"><ellipse cx="80" cy="108" rx="60" ry="4" fill="#8A6F5C" opacity=".14"/><g filter="url(#wcInk)">${DN_ART[k]()}</g>${extra}</svg>`;
+  // 細節：花紋、鱗片、鼻孔、小爪子（顏色比身體深一點、半透明）
+  const dnDots = (pts, c, o = .5) => pts.map(([x, y, rx, ry = rx * .7]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}" opacity="${o}"/>`).join('');
+  const dnStroke = (d, c, w = 3, o = .5) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" opacity="${o}"/>`;
+  const dnScales = (x0, x1, y, c, step = 7) => { let d = ''; for (let x = x0; x <= x1; x += step) d += `M${x} ${y} q${step / 2} 3.4 ${step} 0 `; return dnStroke(d, c, 1.3, .55); };
+  const DN_DETAIL = {
+    trex: dnStroke('M26 66 q3 6 1 11 M40 59 q3 7 1 13 M54 54 q3 8 1 14 M68 50 q3 8 1 14 M82 44 q4 7 3 12 M93 34 q5 5 5 10', '#7E9A68', 3.2) + dnScales(40, 92, 82, '#7E9A68')
+      + dnStroke('M121 21 q6 -3 12 -1', '#6E5444', 1.6, .6) + '<path d="M113 72 l3 3 M110 73 l1.6 3.4" stroke="#F3E8D2" stroke-width="2" stroke-linecap="round"/>' + dnDots([[112, 30, 2.2], [104, 40, 2.6], [118, 40, 1.8]], '#7E9A68', .45),
+    tri: dnDots([[44, 52, 5], [60, 46, 6], [78, 46, 5], [94, 52, 5], [54, 62, 4], [72, 58, 4.4], [88, 64, 4]], '#B48E66', .45) + dnScales(46, 100, 79, '#B48E66')
+      + dnDots([[110, 36, 2.6], [120, 28, 2.6], [132, 30, 2.6], [139, 42, 2.6], [139, 56, 2.6], [130, 68, 2.6], [117, 72, 2.4]], '#F4D3C3', .9)
+      + '<path d="M146 64 C152 66 156 70 153 74 C149 76 145 74 143 70Z" fill="#B48E66" opacity=".55"/><circle cx="147" cy="62" r="1.3" fill="#6E5444"/>',
+    stego: dnStroke('M38 58 q4 8 2 14 M52 52 q4 9 2 16 M66 48 q4 10 2 18 M80 48 q4 10 2 18 M94 52 q4 9 2 16 M108 58 q3 7 2 12', '#7F9C78', 3) + dnScales(50, 114, 78, '#7F9C78')
+      + dnStroke('M127 72 q3 2 6 1', '#7F9C78', 1.4, .6) + '<circle cx="152" cy="66" r="1.2" fill="#6E5444"/>',
+    brachio: dnDots([[44, 62, 4], [56, 56, 5], [70, 54, 4.4], [84, 56, 4], [62, 68, 3.4], [78, 66, 3.6], [92, 62, 3.4], [104, 44, 3], [110, 32, 2.6], [116, 22, 2.2]], '#8EA3BA', .5) + dnScales(46, 104, 80, '#8EA3BA')
+      + dnStroke('M116 30 q4 2 8 1 M112 40 q4 2 8 1 M108 50 q4 2 8 1', '#8EA3BA', 1.4, .5) + '<circle cx="146" cy="10" r="1.2" fill="#6E5444"/>',
+    ankylo: [[34, 46], [52, 40], [72, 37], [92, 38], [110, 44], [124, 54]].map(([x, y]) => `<path d="M${x - 4} ${y + 2} L${x} ${y - 6} L${x + 4} ${y + 2}Z" fill="#E7D3B0" stroke="#8A6F5C" stroke-width="1.4" stroke-linejoin="round"/>`).join('')
+      + [[30, 80], [128, 76]].map(([x, y]) => `<path d="M${x} ${y - 6} l${x < 80 ? -7 : 7} 2 l${x < 80 ? 6 : -6} 5Z" fill="#E7D3B0" stroke="#8A6F5C" stroke-width="1.4" stroke-linejoin="round"/>`).join('')
+      + dnStroke('M4 64 q5 3 10 0 M3 70 q6 3 12 0', '#8A6F5C', 1.3, .5) + dnScales(40, 116, 80, '#A48A68') + '<circle cx="150" cy="66" r="1.2" fill="#6E5444"/>',
+    spino: dnStroke('M46 46 C50 30 62 18 76 16 C90 16 98 28 100 44', '#F0BCA8', 3, .7) + dnStroke('M52 50 C56 38 64 30 76 28 C88 28 94 36 96 48', '#C78670', 2, .45)
+      + dnDots([[30, 70, 3.4], [44, 64, 4], [58, 60, 4.2], [72, 58, 3.8], [86, 56, 3.4], [52, 72, 3], [68, 70, 3.2]], '#B4946C', .45) + dnScales(40, 92, 83, '#B4946C')
+      + '<circle cx="148" cy="42" r="1.3" fill="#6E5444"/>' + dnStroke('M110 44 q8 -4 18 -4', '#B4946C', 1.6, .5),
+    para: '<path d="M114 28 C104 20 92 15 82 14" fill="none" stroke="#F2C3B2" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>'
+      + dnStroke('M30 64 q3 6 1 11 M44 58 q3 7 1 13 M58 54 q3 8 1 14 M72 50 q3 8 1 14 M86 44 q4 7 3 12', '#9C8AB0', 3) + dnScales(40, 92, 82, '#9C8AB0')
+      + '<path d="M146 38 C152 40 154 44 150 47 C146 48 142 46 141 43Z" fill="#E6C9A6" opacity=".8"/><circle cx="145" cy="38" r="1.2" fill="#6E5444"/>',
+    raptor: '<path d="M60 52 C64 46 70 44 76 44 C72 48 70 52 70 56Z M70 46 C76 40 82 38 88 39 C84 42 82 46 82 50Z M82 41 C88 36 94 34 100 35 C96 38 94 42 94 45Z" fill="#B98E64" stroke="#8A6F5C" stroke-width="1.3" stroke-linejoin="round" opacity=".9"/>'
+      + dnStroke('M66 62 q2 6 0 10 M78 58 q2 7 0 12 M90 54 q2 6 0 10', '#B0925E', 2.6) + dnScales(66, 100, 74, '#B0925E', 6)
+      + '<circle cx="145" cy="28" r="1.2" fill="#6E5444"/>',
+  };
+  const dnSVG = (k, extra = '') => `<svg class="dnsvg" viewBox="0 0 160 112" aria-hidden="true"><ellipse cx="80" cy="108" rx="60" ry="4" fill="#8A6F5C" opacity=".14"/><g filter="url(#wcInk)">${DN_ART[k]()}${DN_DETAIL[k] || ''}</g>${extra}</svg>`;
   // 食物圖：樹葉、肉、魚
   const DN_FOOD = {
     leaf: { zh: '樹葉', en: 'Leaves', svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#wcInk)" ${DN_S}><path d="M50 92 C50 70 50 50 52 26" fill="none" stroke-width="3"/><path d="M50 62 C34 64 20 54 16 38 C32 36 46 46 50 62Z" fill="#9DC08A"/><path d="M51 48 C66 50 80 40 84 24 C68 22 54 32 51 48Z" fill="#AECB98"/><path d="M52 30 C44 22 44 10 52 4 C60 10 60 22 52 30Z" fill="#8FB67E"/></g></svg>` },
@@ -7935,9 +7970,21 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     { k: 'raptor', zh: '迅猛龍', en: 'Velociraptor', food: 'meat', fact: '迅猛龍跑得好快，身上有羽毛', clue: '我跑得好快，身上有羽毛，我是誰？' },
   ];
   const DN_FOOD_SAY = { leaf: '吃樹葉', meat: '吃肉', fish: '吃魚' };
+  const DN_BG = `<svg class="dnbg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="dnSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9EEE6"/><stop offset="1" stop-color="#F4EEDF"/></linearGradient></defs>
+    <rect width="1200" height="800" fill="url(#dnSky)"/><g filter="url(#wcF2)" opacity=".75">
+    <path d="M760 520 L880 330 Q900 304 920 330 L1060 520Z" fill="#CBBFC9"/><path d="M872 344 Q900 322 928 344 L912 366 Q900 356 888 366Z" fill="#E2B6A2" opacity=".7"/>
+    <ellipse cx="902" cy="292" rx="34" ry="16" fill="#E6E2DC"/><ellipse cx="936" cy="262" rx="26" ry="12" fill="#ECE8E2"/>
+    <path d="M0 560 Q200 470 420 520 T820 500 T1200 520 V800 H0Z" fill="#C9D8BC"/><path d="M0 640 Q260 580 560 620 T1200 600 V800 H0Z" fill="#B7CCA6"/>
+    <ellipse cx="640" cy="690" rx="230" ry="36" fill="#BFD6DE"/><path d="M470 690 q40 -6 80 0 M640 700 q50 -6 100 0" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+    <path d="M0 800 V700 Q300 670 600 720 T1200 700 V800Z" fill="#A9C196"/></g>
+    <g filter="url(#wcInk)" opacity=".8" stroke="#8A6F5C" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+    ${[[60, 760, 1], [150, 780, .8], [1110, 770, 1], [1030, 790, .75]].map(([x, y, s]) => `<g transform="translate(${x} ${y}) scale(${s})">${[-60, -30, 0, 30, 60].map(a => `<path d="M0 0 C${a * .8} -60 ${a * 1.6} -110 ${a * 2.2} -150" fill="none" stroke="#7FA070" stroke-width="5"/>${[1, 2, 3, 4].map(k => `<ellipse cx="${a * .55 * k}" cy="${-36 * k}" rx="16" ry="6" fill="#9DBE88" transform="rotate(${a - 20} ${a * .55 * k} ${-36 * k})" stroke-width="1.6"/>`).join('')}`).join('')}</g>`).join('')}
+    <g transform="translate(250 700)"><path d="M0 0 q-4 -60 4 -120" fill="none" stroke="#B08A62" stroke-width="10"/>${[-70, -35, 0, 35, 70].map(a => `<path d="M4 -120 q${a * .6} -40 ${a * 1.4} -10" fill="none" stroke="#8FB67E" stroke-width="9"/>`).join('')}</g></g></svg>`;
+  const dnScene = (stage) => { const bd = stage.parentElement; if (!bd || bd.querySelector('.dnbg')) return; bd.classList.add('dnworld'); bd.insertAdjacentHTML('afterbegin', DN_BG); };
   const DINO = { modes: [['learn', '📖 認識恐龍'], ['feed', '🍃 餵恐龍'], ['mom', '🥚 找媽媽'], ['guess', '🔍 我是誰']], run: {
     // 認識恐龍：點一下聽名字（中文＋英文），再說一句小知識；8 隻都點過就完成
     learn: (stage, tray, again) => {
+      dnScene(stage);
       stage.innerHTML = `<div class="cards dncards">${DINOS.map((d, i) => `<button class="lcard dncard" data-i="${i}" aria-label="${d.zh}">${dnSVG(d.k)}<span class="dnname">${d.zh}</span></button>`).join('')}</div>`;
       tray.innerHTML = ''; const seen = new Set(); let tT = null;
       stage.querySelectorAll('.dncard').forEach(b => b.addEventListener('click', () => {
@@ -7949,6 +7996,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     },
     // 餵恐龍：把食物拖給恐龍。1 級 2 隻（樹葉／肉），2 級 3 隻，3 級 4 隻（多了吃魚的棘龍），4 級 5 隻
     feed: (stage, tray, again) => {
+      dnScene(stage);
       const L = lvOf('dino'), n = [2, 3, 4, 5][L - 1];
       let pool = L <= 2 ? DINOS.filter(d => d.food !== 'fish') : DINOS;
       const pick = [shuffle(pool.filter(d => d.food === 'leaf'))[0], shuffle(pool.filter(d => d.food === 'meat'))[0]];
@@ -7968,6 +8016,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     },
     // 寶寶找媽媽：把小恐龍拖到媽媽旁邊。1–2 級看得到媽媽的顏色，3–4 級媽媽變成影子
     mom: (stage, tray, again) => {
+      dnScene(stage);
       const L = lvOf('dino'), n = [2, 3, 4, 5][L - 1], shadow = L >= 3;
       const list = shuffle(DINOS).slice(0, n);
       stage.innerHTML = `<div class="dnrow">${list.map(d => `<div class="dnslot dnmom${shadow ? ' shade' : ''}" data-k="${d.k}"><div class="dnwho">${dnSVG(d.k)}</div><div class="dnbaby"></div></div>`).join('')}</div>`;
@@ -7978,7 +8027,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
       say(shadow ? '看看影子的形狀，幫恐龍寶寶找到媽媽' : '幫恐龍寶寶找到媽媽');
     },
     // 我是誰：1–2 級聽名字找恐龍，3–4 級聽線索猜（選項也比較多）；一回合 4 題
-    guess: (stage, tray, again) => quizRun(stage, tray, 4, () => {
+    guess: (stage, tray, again) => (dnScene(stage), quizRun)(stage, tray, 4, () => {
       const L = lvOf('dino'), d = DINOS[rnd(DINOS.length)], opts = shuffle([d, ...others(DINOS, d, [1, 2, 2, 3][L - 1])]);
       const clue = L >= 3, ask = () => say(clue ? d.clue : ['哪一隻是', d.zh]);
       return {
@@ -7990,7 +8039,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     }, again),
   } };
   const startDino = () => modeGame(DINO);
-  window.__DINO = { DINOS, DN_FOOD, start: () => { logStart('dino'); startDino(); } };
+  window.__DINO = { DINOS, DN_FOOD, svg: dnSVG, start: () => { logStart('dino'); startDino(); } };
 
   // ================= 2026-12 聖誕節（8 款小遊戲＋聖誕村選單）=================
   // 12 月時「聖誕節」會自動出現在選單第一格，主畫面下雪（家長設定可以關掉）。難度以 4–5 歲為準（一樣是看不見的自動調整）
