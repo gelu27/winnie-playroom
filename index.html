@@ -80,6 +80,9 @@ h1 { font-size: clamp(28px, 5vw, 44px); margin: 0; font-weight: 400; letter-spac
 #start h1 { font-size: clamp(34px, 6vw, 56px); position: relative; z-index: 1; }
 #start h1 small { display: block; font-size: .42em; color: var(--soft); letter-spacing: .12em; margin-top: 6px; }
 #start .hint { position: relative; z-index: 1; }
+/* 開場的真實時鐘（裝置時間） */
+#start .nowclk { position: relative; z-index: 1; margin: 0; font-size: clamp(20px, 2.6vw, 26px); color: var(--ink, #4A4237); letter-spacing: .06em; }
+#start .hint.closed { color: #8A6F5C; font-size: 20px; line-height: 1.6; max-width: 34em; }
 .friends { display: flex; gap: clamp(10px, 2.4vw, 22px); font-size: clamp(34px, 6vw, 52px); line-height: 1; position: relative; z-index: 1; }
 .friends span { animation: bob 3.2s ease-in-out infinite; }
 .friends span:nth-child(2n) { animation-delay: -1.6s; }
@@ -447,6 +450,8 @@ svg.ic { display: inline-block; vertical-align: middle; width: 1.2em; height: 1.
 .rh-now { position: absolute; top: -10px; height: 26px; width: 6px; margin-left: -3px; border-radius: 3px; background: var(--ink); opacity: .7; font-style: normal; }
 .rh-now::before { content: "現在"; position: absolute; top: -26px; left: 50%; transform: translateX(-50%); font-size: 14px; white-space: nowrap; }
 .rh-cap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 16px; color: var(--soft); }
+.pn-today { margin: 4px 0 6px; font-size: 16px; color: var(--soft); }
+.pn-today b { color: var(--ink, #4A4237); }
 .pn-acts { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
 /* 聲音：姐姐小卡，點一下就換聲音並試聽 */
 .vcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; width: 100%; }
@@ -1463,7 +1468,8 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     <h1>Winnie Tai 遊戲室<small>Winnie's Playroom</small></h1>
     <div class="friends" aria-hidden="true"><span>🐰</span><span>🐻</span><span>🐢</span><span>🐥</span><span>🦒</span></div>
     <button class="big-sun" id="startBtn" aria-label="開始">開始</button>
-    <p class="hint">點太陽開始</p>
+    <p class="nowclk" id="nowClk" aria-live="off"></p>
+    <p class="hint" id="startHint">點太陽開始</p>
   </section>
 
   <!-- 家長選時間 -->
@@ -1555,13 +1561,26 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   // ---------- 儲存 ----------
   const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-  const settings = Object.assign({ lvCount: 1, stCount: 0, lvTidy: 1, stTidy: 0, lvColors: 1, stColors: 0, lvShapes: 1, stShapes: 0, play: 15, rest: 20, night: false, sound: true, music: 'shuffle', musicVol: 1, level: 1, streak: 0, voice: 'sister', voiceName: '', rec: 'A', enRec: 'A' }, load('wt_settings', {}));
+  const settings = Object.assign({ lvCount: 1, stCount: 0, lvTidy: 1, stTidy: 0, lvColors: 1, stColors: 0, lvShapes: 1, stShapes: 0, play: 15, rest: 20, autoGo: true, dayMax: 60, hrs: [7, 20], night: false, sound: true, music: 'shuffle', musicVol: 1, level: 1, streak: 0, voice: 'sister', voiceName: '', rec: 'A', enRec: 'A' }, load('wt_settings', {}));
   // 舊的背景音樂（音樂盒、大自然、木琴）已移除，改成三首原創曲輪流
   if (['lullaby', 'nature', 'xylo'].includes(settings.music)) settings.music = 'shuffle';
   // 輕柔的姐姐聲：音調只微調，避免變得像機器
   const VOICES = { girl: { pitch: 1.4, rate: 0.9 }, sister: { pitch: 1.12, rate: 0.88 } };
   let session = load('wt_session', null); // { end, warned, restEnd }
   const saveSettings = () => save('wt_settings', settings);
+  // ---------- 真實世界的時間：用裝置時鐘 ----------
+  // 每天可以玩的時段＋一天最多幾分鐘；在範圍內，小朋友點太陽就直接開始（不用每次請大人設定）
+  let todayUse = load('wt_today', { d: '', min: 0 });
+  const ymd = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  const today = () => { if (todayUse.d !== ymd()) { todayUse = { d: ymd(), min: 0 }; save('wt_today', todayUse); } return todayUse; };
+  const useMin = (m) => { const t = today(); t.min = Math.max(0, t.min + m); save('wt_today', t); };
+  const clockTxt = (t = Date.now()) => { const d = new Date(t), h = d.getHours(), m = String(d.getMinutes()).padStart(2, '0'); return `${h < 5 ? '半夜' : h < 12 ? '早上' : h < 13 ? '中午' : h < 18 ? '下午' : '晚上'} ${h % 12 || 12}:${m}`; };
+  const hrTxt = (h) => `${h < 12 ? '早上' : h < 13 ? '中午' : h < 18 ? '下午' : '晚上'} ${h % 12 || 12} 點`;
+  const hrs = () => Array.isArray(settings.hrs) && settings.hrs.length === 2 ? settings.hrs : [7, 20];
+  const inHours = () => { const d = new Date(), h = d.getHours() + d.getMinutes() / 60, [a, b] = hrs(); return h >= a && h < b; };
+  const dayLeft = () => settings.dayMax ? Math.max(0, settings.dayMax - today().min) : Infinity;
+  const autoOn = () => settings.autoGo !== false;
+  const canAuto = () => autoOn() && inHours() && dayLeft() >= 5;
   if (!settings.v3) { settings.voice = 'sister'; settings.v3 = true; saveSettings(); } // 第三版改用輕柔姐姐聲
   // 家長設定不再提供「用裝置語音」，之前選了的改回錄好的聲音（沒有錄音的句子程式仍會自動用裝置語音補）
   if (settings.rec === 'off' || settings.enRec === 'off') { if (settings.rec === 'off') settings.rec = 'A'; if (settings.enRec === 'off') settings.enRec = 'K'; saveSettings(); }
@@ -1867,21 +1886,36 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     unlockAudio();
     if (inRest()) return enterRest(false);
     if (session && session.end > Date.now()) return goMenu(true);
+    if (canAuto()) return startSession();
+    if (autoOn()) return showClosed();
     openGate(showSetup);
   });
+  // 不在可以玩的時段、或今天玩夠了：開場畫面告訴小朋友（大人可以長按右下角進設定，按「重新開始計時」）
+  const showClosed = () => {
+    const h = $('startHint'), d = new Date(), [a, b] = hrs(), hr = d.getHours() + d.getMinutes() / 60;
+    h.classList.add('closed');
+    if (hr >= b || hr < 5) { h.textContent = `現在是${clockTxt()}，遊戲室關門睡覺了，明天${hrTxt(a)}再來玩`; say('晚安，小朋友，明天又是新的一天。'); }
+    else if (hr < a) h.textContent = `現在是${clockTxt()}，遊戲室${hrTxt(a)}才開門喔`;
+    else { h.textContent = `今天已經玩了 ${today().min} 分鐘，明天再來玩`; say('太陽下山囉，我們休息一下'); }
+    clearTimeout(showClosed.t); showClosed.t = setTimeout(startHintReset, 15000);
+  };
+  const startHintReset = () => { const h = $('startHint'); if (h) { h.classList.remove('closed'); h.textContent = '點太陽開始'; } };
   const showSetup = () => {
     const box = $('setupChoices'); box.innerHTML = '';
     for (const m of [10, 15, 20]) {
       const b = document.createElement('button');
       b.className = 'choice' + (m === settings.play ? ' on' : '');
       b.innerHTML = `${m}<small>分鐘</small>`;
-      b.addEventListener('click', () => { settings.play = m; saveSettings(); startSession(); });
+      b.addEventListener('click', () => { settings.play = m; saveSettings(); startSession(true); });
       box.appendChild(b);
     }
     show('setup');
   };
-  const startSession = () => {
-    session = { end: Date.now() + settings.play * 60000, warned: false, restEnd: null, play: settings.play };
+  // 自動開始時，今天剩下的時間不夠一整段就玩剩下的；大人手動開始不受每天上限限制
+  const startSession = (manual) => {
+    const len = manual === true ? settings.play : Math.max(1, Math.min(settings.play, dayLeft()));
+    session = { end: Date.now() + len * 60000, warned: false, restEnd: null, play: len };
+    useMin(len); startHintReset();
     saveSession(); goMenu(true);
   };
 
@@ -8140,6 +8174,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
 
   const tick = () => {
     const now = Date.now();
+    if (current === 'start') { const c = $('nowClk'), t = clockTxt(now); if (c.textContent !== t) c.textContent = t; }
     // 太陽位置
     if (session && session.end && !session.restEnd) {
       const total = settings.play * 60000;
@@ -8223,7 +8258,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     const resting = inRest();
     const left = playing ? Math.max(1, Math.ceil((session.end - Date.now()) / 60000)) : null;
     const restLeft = resting ? Math.max(1, Math.ceil((session.restEnd - Date.now()) / 60000)) : null;
-    return { playing, resting, left, restLeft, text: resting ? `休息中，還有約 ${restLeft} 分鐘` : playing ? `遊玩中，還有約 ${left} 分鐘` : '目前沒有計時' };
+    return { playing, resting, left, restLeft, text: resting ? `休息中，還有約 ${restLeft} 分鐘（到${clockTxt(session.restEnd)}）` : playing ? `遊玩中，還有約 ${left} 分鐘（玩到${clockTxt(session.end)}）` : '目前沒有計時' };
   };
   // 每一列：左邊名稱和說明，右邊按鈕
   const prow = (label, ctrl, hint = '', cls = '') => `<div class="prow ${cls}"><div class="plab"><b>${label}</b>${hint ? `<small>${hint}</small>` : ''}</div><div class="pctl">${ctrl}</div></div>`;
@@ -8323,7 +8358,10 @@ body:has(#bed:not([hidden])) { background: #12161F; }
       return `<div class="rhythm"><div class="rh-track" role="img" aria-label="玩 ${P} 分鐘，然後休息 ${R} 分鐘">
           <div class="rh-play" style="flex-grow:${P}"><span class="em" aria-hidden="true">🐰</span>玩 <b>${P}</b> 分</div>
           <div class="rh-rest" style="flex-grow:${R}"><span class="em" aria-hidden="true">🐻</span>休息 <b>${R}</b> 分</div>${now}</div>
-          <div class="rh-cap"><span>時間到會先溫柔提醒，玩完這一回合就去休息</span><span>休息完要大人解鎖</span></div></div>
+          <div class="rh-cap"><span>時間到會先溫柔提醒，玩完這一回合就去休息</span><span>${autoOn() ? '休息完，在時段內點太陽就能再玩' : '休息完要大人解鎖'}</span></div></div>
+        <div class="pn-today"><b>現在 ${clockTxt()}</b>（裝置時鐘）　今天已玩 <b>${today().min}</b>${settings.dayMax ? ` / ${settings.dayMax}` : ''} 分鐘</div>
+        ${prow('自動開始', pseg([[1, '開', autoOn()], [0, '關', !autoOn()]].map(([v, n, on]) => [`data-ago="${v}"`, n, on]), '自動開始'), autoOn() ? '在下面的時段內，小朋友點太陽就開始計時，不用每次設定' : '每次開始都要大人算算式、選時間')}
+        ${autoOn() ? prow('每天最多', pseg([30, 45, 60, 90, 0].map(v => [`data-dmax="${v}"`, v ? v + ' 分' : '不限', (settings.dayMax || 0) === v]), '每天最多'), '照裝置日期算，過了半夜 12 點重新計算') + prow('可以玩的時段', pseg([6, 7, 8, 9].map(v => [`data-hra="${v}"`, hrTxt(v), hrs()[0] === v]), '幾點開始') + pseg([18, 19, 20, 21].map(v => [`data-hrb="${v}"`, hrTxt(v), hrs()[1] === v]), '幾點結束'), `${hrTxt(hrs()[0])}到${hrTxt(hrs()[1])}；時段外點太陽會說「明天再來玩」`) : ''}
         ${prow('遊玩時間', pseg([10, 15, 20].map(v => [`data-k="play" data-v="${v}"`, v + ' 分', P === v]), '遊玩時間'), '下次開始計時就用這個長度')}
         ${prow('休息時間', pseg([10, 20, 30].map(v => [`data-k="rest" data-v="${v}"`, v + ' 分', R === v]), '休息時間'))}
         ${prow('睡前故事', pseg([[1, '一晚 1 個'], [2, '一晚 2 個']].map(([v, n]) => [`data-bedn="${v}"`, n, (settings.bedN || 1) === v]), '睡前故事'), '每個約 4–5 分鐘，講完說晚安、畫面變全黑')}
@@ -8392,8 +8430,12 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     });
     byId('pLog', showLog); byId('pLv', showLv);
     byId('pTen', () => { rotateTiles(true); renderMenu(); openPanel(); });
-    byId('pNew', () => { close(); unlockAudio(); session = null; saveSession(); showSetup(); });
-    byId('pRest', () => { close(); if (!session) session = { end: Date.now(), warned: true, restEnd: null }; session.end = Date.now(); enterRest(true); });
+    on('.pill[data-ago]', p => { settings.autoGo = p.dataset.ago === '1'; saveSettings(); openPanel(); });
+    on('.pill[data-dmax]', p => { settings.dayMax = +p.dataset.dmax; saveSettings(); openPanel(); });
+    on('.pill[data-hra]', p => { settings.hrs = [+p.dataset.hra, hrs()[1]]; saveSettings(); openPanel(); });
+    on('.pill[data-hrb]', p => { settings.hrs = [hrs()[0], +p.dataset.hrb]; saveSettings(); openPanel(); });
+    byId('pNew', () => { close(); unlockAudio(); if (session && !session.restEnd && session.end > Date.now()) useMin(-Math.floor((session.end - Date.now()) / 60000)); session = null; saveSession(); showSetup(); });
+    byId('pRest', () => { close(); if (session && !session.restEnd && session.end > Date.now()) useMin(-Math.floor((session.end - Date.now()) / 60000)); if (!session) session = { end: Date.now(), warned: true, restEnd: null }; session.end = Date.now(); enterRest(true); });
   };
 
   // ---------- 12 月聖誕佈景：開場和選單飄雪、小聖誕樹，開場的好朋友換成聖誕節的 ----------
