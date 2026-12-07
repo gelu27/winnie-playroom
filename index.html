@@ -1030,8 +1030,8 @@ body:has(#bed:not([hidden])) { background: #12161F; }
 .stamp { width: 56px; height: 56px; border-radius: 50%; border: 3px dashed color-mix(in srgb, var(--ink) 22%, transparent); display: flex; align-items: center; justify-content: center; font-size: 32px; box-sizing: border-box; }
 .stamp.on { border: 3px solid color-mix(in srgb, var(--c) 70%, #6E5A44); background: color-mix(in srgb, var(--c) 55%, var(--panel)); animation: settle .5s ease; transform: rotate(-8deg); }
 .stamp svg { width: 34px; height: 34px; }
-/* 潛水艇 */
-.dive { position: relative; width: 100%; height: 100%; min-height: 0; overflow: hidden; border-radius: 28px; box-shadow: var(--sink); }
+/* 潛水艇（2026-12 重製：點哪裡開到哪裡、深海開大燈、聲納、海洋圖鑑） */
+.dive { position: relative; width: 100%; height: 100%; min-height: 0; overflow: hidden; border-radius: 28px; box-shadow: var(--sink); touch-action: none; cursor: pointer; }
 .dsea { position: absolute; left: 0; right: 0; top: 0; transition: transform 2.6s ease-in-out; }
 .dlayer { position: relative; overflow: hidden; }
 .ddeco { position: absolute; left: 0; width: 100%; height: 100%; top: 0; pointer-events: none; }
@@ -1042,27 +1042,63 @@ body:has(#bed:not([hidden])) { background: #12161F; }
 @keyframes weed { from { transform: skewX(-6deg); } to { transform: skewX(6deg); } }
 .ddeco .dglow { animation: glowDot 3s ease-in-out infinite; }
 @keyframes glowDot { 50% { opacity: .2; } }
+/* 暗暗的海：只有潛水艇大燈照到的地方看得清楚 */
+.ddark { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(circle at var(--lx, 50%) var(--ly, 20%), rgba(26,36,54,0) 0, rgba(26,36,54,0) var(--lr, 200px), rgba(26,36,54,.84) calc(var(--lr, 200px) + 110px)); }
 .dbubs { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
 .dbubs i { position: absolute; bottom: -20px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255,255,255,.7); background: rgba(255,255,255,.18); animation: bubUp linear infinite; }
 .dbubs i:nth-child(2n) { width: 9px; height: 9px; }
 @keyframes bubUp { to { transform: translateY(-110vh) translateX(18px); } }
-.dfish { position: absolute; border: none; background: none; font-size: clamp(64px, 9vw, 104px); line-height: 1; padding: 6px; cursor: pointer; animation: swim ease-in-out infinite alternate; z-index: 1; }
-.dfish.glow { filter: drop-shadow(0 0 12px rgba(246,228,154,.85)); }
+.dfish { position: absolute; translate: -50% -50%; border: none; background: none; font-size: clamp(64px, 9vw, 104px); line-height: 1; padding: 6px; cursor: pointer; animation: swim ease-in-out infinite alternate; z-index: 1; }
+.dfish.still { animation: subBob 4s ease-in-out infinite; }
+.dfish .dpic { display: block; transition: transform .9s cubic-bezier(.3,1.4,.5,1); }
+.dfish .seapic { display: block; width: calc(var(--w) * clamp(96px, 12vw, 140px)); height: auto; }
+.dfish.hid { animation: none; }
+.dfish.hid .dpic { transform: translateY(34%) scale(.85); }
+.dfish.lum { z-index: 3; opacity: .55; filter: drop-shadow(0 0 10px rgba(246,228,154,.8)); }
+.dfish.seen, .dfish.peek { z-index: 3; opacity: 1; }
 .dfish.seen { filter: drop-shadow(0 0 8px rgba(255,255,255,.85)); }
-.dfish.hop { animation: wHop .6s ease; }
+.dfish.seen.lum { filter: drop-shadow(0 0 12px rgba(246,228,154,.9)); }
+.dfish.hop .dpic { animation: wHop .6s ease; }
 .dfish svg { display: block; }
 @keyframes swim { from { transform: translateX(-26px) translateY(4px); } to { transform: translateX(26px) translateY(-4px); } }
-.dsub { position: absolute; left: 50%; top: 4%; width: clamp(130px, 17vw, 190px); transform: translateX(-50%); z-index: 2; animation: subBob 3s ease-in-out infinite; pointer-events: none; }
-.dsub svg { width: 100%; display: block; position: relative; }
-.dsub.lamp::before { content: ''; position: absolute; left: 86%; top: 20%; width: 160%; height: 90%; background: linear-gradient(90deg, rgba(255,240,190,.45), rgba(255,240,190,0)); clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 60%); }
+.drock { position: absolute; translate: -50% -38%; width: clamp(120px, 15vw, 170px); z-index: 2; pointer-events: none; }
+.drock svg, .dchest svg { display: block; width: 100%; }
+.dchest { position: absolute; bottom: 4%; width: clamp(80px, 10vw, 112px); z-index: 1; pointer-events: none; }
+.dchest .lid { transition: transform .8s ease; transform-box: fill-box; transform-origin: 0 100%; }
+.dchest.open .lid { transform: rotate(-40deg) translate(-6px, -8px); }
+.dchest .pearl { opacity: 0; transition: opacity .6s .3s; }
+.dchest.open .pearl { opacity: 1; filter: drop-shadow(0 0 8px rgba(255,250,220,.9)); }
+.dsub { position: absolute; width: clamp(130px, 17vw, 190px); translate: -50% -50%; z-index: 2; transition: left 1s ease-in-out, top 1s ease-in-out; transition-property: left, top; pointer-events: none; }
+.dsubin { position: relative; transition: transform .4s ease; }
+.dsubin.left { transform: scaleX(-1); }
+.dsubin > svg { width: 100%; display: block; position: relative; animation: subBob 3s ease-in-out infinite; }
+.dsub.lamp .dsubin::before { content: ''; position: absolute; left: 90%; top: 6%; width: 140%; height: 100%; background: linear-gradient(90deg, rgba(255,240,190,.5), rgba(255,240,190,0)); clip-path: polygon(0 28%, 100% 0, 100% 100%, 0 52%); }
 .dsub.bub { animation: subDown 2.6s ease-in-out; }
-@keyframes subDown { 50% { transform: translateX(-50%) translateY(30%) rotate(8deg); } }
-@keyframes subBob { 50% { transform: translateX(-50%) translateY(-6px); } }
-.ddepth { position: absolute; right: 12px; top: 12px; background: var(--panel); border-radius: 18px; padding: 8px 14px; display: flex; flex-direction: column; align-items: center; font-size: 22px; box-shadow: var(--lift); z-index: 2; }
+.dprop { animation: prop .5s linear infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes prop { to { transform: rotate(90deg); } }
+@keyframes subDown { 50% { transform: translateY(30%) rotate(8deg); } }
+@keyframes subBob { 50% { transform: translateY(-6px); } }
+.ddepth { position: absolute; right: 12px; top: 12px; background: var(--panel); border-radius: 18px; padding: 8px 14px; display: flex; flex-direction: column; align-items: center; font-size: 22px; box-shadow: var(--lift); z-index: 3; pointer-events: none; }
 .ddepth small { font-size: 14px; color: var(--soft); }
-.dgauge { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 18px; padding: 12px 6px; border-radius: 20px; background: rgba(251,247,238,.55); z-index: 2; }
+.ddepth .ddex { margin-top: 2px; font-size: 15px; }
+.ddex .stk svg { width: 1.1em; height: 1.1em; vertical-align: -.2em; }
+.dgauge { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 18px; padding: 12px 6px; border-radius: 20px; background: rgba(251,247,238,.55); z-index: 3; pointer-events: none; }
 .dgauge i { width: 16px; height: 16px; border-radius: 50%; border: 3px solid rgba(110,90,68,.35); box-sizing: border-box; }
 .dgauge i.on { background: #E8C35E; border-color: #B8943C; }
+/* 這一層要找的朋友：還沒找到是影子，找到了變彩色 */
+.dtray { gap: 18px; flex-wrap: wrap; }
+.dlog { display: flex; align-self: center; gap: 8px; padding: 6px 12px; border-radius: 22px; background: rgba(251,247,238,.78); box-shadow: var(--lift); pointer-events: none; }
+.dlog i { width: clamp(46px, 6vw, 66px); height: clamp(46px, 6vw, 66px); display: flex; align-items: center; justify-content: center; font-size: clamp(30px, 3.6vw, 40px); font-style: normal; border-radius: 50%; border: 2px dashed rgba(110,90,68,.3); }
+.dlog i .seapic { width: 100%; height: 100%; }
+.dlog i > * { filter: brightness(0) opacity(.3); transition: filter .5s; }
+.dlog i.on { border: 2px solid #E8C35E; background: rgba(255,250,232,.9); animation: settle .5s ease; }
+.dlog i.on > * { filter: none; }
+.dmission .seapic { width: 1.4em; height: 1em; }
+.dmission.sonar .seapic, .dmission.sonar > svg, .dmission.sonar > .stk { filter: brightness(0) opacity(.55); }
+.dmission { overflow: visible; }
+.dping { position: absolute; left: 14px; top: 50%; width: 30px; height: 30px; margin-top: -15px; border-radius: 50%; border: 2px solid rgba(143,188,170,.8); animation: ping 2.4s ease-out infinite; pointer-events: none; }
+.dmission:not(.sonar) .dping { display: none; }
+@keyframes ping { from { transform: scale(.4); opacity: .9; } to { transform: scale(3); opacity: 0; } }
 /* 地圖拼圖（2026-12：台灣／七大洲／國家首都，水彩底圖） */
 .mpwrap { flex: 1 1 auto; width: 100%; min-height: 0; container-type: size; display: flex; align-items: center; justify-content: center; }
 .mappuz2 { position: relative; width: min(100cqw - 16px, (100cqh - 16px) * var(--ar)); aspect-ratio: var(--ar); border-radius: 18px; overflow: hidden; box-shadow: var(--sink), 0 0 0 5px #F4ECDC, 0 0 0 6px rgba(110,90,68,.18); }
@@ -4490,6 +4526,130 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   const TW_BIRD = '<svg viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true"><path d="M52 60 96 86 92 92 46 66z" fill="#2F5E9E"/><path d="M60 64 98 74 96 80 56 70z" fill="#F2F0EC"/><ellipse cx="44" cy="52" rx="26" ry="16" fill="#3B6DB0"/><circle cx="24" cy="38" r="14" fill="#2B2B33"/><path d="M10 38 0 42 10 44z" fill="#D9453A"/><circle cx="20" cy="35" r="3" fill="#F3DC8C"/><path d="M30 60l-4 16M40 62l2 16" stroke="#D9453A" stroke-width="3" stroke-linecap="round"/></svg>';
   const BLACKBEAR = '<svg viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true"><circle cx="24" cy="22" r="12" fill="#2E2A28"/><circle cx="76" cy="22" r="12" fill="#2E2A28"/><circle cx="50" cy="50" r="38" fill="#3A3532"/><ellipse cx="50" cy="62" rx="16" ry="12" fill="#B79A78"/><ellipse cx="50" cy="56" rx="6" ry="4" fill="#2E2A28"/><circle cx="36" cy="40" r="4.5" fill="#F4EFE6"/><circle cx="64" cy="40" r="4.5" fill="#F4EFE6"/><circle cx="36" cy="40" r="2.5" fill="#2E2A28"/><circle cx="64" cy="40" r="2.5" fill="#2E2A28"/><path d="M30 86l20 10 20-10" stroke="#F4EFE6" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const PYRAMID = '<svg viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true"><path d="M50 14 92 86H8z" fill="#E2C27A"/><path d="M50 14 92 86H58z" fill="#C9A45E"/><path d="M4 86h92" stroke="#C9A45E" stroke-width="4"/></svg>';
+  // 潛水艇的海洋動物：水彩繪本風原創圖（2026-12 重畫；每隻有自己的漸層，w＝畫面上的寬度倍數）
+  const SEA_ART = (() => {
+    const O = '#56504C', E = (x, y, r = 3.4) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#2E2A2A"/><circle cx="${x - r * .35}" cy="${y - r * .4}" r="${r * .32}" fill="#fff"/>`;
+    const lg = (id, a, b, c) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
+    const rg = (id, a, b, c) => `<radialGradient id="${id}" cx=".42" cy=".36" r=".75"><stop offset="0" stop-color="${a}"/><stop offset=".65" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
+    const A = {
+      // 小丑魚：橘色身體、三條鑲黑邊的白帶、圓尾巴，躲在海葵前面
+      clown: { vb: '0 0 160 100', w: 1, svg: `<defs>${lg('sa-cf', '#F7BC84', '#EF9C5E', '#D97E46')}${rg('sa-an', '#F1D2E2', '#D9A6C4', '#B985A8')}<clipPath id="sa-cfc"><path d="M30 50C34 26 62 18 92 20 118 22 136 34 141 50 136 66 118 78 92 80 62 82 34 74 30 50Z"/></clipPath></defs>
+        <g stroke-linecap="round" fill="none">${Array.from({ length: 13 }, (_, i) => { const x = 6 + i * 8, h = 30 + (i * 37) % 22; return `<path d="M${x} 100q${i % 2 ? 8 : -8} ${-h / 2} ${i % 3 - 1} ${-h}" stroke="${i % 2 ? '#D9A6C4' : '#C38AB2'}" stroke-width="7"/><circle cx="${x + i % 3 - 1}" cy="${100 - h}" r="4.5" fill="#EBC6DC"/>`; }).join('')}</g><path d="M0 100Q55 88 112 100Z" fill="#B985A8"/>
+        <path d="M34 50 9 28Q2 50 9 72Z" fill="url(#sa-cf)" stroke="${O}" stroke-width="2.4" stroke-linejoin="round"/><path d="M9 28Q2 50 9 72" stroke="#3B3434" stroke-width="4" fill="none"/>
+        <path d="M58 25Q64 6 82 9 100 11 106 23" fill="url(#sa-cf)" stroke="${O}" stroke-width="2.4"/><path d="M62 15Q70 5 82 9 98 11 104 20" stroke="#3B3434" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M70 79Q74 92 88 92 94 86 94 79" fill="url(#sa-cf)" stroke="${O}" stroke-width="2.4"/>
+        <path d="M30 50C34 26 62 18 92 20 118 22 136 34 141 50 136 66 118 78 92 80 62 82 34 74 30 50Z" fill="url(#sa-cf)"/>
+        <g clip-path="url(#sa-cfc)" stroke="#3B3434" stroke-width="2.6" fill="#FBF7F0"><path d="M112 12Q103 50 112 88H124Q117 50 124 12Z"/><path d="M76 12Q68 50 76 88H90Q83 50 90 12Z"/><path d="M41 12Q37 50 41 88H50Q47 50 50 12Z"/></g>
+        <path d="M30 50C34 26 62 18 92 20 118 22 136 34 141 50 136 66 118 78 92 80 62 82 34 74 30 50Z" fill="none" stroke="${O}" stroke-width="2.6"/>
+        <path d="M98 54q10-2 14 8-8 6-16 0z" fill="#F2A468" stroke="#3B3434" stroke-width="2"/>
+        <circle cx="129" cy="44" r="6.5" fill="#FBF7F0" stroke="${O}" stroke-width="1.5"/>${E(130, 44, 3.6)}<path d="M140 55q-4 3-8 1" stroke="${O}" stroke-width="2" fill="none" stroke-linecap="round"/>` },
+      // 飛魚：細長銀藍身體、像翅膀一樣張開的大胸鰭、下半邊比較長的尾巴，正跳出水面
+      fly: { vb: '0 0 160 100', w: 1.05, svg: `<defs>${lg('sa-ff', '#6F8FB2', '#9FB8CE', '#E3EAF0')}<linearGradient id="sa-fw" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#CFE2EE" stop-opacity=".95"/><stop offset="1" stop-color="#9CC0D8" stop-opacity=".75"/></linearGradient></defs>
+        <path d="M6 94q10-7 20 0t20 0 20 0M96 96q8-6 16 0t16 0" stroke="#9CC3D6" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="34" cy="84" r="2.4" fill="#BBD7E4"/><circle cx="44" cy="78" r="1.8" fill="#BBD7E4"/><circle cx="26" cy="76" r="1.6" fill="#BBD7E4"/>
+        <g transform="rotate(-14 80 56)">
+        <path d="M100 52C90 26 64 8 34 8 48 18 58 26 66 34 54 28 42 26 30 28 50 38 74 48 96 56Z" fill="url(#sa-fw)" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M94 52C78 34 58 20 38 13M92 54C74 42 58 34 44 30M92 55C78 48 64 42 52 38" stroke="#7FA4BE" stroke-width="1.3" fill="none"/>
+        <path d="M26 58 6 38 15 57 0 84Z" fill="#7F9DBA" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M24 58C42 47 90 43 120 46 136 48 146 52 150 57 146 61 134 64 118 65 88 67 44 66 24 58Z" fill="url(#sa-ff)" stroke="${O}" stroke-width="2.4"/>
+        <path d="M44 56C70 53 110 52 140 56" stroke="#F4F7F9" stroke-width="2" fill="none" opacity=".8"/>
+        <path d="M72 63C62 74 48 80 36 80 46 72 56 66 66 62Z" fill="url(#sa-fw)" stroke="${O}" stroke-width="2"/>
+        <circle cx="137" cy="53" r="5" fill="#F4F7F9" stroke="${O}" stroke-width="1.3"/>${E(138, 53, 3)}<path d="M150 58q-4 1-7 0" stroke="${O}" stroke-width="1.8" fill="none"/></g>` },
+      // 海星：五隻圓圓的手，背上有一排排小疙瘩
+      star: { vb: '0 0 120 100', w: .85, svg: `<defs>${rg('sa-st', '#F7C29A', '#EE9C74', '#D8795A')}</defs>
+        <path d="M50.6 39.1Q53.8 33.2 55.6 8.2 60 2 64.4 8.2 66.2 33.2 69.4 39.1 76 40.3 100.3 34.3 107.6 36.5 103 42.6 79.8 52.1 75.2 56.9 76.1 63.5 89.3 84.8 89.4 92.5 82.2 90 66 70.9 60 68 54 70.9 37.8 90 30.6 92.5 30.7 84.8 43.9 63.5 44.8 56.9 40.2 52.1 17 42.6 12.4 36.5 19.7 34.3 44 40.3 50.6 39.1Z" fill="url(#sa-st)" stroke="#9E5A44" stroke-width="2.4" stroke-linejoin="round"/>
+        <g fill="#FBE2C8"><circle cx="60" cy="38" r="2.5"/><circle cx="60" cy="30" r="2.1"/><circle cx="60" cy="22" r="1.7"/><circle cx="60" cy="15" r="1.4"/><circle cx="73.3" cy="47.7" r="2.5"/><circle cx="80.9" cy="45.2" r="2.1"/><circle cx="88.5" cy="42.7" r="1.7"/><circle cx="95.2" cy="40.6" r="1.4"/><circle cx="68.2" cy="63.3" r="2.5"/><circle cx="72.9" cy="69.8" r="2.1"/><circle cx="77.6" cy="76.3" r="1.7"/><circle cx="81.7" cy="81.9" r="1.4"/><circle cx="51.8" cy="63.3" r="2.5"/><circle cx="47.1" cy="69.8" r="2.1"/><circle cx="42.4" cy="76.3" r="1.7"/><circle cx="38.3" cy="81.9" r="1.4"/><circle cx="46.7" cy="47.7" r="2.5"/><circle cx="39.1" cy="45.2" r="2.1"/><circle cx="31.5" cy="42.7" r="1.7"/><circle cx="24.8" cy="40.6" r="1.4"/></g>
+        <circle cx="60" cy="52" r="5" fill="#E58E6A" stroke="#C47456" stroke-width="1.5"/>` },
+      // 鯨鯊：又寬又扁的大頭、嘴巴開在最前面、背上白點點和淡淡的格子紋，尾巴上半邊比較大
+      wshark: { vb: '0 0 220 100', w: 1.9, svg: `<defs>${lg('sa-ws', '#56728E', '#6F8CA6', '#8AA3B8')}<clipPath id="sa-wsc"><path d="M40 52C70 32 120 22 160 25 186 27 204 33 212 43L215 55C210 63 196 68 170 70 130 74 80 70 40 58Z"/></clipPath></defs>
+        <path d="M46 54 10 12C16 30 21 42 23 53 19 61 15 71 13 80L46 60Z" fill="url(#sa-ws)" stroke="${O}" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M118 27 103 4C112 6 127 14 137 25Z" fill="#5E7A96" stroke="${O}" stroke-width="2.4" stroke-linejoin="round"/><path d="M70 37 61 25 77 34Z" fill="#5E7A96" stroke="${O}" stroke-width="2"/>
+        <path d="M40 52C70 32 120 22 160 25 186 27 204 33 212 43L215 55C210 63 196 68 170 70 130 74 80 70 40 58Z" fill="url(#sa-ws)"/>
+        <g clip-path="url(#sa-wsc)"><path d="M40 60C80 64 130 64 170 61 192 59 206 57 216 55V80H40Z" fill="#E7EDF1"/>
+          <g stroke="#DCE6EE" stroke-width="1.6" opacity=".7" fill="none">${[70, 88, 106, 124, 142, 160, 176].map(x => `<path d="M${x} 20Q${x - 4} 40 ${x} 62"/>`).join('')}<path d="M44 46C90 34 150 30 206 40M50 54C100 46 150 44 210 50"/></g>
+          <g fill="#F4F7F8">${[[60, 44], [78, 38], [96, 34], [114, 31], [132, 30], [150, 30], [168, 31], [186, 34], [200, 38], [64, 52], [82, 47], [100, 43], [118, 40], [136, 39], [154, 39], [172, 40], [190, 43], [88, 55], [106, 51], [124, 49], [142, 48], [160, 48], [178, 50], [196, 48], [70, 47], [128, 56], [148, 55], [166, 56]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${1.6 + (i % 3) * .5}"/>`).join('')}</g></g>
+        <path d="M40 52C70 32 120 22 160 25 186 27 204 33 212 43L215 55C210 63 196 68 170 70 130 74 80 70 40 58Z" fill="none" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M215 55C207 57 198 57 190 56" stroke="#3B3434" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M168 44q-3 8 0 16M174 43q-3 8 0 16M180 43q-3 8 0 15M186 44q-3 7 0 13" stroke="#4A5E72" stroke-width="1.6" fill="none"/>
+        <path d="M150 66C146 80 136 92 124 96 130 84 134 74 136 68Z" fill="#62809C" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/>
+        ${E(198, 49, 2.4)}
+        <g transform="translate(150 84) scale(.5)" opacity=".9"><path d="M0 0q10-8 24-2 6 2 8 2-2 2-8 2Q10 8 0 0z" fill="#E9D9A4" stroke="${O}" stroke-width="2"/><path d="M0 0-8-6v12z" fill="#E9D9A4" stroke="${O}" stroke-width="2"/></g>` },
+      // 座頭鯨：很長的白色胸鰭、頭上一顆顆小疙瘩、喉嚨有一條條摺紋、大大的尾鰭
+      hump: { vb: '0 0 220 100', w: 1.9, svg: `<defs>${lg('sa-hw', '#55627A', '#66748C', '#7A879C')}<clipPath id="sa-hwc"><path d="M30 47C60 36 110 28 160 32 190 34 210 44 214 54 206 62 186 68 160 70 110 74 60 66 30 55Z"/></clipPath></defs>
+        <path d="M34 50C22 40 12 30 3 28 9 38 13 46 15 51 13 55 9 63 3 73 13 71 23 63 34 55Z" fill="url(#sa-hw)" stroke="${O}" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M30 47C60 36 110 28 160 32 190 34 210 44 214 54 206 62 186 68 160 70 110 74 60 66 30 55Z" fill="url(#sa-hw)"/>
+        <g clip-path="url(#sa-hwc)"><path d="M214 54C196 57 176 57 160 54 140 60 110 66 70 64 50 62 36 58 30 56V80H220Z" fill="#E4E8EC"/><g stroke="#B9C2CC" stroke-width="1.4" fill="none"><path d="M206 60C186 63 170 63 152 61M200 64C182 67 166 67 146 65M190 67C176 70 160 70 140 68"/></g></g>
+        <path d="M30 47C60 36 110 28 160 32 190 34 210 44 214 54 206 62 186 68 160 70 110 74 60 66 30 55Z" fill="none" stroke="${O}" stroke-width="2.6"/>
+        <path d="M96 34C99 27 106 26 110 31Z" fill="#55627A" stroke="${O}" stroke-width="2"/>
+        <g fill="#7C8AA0" stroke="${O}" stroke-width="1">${[[188, 40], [196, 44], [203, 48], [180, 38], [192, 47]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2"/>`).join('')}</g>
+        <path d="M214 54C200 56 180 56 162 52" stroke="#3B3434" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M150 62C130 82 98 98 60 100 88 88 116 74 132 60Z" fill="#EEF1F3" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/><path d="M130 70l-4 3M116 80l-4 3M100 88l-4 2" stroke="#B9C2CC" stroke-width="2" stroke-linecap="round"/>
+        ${E(172, 52, 2.8)}<path d="M160 30q2-12 -4-20M164 30q6-10 12-14" stroke="#CFE6EE" stroke-width="3" fill="none" stroke-linecap="round"/>` },
+      // 海豚：灰藍色、短短的嘴喙、彎彎的背鰭、白肚子，笑笑的
+      dolphin: { vb: '0 0 160 100', w: 1.05, svg: `<defs>${lg('sa-dp', '#7F97AE', '#93AABF', '#A9BDCD')}</defs>
+        <path d="M86 36C88 22 96 13 107 11 100 20 100 28 102 36Z" fill="#7891A9" stroke="${O}" stroke-width="2.3" stroke-linejoin="round"/>
+        <path d="M26 56 6 40C8 46 10 51 13 56 10 60 8 64 6 71Z" fill="#7F97AE" stroke="${O}" stroke-width="2.3" stroke-linejoin="round"/>
+        <path d="M20 56C40 42 80 32 112 35 126 37 134 41 140 45L155 47C158 49 156 51 151 52L140 53C130 61 100 67 70 65 50 63 34 60 20 56Z" fill="url(#sa-dp)" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M140 53C130 61 100 67 70 65 92 60 120 57 140 53Z" fill="#EDF1F3"/>
+        <path d="M108 58C104 68 96 74 87 76 91 68 96 62 100 58Z" fill="#7891A9" stroke="${O}" stroke-width="2.1" stroke-linejoin="round"/>
+        ${E(129, 45, 2.8)}<path d="M154 50C148 52 142 53 136 52" stroke="${O}" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="136" cy="52" rx="3.5" ry="2" fill="#E8B4AC" opacity=".6"/>` },
+      // 章魚：圓圓的頭、八隻捲捲的腳，腳上有吸盤
+      octo: { vb: '0 0 120 100', w: .95, svg: `<defs>${rg('sa-oc', '#F0B6A8', '#DE9284', '#C47468')}</defs>
+        <g fill="none" stroke-linecap="round" stroke="#C47468" stroke-width="9">
+        <path d="M40 54C30 66 18 70 12 82 10 90 18 92 22 86"/><path d="M48 58C44 72 36 82 34 92"/><path d="M56 60C56 74 52 84 56 94 60 98 66 94 62 88"/><path d="M66 60C70 74 76 84 74 94"/><path d="M74 58C82 70 94 74 100 84 102 92 94 94 92 88"/><path d="M80 54C92 60 104 58 110 66"/></g>
+        <g fill="#F7D9CF">${[[20, 78], [14, 86], [40, 78], [36, 88], [56, 76], [57, 86], [70, 76], [73, 88], [86, 74], [96, 82], [96, 62], [104, 64]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2"/>`).join('')}</g>
+        <path d="M30 46C26 22 42 6 60 6 80 6 96 22 90 46 86 60 74 62 60 62 46 62 34 60 30 46Z" fill="url(#sa-oc)" stroke="#9E5E54" stroke-width="2.5"/>
+        <ellipse cx="48" cy="22" rx="8" ry="5" fill="#F7D2C6" opacity=".7"/>
+        <ellipse cx="48" cy="44" rx="7" ry="7.5" fill="#FBF3EA" stroke="#9E5E54" stroke-width="1.5"/><ellipse cx="72" cy="44" rx="7" ry="7.5" fill="#FBF3EA" stroke="#9E5E54" stroke-width="1.5"/>${E(49, 45, 4)}${E(73, 45, 4)}<ellipse cx="40" cy="52" rx="5" ry="3" fill="#EE9C90" opacity=".6"/><ellipse cx="80" cy="52" rx="5" ry="3" fill="#EE9C90" opacity=".6"/><path d="M58 54q2 2 4 0" stroke="#9E5E54" stroke-width="2" fill="none" stroke-linecap="round"/>` },
+      // 水母：透明的傘、波浪裙邊、軟軟的口腕和細細的觸手
+      jelly: { vb: '0 0 100 110', w: .8, svg: `<defs><radialGradient id="sa-jf" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#F6E6F2" stop-opacity=".95"/><stop offset=".7" stop-color="#DDB8DA" stop-opacity=".85"/><stop offset="1" stop-color="#C49CC6" stop-opacity=".8"/></radialGradient></defs>
+        <g fill="none" stroke-linecap="round"><path d="M22 52q-6 16 2 30t0 26M34 54q-4 18 2 30M66 54q4 18-2 30M78 52q6 16-2 30t0 26" stroke="#CDB0D4" stroke-width="1.8"/><path d="M42 54q-8 14 0 26t-2 22M50 54q6 16-2 28t2 20M58 54q-6 14 2 26t-2 20" stroke="#D9A8CC" stroke-width="5" opacity=".85"/></g>
+        <path d="M12 52C12 26 30 10 50 10S88 26 88 52Q82 48 76 54 70 48 63 54 56 48 50 54 44 48 37 54 30 48 24 54 18 48 12 52Z" fill="url(#sa-jf)" stroke="#9E7CA0" stroke-width="2.3" stroke-linejoin="round"/>
+        <path d="M26 30q8-12 22-14" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/><g fill="#C89CC4" opacity=".6"><circle cx="40" cy="38" r="5"/><circle cx="60" cy="38" r="5"/><circle cx="50" cy="30" r="4"/></g>` },
+      // 魷魚：長長的身體、尾巴有三角形的鰭、大眼睛、八隻腳加兩隻長長的觸腕
+      squid: { vb: '0 0 170 100', w: 1.1, svg: `<defs>${lg('sa-sq', '#F2CDBE', '#E8B4A2', '#D99A88')}</defs>
+        <g fill="none" stroke-linecap="round" stroke="#D99A88"><path d="M118 46C134 40 146 36 156 34" stroke-width="5"/><path d="M118 50C136 50 150 50 162 50" stroke-width="5"/><path d="M118 54C134 60 146 64 156 66" stroke-width="5"/><path d="M118 48C134 44 150 44 160 42" stroke-width="5"/><path d="M118 52C140 58 152 74 160 84" stroke-width="3"/><path d="M118 48C140 42 152 26 160 16" stroke-width="3"/></g>
+        <ellipse cx="162" cy="86" rx="6" ry="4" fill="#D99A88"/><ellipse cx="162" cy="14" rx="6" ry="4" fill="#D99A88"/>
+        <path d="M30 50 4 30 10 50 4 70Z" fill="#E8B4A2" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M14 50C24 38 60 32 96 36 110 38 120 44 122 50 120 56 110 62 96 64 60 68 24 62 14 50Z" fill="url(#sa-sq)" stroke="${O}" stroke-width="2.4"/>
+        <g fill="#C98270" opacity=".55">${[[40, 44], [52, 52], [64, 42], [74, 56], [86, 46], [58, 60], [32, 54]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.4"/>`).join('')}</g>
+        <circle cx="108" cy="47" r="7.5" fill="#FBF3EA" stroke="${O}" stroke-width="1.5"/>${E(109, 47, 4.4)}` },
+      // 燈籠魚（鮟鱇魚）：深色圓身體、頭上一根釣竿掛著會發光的小燈、大嘴巴
+      angler: { vb: '0 0 140 100', w: 1, svg: `<defs>${rg('sa-ag', '#8C8098', '#6B6178', '#4C4458')}<radialGradient id="sa-lure" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".45" stop-color="#F6E49A" stop-opacity=".85"/><stop offset="1" stop-color="#F6E49A" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="112" cy="14" r="16" fill="url(#sa-lure)" class="lure"/><path d="M80 30Q90 6 110 12" stroke="#A89878" stroke-width="2.6" fill="none"/><circle cx="111" cy="14" r="5" fill="#FBF0B8" stroke="#C9B474" stroke-width="1.5"/>
+        <path d="M24 52 4 34Q8 52 4 70Z" fill="#5C5268" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M22 52C22 28 46 18 72 20 98 22 116 36 118 52 116 58 110 60 104 60 108 72 92 84 70 84 44 84 22 72 22 52Z" fill="url(#sa-ag)" stroke="${O}" stroke-width="2.5"/>
+        <path d="M118 52C112 60 104 62 96 60 104 72 92 80 80 80" fill="#3A3346" stroke="${O}" stroke-width="2"/>
+        <path d="M100 60l3 6 3-6M90 64l3 6 3-6M84 70l3 5 3-5" fill="#F4EFE6"/>
+        <path d="M60 60C56 70 48 74 42 74 46 68 50 62 54 58Z" fill="#5C5268" stroke="${O}" stroke-width="2"/>
+        <circle cx="94" cy="40" r="5.5" fill="#F4EFE6" stroke="${O}" stroke-width="1.3"/>${E(95, 40, 3)}<g fill="#9A8EA8" opacity=".6"><circle cx="50" cy="40" r="2"/><circle cx="62" cy="34" r="1.6"/><circle cx="44" cy="58" r="1.8"/></g>` },
+      // 深海螃蟹：寬寬的殼、兩隻大鉗子、眼睛長在小柄上
+      crab: { vb: '0 0 140 100', w: .95, svg: `<defs>${rg('sa-cb', '#F2B49A', '#E28E72', '#C66E58')}</defs>
+        <g stroke="#B8604C" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M44 66l-16 8-8 14M40 60l-20 4-10 12M46 70l-8 12-2 12M96 66l16 8 8 14M100 60l20 4 10 12M94 70l8 12 2 12"/></g>
+        <path d="M44 50 28 36" stroke="#C66E58" stroke-width="6" stroke-linecap="round"/><path d="M96 50l16-14" stroke="#C66E58" stroke-width="6" stroke-linecap="round"/>
+        <path d="M30 40C16 40 8 30 12 18 22 18 26 24 24 30 30 22 36 22 40 28 40 36 36 40 30 40Z" fill="url(#sa-cb)" stroke="#9E5444" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M110 40C124 40 132 30 128 18 118 18 114 24 116 30 110 22 104 22 100 28 100 36 104 40 110 40Z" fill="url(#sa-cb)" stroke="#9E5444" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M60 46V34M80 46V34" stroke="#C66E58" stroke-width="3.5" stroke-linecap="round"/><circle cx="60" cy="32" r="5" fill="#FBF3EA" stroke="#9E5444" stroke-width="1.4"/><circle cx="80" cy="32" r="5" fill="#FBF3EA" stroke="#9E5444" stroke-width="1.4"/><circle cx="60.5" cy="32.5" r="2.6" fill="#2E2A2A"/><circle cx="80.5" cy="32.5" r="2.6" fill="#2E2A2A"/>
+        <path d="M34 58C34 44 50 40 70 40S106 44 106 58C106 70 90 76 70 76S34 70 34 58Z" fill="url(#sa-cb)" stroke="#9E5444" stroke-width="2.5"/>
+        <g fill="#F7CDB8" opacity=".8"><circle cx="54" cy="52" r="2.6"/><circle cx="70" cy="49" r="2.6"/><circle cx="86" cy="52" r="2.6"/><circle cx="62" cy="60" r="2"/><circle cx="78" cy="60" r="2"/></g><path d="M64 66q6 4 12 0" stroke="#9E5444" stroke-width="2" fill="none" stroke-linecap="round"/>` },
+      // 貝殼：扇形的扇貝，一條條放射狀的稜
+      shell: { vb: '0 0 100 100', w: .8, svg: `<defs><linearGradient id="sa-sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE6DA"/><stop offset=".6" stop-color="#F2C8B6"/><stop offset="1" stop-color="#E0A894"/></linearGradient></defs>
+        <path d="M38 80 34 92H66L62 80Z" fill="#E8B8A4" stroke="#A8705E" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M50 82C30 82 12 70 10 50 10 30 28 12 50 12S90 30 90 50C88 70 70 82 50 82Z" fill="url(#sa-sh)" stroke="#A8705E" stroke-width="2.5"/>
+        <g stroke="#C98E7A" stroke-width="1.8" fill="none">${[-60, -42, -24, -8, 8, 24, 42, 60].map(a => { const r = a * Math.PI / 180; return `<path d="M50 82L${(50 + 72 * Math.sin(r) * .56).toFixed(1)} ${(82 - 70 * Math.cos(r) * .97).toFixed(1)}"/>`; }).join('')}</g>
+        <path d="M24 34q10-14 26-16" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>` },
+      // 珊瑚：分枝的珊瑚，枝頭有小小的珊瑚蟲
+      coral: { vb: '0 0 100 100', w: .9, svg: `<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M50 96V64M50 74 30 56V36M30 50 18 40V26M30 44 40 30V18M50 66 70 48V30M70 42 84 32V20M70 50 82 54" stroke="#C97C78" stroke-width="11"/><path d="M50 96V64M50 74 30 56V36M30 50 18 40V26M30 44 40 30V18M50 66 70 48V30M70 42 84 32V20M70 50 82 54" stroke="#EAA49C" stroke-width="7"/></g>
+        <g fill="#F6D2C6">${[[30, 36], [18, 26], [40, 18], [70, 30], [84, 20], [82, 54], [24, 52], [60, 56], [36, 62]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3"/>`).join('')}</g><path d="M26 96Q50 88 74 96Z" fill="#E6D6B0" stroke="#B89E74" stroke-width="2"/>` },
+      // 海參：長長軟軟的身體、背上有圓圓的小肉刺
+      cuc: { vb: '0 0 140 100', w: 1, svg: `<defs>${lg('sa-cu', '#B08A70', '#94705A', '#7A5A48')}</defs>
+        <path d="M14 64C14 44 40 38 72 38S128 46 128 62C126 76 104 78 72 78S14 78 14 64Z" fill="url(#sa-cu)" stroke="#5E4434" stroke-width="2.5"/>
+        <g fill="#C9A68A" stroke="#7A5A48" stroke-width="1">${[[28, 50], [42, 44], [58, 42], [74, 42], [90, 44], [106, 48], [118, 54], [34, 60], [52, 54], [68, 54], [86, 56], [102, 60]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="3.6" ry="2.8"/>`).join('')}</g>
+        <path d="M14 64l-8-6M14 64l-9 2M14 64l-6 8M16 60l-6-10" stroke="#7A5A48" stroke-width="2.4" stroke-linecap="round"/><path d="M24 76q4 3 8 0M44 78q4 3 8 0M64 79q4 3 8 0M84 79q4 3 8 0M104 77q4 3 8 0" stroke="#7A5A48" stroke-width="2" fill="none"/>` },
+    };
+    for (const k in A) A[k].svg = hoistDefs(A[k].svg);
+    return A;
+  })();
+  const seaPic = (k) => { const a = SEA_ART[k]; return `<svg class="seapic" viewBox="${a.vb}" style="--w:${a.w}" aria-hidden="true"><g filter="url(#wcInk)">${a.svg}</g></svg>`; };
   const GULL = '<svg viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true"><path d="M8 44q22-18 42 4 20-22 42-4-20-4-34 16h-16q-14-20-34-16z" fill="#F4F2EE" stroke="#6E6A64" stroke-width="3" stroke-linejoin="round"/><path d="M8 44q8-3 14-2M92 44q-8-3-14-2" stroke="#4A4642" stroke-width="5" stroke-linecap="round"/><ellipse cx="50" cy="56" rx="9" ry="12" fill="#F4F2EE" stroke="#6E6A64" stroke-width="3"/><circle cx="50" cy="44" r="8" fill="#F4F2EE" stroke="#6E6A64" stroke-width="3"/><circle cx="48" cy="42" r="1.8" fill="#2E2A28"/><path d="M54 45l9 2-9 2z" fill="#E8B84A"/></svg>', SEACUC = '<svg viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true"><path d="M12 62q2-22 38-22t40 18q-2 16-40 16t-38-12z" fill="#8E6A55" stroke="#5E4434" stroke-width="3"/><circle cx="24" cy="52" r="3.2" fill="#B08A70"/><circle cx="36" cy="46" r="3.2" fill="#B08A70"/><circle cx="50" cy="44" r="3.2" fill="#B08A70"/><circle cx="64" cy="46" r="3.2" fill="#B08A70"/><circle cx="76" cy="52" r="3.2" fill="#B08A70"/><circle cx="30" cy="62" r="3.2" fill="#B08A70"/><circle cx="46" cy="58" r="3.2" fill="#B08A70"/><circle cx="60" cy="58" r="3.2" fill="#B08A70"/><circle cx="74" cy="62" r="3.2" fill="#B08A70"/><path d="M12 62l-6-4M12 62l-6 4M12 62h-8" stroke="#5E4434" stroke-width="2.5" stroke-linecap="round"/></svg>', LCAT = '<svg viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true"><path d="M26 30l-4-20 16 12zM74 30l4-20-16 12z" fill="#C9A06A" stroke="#6E5A44" stroke-width="3" stroke-linejoin="round"/><ellipse cx="50" cy="54" rx="32" ry="30" fill="#D9B27A" stroke="#6E5A44" stroke-width="3"/><ellipse cx="30" cy="40" rx="3" ry="2.2" fill="#6E5034"/><ellipse cx="70" cy="40" rx="3" ry="2.2" fill="#6E5034"/><ellipse cx="26" cy="60" rx="3" ry="2.2" fill="#6E5034"/><ellipse cx="74" cy="60" rx="3" ry="2.2" fill="#6E5034"/><ellipse cx="38" cy="74" rx="3" ry="2.2" fill="#6E5034"/><ellipse cx="62" cy="74" rx="3" ry="2.2" fill="#6E5034"/><path d="M40 30v-8M50 28v-10M60 30v-8" stroke="#6E5034" stroke-width="3" stroke-linecap="round"/><path d="M36 50q4-6 10 0M54 50q4-6 10 0" stroke="#2E2A28" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M36 50q5 6 10 0" fill="#9DBB6E"/><ellipse cx="50" cy="64" rx="12" ry="8" fill="#F4EEE2"/><path d="M47 60h6l-3 4z" fill="#C97A6E"/><path d="M30 64h-14M30 68l-12 4M70 64h14M70 68l12 4" stroke="#6E5A44" stroke-width="2" stroke-linecap="round"/></svg>', EMU = '<svg viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true"><path d="M30 92l6-30M54 92l-2-30" stroke="#8E7A64" stroke-width="5" stroke-linecap="round"/><ellipse cx="44" cy="54" rx="26" ry="18" fill="#6E5A48" stroke="#4A3C30" stroke-width="3"/><path d="M62 46q8-8 6-26" stroke="#7E8EA8" stroke-width="9" fill="none" stroke-linecap="round"/><ellipse cx="70" cy="18" rx="9" ry="8" fill="#7E8EA8" stroke="#4A3C30" stroke-width="2.5"/><circle cx="72" cy="16" r="2" fill="#2E2A28"/><path d="M78 19l9 2-9 3z" fill="#3E342A"/></svg>';
   const KIWI = '<svg viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true"><path d="M44 74v16M60 74v16M40 90h10M56 90h10" stroke="#C9A45E" stroke-width="4" stroke-linecap="round"/><ellipse cx="52" cy="56" rx="30" ry="22" fill="#8A6A48"/><circle cx="26" cy="44" r="12" fill="#8A6A48"/><circle cx="23" cy="41" r="2.4" fill="#2B2B33"/><path d="M16 46 2 64" stroke="#D9C9A0" stroke-width="4" stroke-linecap="round"/></svg>';
   const PHEAS = '<svg viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true"><path d="M58 56 98 40 96 46 60 64z" fill="#6E7F52"/><ellipse cx="48" cy="60" rx="24" ry="16" fill="#3F6B4E"/><path d="M44 74v14M54 74v14" stroke="#B08850" stroke-width="4" stroke-linecap="round"/><circle cx="28" cy="40" r="11" fill="#2F4F6A"/><ellipse cx="25" cy="38" rx="5" ry="6" fill="#C8504A"/><circle cx="25" cy="37" r="1.8" fill="#2B2B33"/><path d="M18 42 10 46 18 46z" fill="#D9C9A0"/></svg>';
@@ -4724,19 +4884,25 @@ body:has(#bed:not([hidden])) { background: #12161F; }
       roundActive = true; next();
     },
 
-    // 坐潛水艇往下潛：越深越暗，會遇到不同的海洋動物（水彩海水、光束、泡泡、海草）
+    // 坐潛水艇探險（2026-12 重製）：點海裡哪裡，潛水艇就開過去；開到動物旁邊就認識牠、收進海洋圖鑑。
+    // 越深越暗：深海要開著潛水艇的大燈去照，才看得到動物；有的動物躲在石頭後面；聲納任務只給影子。
+    // 每層的動物都找到了才能往下潛；最深的地方有寶箱。等級：1 級 3 層每層 2 隻、全部看得到；
+    // 2 級 4 層每層 3 隻、深海變暗；3 級聲納只給影子、有動物躲起來；4 級每層 4 隻、珊瑚礁就開始暗、燈比較小。
     dive: (stage, tray, again) => {
       geoDefs();
       const L = lvOf('world'), NL = L === 1 ? 3 : 4, PER = L === 1 ? 2 : L === 4 ? 4 : 3;
-      const ANGLER = '<svg viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true"><path d="M40 30q10-26 30-24" stroke="#C9B48A" stroke-width="3" fill="none"/><circle cx="72" cy="7" r="7" fill="#F6E49A" class="lure"/><ellipse cx="46" cy="56" rx="38" ry="28" fill="#6B6A8C"/><path d="M84 56l14-16v32z" fill="#5A5878"/><path d="M14 60q20 10 40 0" stroke="#F4EFE6" stroke-width="3" fill="none"/><path d="M18 60l4 6 4-6 4 6 4-6 4 6 4-6 4 6 4-6" stroke="#F4EFE6" stroke-width="2" fill="none"/><circle cx="32" cy="44" r="6" fill="#F4EFE6"/><circle cx="32" cy="44" r="3" fill="#2E2A3A"/></svg>';
-      const STARFISH = '<svg viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true"><path d="M50 6 61 38 95 40 68 60 78 94 50 74 22 94 32 60 5 40 39 38z" fill="#E98A6A" stroke="#C96A4E" stroke-width="3" stroke-linejoin="round"/><circle cx="44" cy="46" r="3" fill="#3E342A"/><circle cx="56" cy="46" r="3" fill="#3E342A"/><path d="M45 55q5 4 10 0" stroke="#3E342A" stroke-width="2.5" fill="none"/></svg>';
+      const DARK = L === 1 ? 9 : L === 4 ? 1 : 2, LAMP = L === 4 ? .2 : L === 3 ? .24 : .28, HIDE = L >= 3, SONAR = L >= 3;
       const TURTLE = ANIMALS.find(a => a.name === '海龜').pic;
+      const P = (k) => seaPic(k);
+      // [名字, 圖, 英文, 介紹, 位置：sky 天空、boat 海面上、jump 跳出水面、swim 水中、floor 海底]
       const LAYERS = [
-        { name: '海面', en: 'Sea surface', bg: ['#D3E9EF', '#B9DCE7'], fish: [['海豚', '🐬', 'Dolphin', '海豚很聰明，會跳出水面'], ['海鷗', GULL, 'Seagull', '海鷗在海上飛來飛去'], ['飛魚', '🐟', 'Flying fish', '飛魚可以跳出水面滑翔'], ['帆船', '⛵', 'Sailboat', '帆船靠風前進']] },
-        { name: '珊瑚礁', en: 'Coral reef', bg: ['#B9DCE7', '#94C3D5'], fish: [['小丑魚', '🐠', 'Clownfish', '小丑魚住在海葵裡'], ['海龜', TURTLE, 'Sea turtle', '海龜可以游很遠很遠'], ['海星', STARFISH, 'Starfish', '海星有五隻手'], ['珊瑚', '🪸', 'Coral', '珊瑚是很多小動物的家'], ['章魚', '🐙', 'Octopus', '章魚有八隻腳']] },
-        { name: '深海', en: 'Deep sea', bg: ['#94C3D5', '#6790AE'], fish: [['鯨鯊', '🦈', 'Whale shark', '鯨鯊是最大的魚，很溫和'], ['座頭鯨', '🐳', 'Humpback whale', '座頭鯨會唱歌'], ['水母', '🪼', 'Jellyfish', '水母軟軟的，輕輕飄'], ['魷魚', '🦑', 'Squid', '魷魚游得很快']] },
-        { name: '很深很暗的海底', en: 'Deep ocean floor', bg: ['#6790AE', '#3A4E66'], fish: [['燈籠魚', ANGLER, 'Anglerfish', '燈籠魚頭上有一盞小燈'], ['深海螃蟹', '🦀', 'Deep sea crab', '海底的螃蟹慢慢走'], ['貝殼', '🐚', 'Seashell', '海底有漂亮的貝殼'], ['海參', SEACUC, 'Sea cucumber', '海參在海底慢慢爬']] },
+        { name: '海面', en: 'Sea surface', bg: ['#D3E9EF', '#B9DCE7'], fish: [['海豚', P('dolphin'), 'Dolphin', '海豚很聰明，會跳出水面', 'swim'], ['海鷗', GULL, 'Seagull', '海鷗在海上飛來飛去', 'sky'], ['飛魚', P('fly'), 'Flying fish', '飛魚可以跳出水面滑翔', 'jump'], ['帆船', '⛵', 'Sailboat', '帆船靠風前進', 'boat']] },
+        { name: '珊瑚礁', en: 'Coral reef', bg: ['#B9DCE7', '#94C3D5'], fish: [['小丑魚', P('clown'), 'Clownfish', '小丑魚住在海葵裡', 'swim'], ['海龜', TURTLE, 'Sea turtle', '海龜可以游很遠很遠', 'swim'], ['海星', P('star'), 'Starfish', '海星有五隻手', 'floor'], ['珊瑚', P('coral'), 'Coral', '珊瑚是很多小動物的家', 'floor'], ['章魚', P('octo'), 'Octopus', '章魚有八隻腳', 'swim']] },
+        { name: '深海', en: 'Deep sea', bg: ['#94C3D5', '#6790AE'], fish: [['鯨鯊', P('wshark'), 'Whale shark', '鯨鯊是最大的魚，很溫和', 'swim'], ['座頭鯨', P('hump'), 'Humpback whale', '座頭鯨會唱歌', 'swim'], ['水母', P('jelly'), 'Jellyfish', '水母軟軟的，輕輕飄', 'swim'], ['魷魚', P('squid'), 'Squid', '魷魚游得很快', 'swim']] },
+        { name: '很深很暗的海底', en: 'Deep ocean floor', bg: ['#6790AE', '#3A4E66'], fish: [['燈籠魚', P('angler'), 'Anglerfish', '燈籠魚頭上有一盞小燈', 'swim'], ['深海螃蟹', P('crab'), 'Deep sea crab', '海底的螃蟹慢慢走', 'floor'], ['貝殼', P('shell'), 'Seashell', '海底有漂亮的貝殼', 'floor'], ['海參', P('cuc'), 'Sea cucumber', '海參在海底慢慢爬', 'floor']] },
       ].slice(0, NL);
+      const ALL = LAYERS.reduce((n, ly) => n + ly.fish.length, 0);
+      const LUM = ['水母', '燈籠魚'];   // 自己會發光：暗暗的也看得到一點點
       // 每一層的水彩小景：海面有天空、太陽和光束；珊瑚礁有珊瑚和海草；深海有漂浮的小點；最深處有沙地、石頭
       const seaweed = (x, h, c, d) => `<path class="dweed" style="animation-delay:-${d}s" d="M${x} 300q-12 ${-h * .25} 0 ${-h * .5}t0 ${-h * .5}" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round"/>`;
       const DECO = [
@@ -4745,55 +4911,142 @@ body:has(#bed:not([hidden])) { background: #12161F; }
         () => `<svg class="ddeco" viewBox="0 0 800 300" preserveAspectRatio="none">${Array.from({ length: 26 }, (_, i) => `<circle cx="${(i * 131) % 800}" cy="${(i * 71) % 300}" r="${1.5 + (i % 3)}" fill="#fff" opacity=".35"/>`).join('')}</svg>`,
         () => `<svg class="ddeco bot" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice"><g filter="url(#gwS)"><path d="M0 300V250Q160 226 330 246T640 236 800 244V300Z" fill="#6C6A62"/><ellipse cx="160" cy="250" rx="46" ry="20" fill="#5C5A54"/><ellipse cx="620" cy="244" rx="60" ry="24" fill="#5C5A54"/>${seaweed(300, 90, '#4F6E62', 1)}${seaweed(520, 70, '#4F6E62', 2)}</g>${Array.from({ length: 12 }, (_, i) => `<circle class="dglow" style="animation-delay:-${i * .7}s" cx="${40 + i * 66}" cy="${60 + (i * 53) % 150}" r="2.5" fill="#F6E49A"/>`).join('')}</svg>`,
       ];
-      const SUB = `<svg viewBox="0 0 160 100" aria-hidden="true"><path d="M70 22v-14h16v14" fill="#E2C267" stroke="${OL}" stroke-width="3"/><ellipse cx="80" cy="56" rx="66" ry="34" fill="#E8C35E" stroke="${OL}" stroke-width="3"/><path d="M146 56l12-14v28z" fill="#D9A84A" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/><circle cx="60" cy="54" r="16" fill="#CFE6EE" stroke="${OL}" stroke-width="3"/><circle cx="100" cy="54" r="11" fill="#CFE6EE" stroke="${OL}" stroke-width="3"/>
+      const ROCK = (c) => `<svg viewBox="0 0 120 70" aria-hidden="true"><g filter="url(#wcInk)"><path d="M4 70C4 44 22 22 50 18 78 14 106 30 116 70Z" fill="${c}" stroke="#4E4A46" stroke-width="2.5"/><path d="M30 40q14-12 30-12" stroke="#fff" stroke-width="3" fill="none" opacity=".25" stroke-linecap="round"/><path d="M20 70q4-16 14-20M90 70q-2-12 8-18" stroke="#7FA88A" stroke-width="5" fill="none" stroke-linecap="round"/></g></svg>`;
+      const CHEST = `<svg viewBox="0 0 120 100" aria-hidden="true"><g filter="url(#wcInk)"><circle class="pearl" cx="60" cy="50" r="12" fill="#F6F1E6" stroke="#C9B9A0" stroke-width="2"/><path d="M16 52h88v38H16z" fill="#B88A5A" stroke="#5E4434" stroke-width="3"/><path d="M16 66h88" stroke="#E2C267" stroke-width="5"/><rect x="52" y="58" width="16" height="14" rx="3" fill="#E2C267" stroke="#5E4434" stroke-width="2"/><g class="lid"><path d="M16 52C16 28 104 28 104 52Z" fill="#C99A68" stroke="#5E4434" stroke-width="3"/><path d="M40 52C40 36 80 36 80 52" stroke="#E2C267" stroke-width="5" fill="none"/></g></g></svg>`;
+      const SUB = `<svg viewBox="0 0 160 100" aria-hidden="true"><path d="M70 22v-14h16v14" fill="#E2C267" stroke="${OL}" stroke-width="3"/><ellipse cx="80" cy="56" rx="66" ry="34" fill="#E8C35E" stroke="${OL}" stroke-width="3"/><path d="M146 56l12-14v28z" fill="#D9A84A" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/><circle cx="60" cy="54" r="16" fill="#CFE6EE" stroke="${OL}" stroke-width="3"/><circle cx="100" cy="54" r="11" fill="#CFE6EE" stroke="${OL}" stroke-width="3"/><path class="dprop" d="M10 46v20M4 56h12" stroke="${OL}" stroke-width="4" stroke-linecap="round"/><circle cx="148" cy="38" r="5" fill="#FBF0B8" stroke="${OL}" stroke-width="2"/>
         <g transform="translate(60 56)"><ellipse cx="-5" cy="-14" rx="3" ry="8" fill="#F6EFE4" stroke="${OL}" stroke-width="1.5"/><ellipse cx="5" cy="-14" rx="3" ry="8" fill="#F6EFE4" stroke="${OL}" stroke-width="1.5"/><circle cx="0" cy="0" r="9" fill="#F6EFE4" stroke="${OL}" stroke-width="1.5"/><circle cx="-3" cy="-1" r="1.4" fill="${OL}"/><circle cx="3" cy="-1" r="1.4" fill="${OL}"/><ellipse cx="0" cy="3" rx="1.6" ry="1.1" fill="#EBB7B0"/></g></svg>`;
-      let li = 0, met = 0, mission = null, wrong = 0;
-      stage.innerHTML = `<div class="dive"><div class="dsea" style="height:${NL * 100}%">${LAYERS.map((ly, i) => `<div class="dlayer" style="background:linear-gradient(${ly.bg[0]}, ${ly.bg[1]});height:${100 / NL}%" data-i="${i}">${DECO[i]()}</div>`).join('')}</div><div class="dbubs">${Array.from({ length: 7 }, (_, i) => `<i style="left:${8 + i * 13}%;animation-delay:-${(i * 1.7).toFixed(1)}s;animation-duration:${7 + i % 3 * 2}s"></i>`).join('')}</div><div class="dsub">${SUB}</div><div class="dgauge">${LAYERS.map((ly, i) => `<i${i === 0 ? ' class="on"' : ''}></i>`).join('')}</div><div class="ddepth"></div></div>`;
-      const sea = stage.querySelector('.dsea'), depth = stage.querySelector('.ddepth'), sub = stage.querySelector('.dsub');
+      const dex = new Set(settings.seaDex || []);
+      let li = 0, met = 0, mission = null, early = 0, items = [], sx = 50, sy = 17, idleT = 0, chest = null;
+      stage.innerHTML = `<div class="dive"><div class="dsea" style="height:${NL * 100}%">${LAYERS.map((ly, i) => `<div class="dlayer${i >= DARK ? ' dark' : ''}" style="background:linear-gradient(${ly.bg[0]}, ${ly.bg[1]});height:${100 / NL}%" data-i="${i}">${DECO[i]()}${i >= DARK ? '<div class="ddark"></div>' : ''}</div>`).join('')}</div><div class="dbubs">${Array.from({ length: 7 }, (_, i) => `<i style="left:${8 + i * 13}%;animation-delay:-${(i * 1.7).toFixed(1)}s;animation-duration:${7 + i % 3 * 2}s"></i>`).join('')}</div><div class="dsub"><div class="dsubin">${SUB}</div></div><div class="dgauge">${LAYERS.map((ly, i) => `<i${i === 0 ? ' class="on"' : ''}></i>`).join('')}</div><div class="ddepth"></div></div>`;
+      const dv = stage.querySelector('.dive'), sea = stage.querySelector('.dsea'), depth = stage.querySelector('.ddepth'), sub = stage.querySelector('.dsub'), subIn = sub.firstElementChild;
+      const place = () => { sub.style.left = sx + '%'; sub.style.top = sy + '%'; };
+      place();
+      // 開到 (x, y)（百分比）；距離越遠開越久
+      const goTo = (x, y) => {
+        x = Math.max(9, Math.min(91, x)); y = Math.max(li === 0 ? 17 : 12, Math.min(86, y));
+        const d = Math.hypot((x - sx) * dv.clientWidth / 100, (y - sy) * dv.clientHeight / 100);
+        sub.style.transitionDuration = Math.round(Math.max(450, Math.min(1700, d * 2.6))) + 'ms';
+        if (Math.abs(x - sx) > 1.5) subIn.classList.toggle('left', x < sx);
+        sx = x; sy = y; place(); idleT = 0;
+      };
+      const pct = (el) => { const r = el.getBoundingClientRect(), b = dv.getBoundingClientRect(); return [(r.left + r.width / 2 - b.left) * 100 / b.width, (r.top + r.height / 2 - b.top) * 100 / b.height]; };
+      dv.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button') || !roundActive) return;
+        const b = dv.getBoundingClientRect(); goTo((e.clientX - b.left) * 100 / b.width, (e.clientY - b.top) * 100 / b.height);
+      });
+      // 開到動物旁邊：認識牠
+      const meet = (it) => {
+        if (it.seen) return;
+        it.seen = true; it.b.classList.add('seen'); it.b.classList.remove('hid'); met++; idleT = 0;
+        const f = it.f; ding(760 + met * 40);
+        it.b.classList.remove('hop'); void it.b.offsetWidth; it.b.classList.add('hop');
+        if (!dex.has(f[0])) { dex.add(f[0]); settings.seaDex = [...dex]; saveSettings(); }
+        tray.querySelectorAll('.dlog i')[items.indexOf(it)]?.classList.add('on');
+        showDepth();
+        if (mission && f === mission) {
+          if (early <= 1) lvOk();
+          mission = null; stage.querySelector('.dmission')?.remove(); cheer();
+          sayName(f[0], f[2], [f[0], f[3]]);
+        } else { if (mission) early++; sayName(f[0], f[2], [f[0], f[3]]); }
+        if (items.every(x => x.seen)) later(showGo, 1800);
+      };
+      // 每一格（約 0.1 秒）看看潛水艇碰到誰了，大燈跟著潛水艇走
+      const tick = () => {
+        if (!stage.isConnected || !dv.isConnected) return;
+        const b = dv.getBoundingClientRect(), r = sub.getBoundingClientRect();
+        if (b.width) {
+          const cx = r.left + r.width / 2 - b.left, cy = r.top + r.height / 2 - b.top, dir = subIn.classList.contains('left') ? -1 : 1;
+          dv.style.setProperty('--lx', (cx + dir * r.width * .55) + 'px'); dv.style.setProperty('--ly', cy + 'px');
+          dv.style.setProperty('--lr', Math.round(Math.min(b.width, b.height) * LAMP) + 'px');
+          if (roundActive && !sea.classList.contains('moving')) {
+            const reach = Math.max(r.width * .62, 70);
+            for (const it of items) {
+              if (it.seen) continue;
+              const q = it.b.getBoundingClientRect(), dx = q.left + q.width / 2 - b.left - cx, dy = q.top + q.height / 2 - b.top - cy;
+              if (Math.hypot(dx, dy) < reach + Math.min(q.width, q.height) * .3) { meet(it); break; }
+            }
+            if (chest && !chest.classList.contains('open')) {
+              const q = chest.getBoundingClientRect();
+              if (Math.hypot(q.left + q.width / 2 - b.left - cx, q.top + q.height / 2 - b.top - cy) < reach + 20) { chest.classList.add('open'); ding(990); later(() => ding(1320), 200); cheer(); }
+            }
+          }
+        }
+        requestAnimationFrame(tick);
+      };
+      // 很久沒找到：輕輕提示一隻還沒找到的
+      const idle = setInterval(() => {
+        if (!stage.isConnected) return clearInterval(idle);
+        if (!roundActive || sea.classList.contains('moving')) return;
+        if ((idleT += 1) === 12) { const it = (mission && items.find(x => x.f === mission)) || items.find(x => !x.seen); if (it) { it.b.classList.add('peek'); nudge(it.b); later(() => it.b.classList.remove('peek'), 3400); } idleT = 0; }
+      }, 1000);
+      const showDepth = () => { depth.innerHTML = `<b>${LAYERS[li].name}</b><small>${LAYERS[li].en}</small><small class="ddex">📖 ${dex.size}/${ALL}</small>`; };
+      // 放動物：避開彼此、避開潛水艇出發的地方；寬的大動物靠左邊一點
+      const spots = (set) => {
+        const out = [];
+        set.forEach((f) => {
+          const z = f[4], wide = /--w:1\.9/.test(f[1]);
+          let best = null;
+          for (let t = 0; t < 40; t++) {
+            const x = z === 'boat' ? 14 + rnd(18) : wide ? 24 + rnd(28) : z === 'sky' ? 12 + rnd(58) : 12 + rnd(66);
+            const y = z === 'sky' ? 5 + rnd(5) : z === 'boat' ? 10 : z === 'jump' ? 26 + rnd(8) : z === 'floor' ? 70 + rnd(8) : 32 + rnd(34);
+            const d = Math.min(...out.map(([a, b]) => Math.hypot((a - x) * 1.4, b - y)), Math.hypot((50 - x) * 1.4, (17 - y) * 2), 999);
+            if (!best || d > best[2]) best = [x, y, d];
+            if (d > 30) break;
+          }
+          out.push(best);
+        });
+        return out;
+      };
       const fill = (i) => {
         const ly = LAYERS[i], box = sea.children[i];
-        box.querySelectorAll('.dfish').forEach(f => f.remove());
-        const set = shuffle(ly.fish).slice(0, PER);
-        if (L >= 3 && i > 0) mission = set[rnd(set.length)]; else mission = null;
-        set.forEach((f, k) => {
-          const b = document.createElement('button'); b.className = 'dfish' + (i === NL - 1 ? ' glow' : '');
-          b.innerHTML = f[1]; b.setAttribute('aria-label', f[0]);
-          b.style.cssText = `left:${10 + k * (74 / PER) + rnd(8)}%;top:${30 + rnd(36)}%;animation-duration:${6 + rnd(5)}s;animation-delay:-${rnd(5)}s`;
+        box.querySelectorAll('.dfish,.drock,.dchest').forEach(f => f.remove());
+        const set = shuffle(ly.fish).slice(0, PER), pos = spots(set);
+        mission = L >= 2 && i > 0 ? set[rnd(set.length)] : null; early = 0;
+        const hideOne = HIDE && i > 0 ? set.find(f => f[4] !== 'sky' && f[4] !== 'boat' && f !== mission && !/--w:1\.9/.test(f[1])) : null;
+        items = set.map((f, k) => {
+          const b = document.createElement('button'); b.className = 'dfish' + (LUM.includes(f[0]) ? ' lum' : '') + (f[4] === 'boat' || f[4] === 'sky' ? ' still' : '');
+          b.innerHTML = `<span class="dpic">${f[1]}</span>`; b.setAttribute('aria-label', f[0]);
+          const [x, y] = pos[k];
+          b.style.cssText = `left:${x}%;top:${f === hideOne ? 76 : y}%;animation-duration:${6 + rnd(5)}s;animation-delay:-${rnd(5)}s`;
+          const it = { f, b, seen: false };
           b.addEventListener('click', () => {
-            if (mission && f !== mission) { oops([`這是${f[0]}`, `我們要找${mission[0]}`]); if (++wrong >= 2) nudge([...box.querySelectorAll('.dfish')][set.indexOf(mission)]); return; }
-            if (mission && f === mission) { if (!wrong) lvOk(); mission = null; stage.querySelector('.dmission')?.remove(); cheer(); }
-            if (!b.classList.contains('seen')) { b.classList.add('seen'); met++; } ding(760 + met * 40);
-            b.classList.remove('hop'); void b.offsetWidth; b.classList.add('hop');
-            sayName(f[0], f[2], [f[0], f[3]]);
-            if (!mission && (met >= 2 || box.querySelectorAll('.dfish:not(.seen)').length === 0)) showGo();
+            if (!roundActive || it.seen) { if (it.seen) { b.classList.remove('hop'); void b.offsetWidth; b.classList.add('hop'); sayName(f[0], f[2], [f[0], f[3]]); } return; }
+            const [px, py] = pct(b); goTo(px + (px > sx ? -8 : 8), py);
           });
           box.appendChild(b);
+          if (f === hideOne) { b.classList.add('hid'); box.insertAdjacentHTML('beforeend', `<div class="drock" style="left:${x}%;top:76%">${ROCK(i === 3 ? '#5C5A54' : '#8E9A8C')}</div>`); }
+          return it;
         });
-        wrong = 0; met = 0;
-        depth.innerHTML = `<b>${ly.name}</b><small>${ly.en}</small>`;
+        chest = null;
+        if (i === NL - 1 && L >= 2) { box.insertAdjacentHTML('beforeend', `<div class="dchest" style="left:${pos.every(p => p[0] < 70) ? 84 : 8}%">${CHEST}</div>`); chest = box.querySelector('.dchest'); }
+        met = 0; idleT = 0; showDepth();
         stage.querySelectorAll('.dgauge i').forEach((e, j) => e.classList.toggle('on', j === i));
-        sub.classList.toggle('lamp', i >= 2);
-        tray.innerHTML = '';
-        if (mission) { stage.querySelector('.dive').insertAdjacentHTML('beforeend', `<button class="dmission">${mission[1]}<span>找到${mission[0]}</span></button>`); stage.querySelector('.dmission').addEventListener('click', () => say(`${mission[0]}在哪裡呢？`)); }
-        say(i === 0 ? '坐上潛水艇，我們要去看海底世界囉。點一點海裡的朋友' : mission ? [`來到${ly.name}了`, `找找看，${mission[0]}在哪裡？`] : i === NL - 1 ? `來到${ly.name}了，好暗喔，有些魚會自己發光` : `來到${ly.name}了，越往下越暗喔`);
+        sub.classList.toggle('lamp', i >= Math.min(DARK, 2));
+        tray.innerHTML = `<div class="done-row dtray"><div class="dlog" aria-hidden="true">${set.map(f => `<i>${f[1]}</i>`).join('')}</div></div>`;
+        if (mission) {
+          dv.insertAdjacentHTML('beforeend', `<button class="dmission${SONAR ? ' sonar' : ''}"><i class="dping"></i>${mission[1]}<span>${SONAR ? '聲納找一找' : '找到' + mission[0]}</span></button>`);
+          dv.querySelector('.dmission').addEventListener('click', () => mission && say(`找找看，${mission[0]}在哪裡？`));
+        }
+        say(i === 0 ? '坐上潛水艇，我們要去看海底世界囉。點一點海裡的朋友' : mission ? [`來到${ly.name}了`, `找找看，${mission[0]}在哪裡？`] : i >= DARK ? `來到${ly.name}了，好暗喔，有些魚會自己發光` : `來到${ly.name}了，越往下越暗喔`);
       };
       const showGo = () => {
-        if (tray.querySelector('.round-btn')) return;
+        if (tray.querySelector('.round-btn') || !roundActive) return;
         const last = li === NL - 1;
-        tray.innerHTML = `<div class="done-row"><button class="round-btn wide dgo">${last ? '⬆️ 浮上去' : '⬇️ 往下潛'}</button></div>`;
+        (tray.querySelector('.dtray') || tray).insertAdjacentHTML('beforeend', `<button class="round-btn wide dgo">${last ? '⬆️ 浮上去' : '⬇️ 往下潛'}</button>`);
         tray.querySelector('.dgo').addEventListener('click', () => {
+          tray.innerHTML = ''; stage.querySelector('.dmission')?.remove();
+          sea.classList.add('moving');
           if (last) {
-            sea.style.transform = 'translateY(0)'; sub.classList.remove('lamp'); sub.classList.add('up'); ding(880);
+            sea.style.transform = 'translateY(0)'; sub.classList.remove('lamp'); sx = 50; sy = 17; place(); ding(880); li = 0; showDepth();
             stage.querySelectorAll('.dgauge i').forEach((e, j) => e.classList.toggle('on', j === 0));
-            say('浮上來了，海底世界好好玩'); tray.innerHTML = ''; later(() => finishFree(again), 2600); return;
+            say('浮上來了，海底世界好好玩'); roundActive = false; later(() => finishFree(again), 2600); return;
           }
-          li++; ding(400 - li * 40); tray.innerHTML = '';
-          stage.querySelector('.dmission')?.remove();
-          sea.style.transform = `translateY(-${li * 100 / NL}%)`; sub.classList.add('bub');
-          later(() => { sub.classList.remove('bub'); fill(li); }, 2600);
+          li++; ding(400 - li * 40);
+          sea.style.transform = `translateY(-${li * 100 / NL}%)`; sub.classList.add('bub'); sx = 50; sy = 17; place();
+          later(() => { sub.classList.remove('bub'); sea.classList.remove('moving'); fill(li); }, 2600);
         });
       };
-      roundActive = true; fill(0);
+      roundActive = true; fill(0); requestAnimationFrame(tick);
     },
   } };
   const startWorld = () => modeGame(WORLD);
