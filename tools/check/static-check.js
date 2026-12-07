@@ -44,7 +44,8 @@ if (man) {
   const miss = (dir, text, file) => { (missing[dir] = missing[dir] || []).push(`${file}「${text}」`); };
   for (const v of man.voices || []) for (const [t, f] of Object.entries(man.zh || {})) if (!has(v, f)) miss(v, t, f);
   for (const [v, tbl] of Object.entries(man.zhv || {})) for (const [t, f] of Object.entries(tbl)) if (!has(v, f)) miss(v, t, f);
-  for (const v of man.enVoices || []) for (const [t, f] of Object.entries(man.en || {})) if (!has('en/' + v, f)) miss('en/' + v, t, f);
+  // R（真人老師）只有部分單字，其餘用 K，所以只檢查 enR 列出的
+  for (const v of man.enVoices || []) for (const [t, f] of Object.entries(v === 'R' ? man.enR || {} : man.en || {})) if (!has('en/' + v, f)) miss('en/' + v, t, f);
   for (const [dir, list] of Object.entries(missing)) {
     errs.push(`聲音 ${dir} 少了 ${list.length} 個檔案，例如：${list.slice(0, 5).join('、')}`);
   }

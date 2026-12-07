@@ -1657,11 +1657,12 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   // 事先錄好的聲音檔（voice/manifest.json：文字 → 檔名）；沒有檔案的句子改用裝置語音
   const clips = { zh: {}, en: {}, voices: [], enVoices: [] };
   const recDir = () => clips.voices.includes(settings.rec) ? settings.rec + '/' : null;
-  // 英文錄音：A＝姐姐 A 唸英文，K＝英語母語女聲；off 用裝置語音
-  const EN_LABEL = { A: '姐姐 A', K: '英語老師' };
+  // 英文錄音：A＝姐姐 A 唸英文，K＝英語母語女聲（Kokoro），R＝真人老師（Wiktionary 美式真人錄音，只有部分單字，其餘自動用 K）；off 用裝置語音
+  const EN_LABEL = { A: '姐姐 A', K: '英語老師', R: '真人老師' };
   const enRecV = () => settings.enRec === 'off' ? null : clips.enVoices.includes(settings.enRec) ? settings.enRec : clips.enVoices[0] || null;
   const enKey = (en) => en && (clips.en[en] ? en : clips.en[en[0].toUpperCase() + en.slice(1)] ? en[0].toUpperCase() + en.slice(1) : null);
-  const enFile = (en) => { const k = enRecV() && enKey(en); return k ? `en/${enRecV()}/` + clips.en[k] : null; };
+  const enDir = (k) => { const v = enRecV(); return v === 'R' && !(clips.enR || {})[k] ? 'K' : v; };
+  const enFile = (en) => { const k = enRecV() && enKey(en); return k ? `en/${enDir(k)}/` + clips.en[k] : null; };
   // 聲音包：manifest.packs = { 'en/K': { file: 'en-K-pack.mp3', idx: { 'en001.mp3': [起點, 長度] } } }，（一個大 mp3）下載一次後切成小段播放
   // 只下載目前選用的聲音包（每包約 8MB），換聲音時再下載新的；還沒下載好之前先播單句檔
   const packData = {}, packWant = {};
@@ -1670,7 +1671,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     if (!pk || packWant[k]) return; packWant[k] = true;
     fetch('voice/' + pk.file).then(r => r.ok ? r.arrayBuffer() : null).then(b => { if (b) packData[k] = { buf: b, urls: {} }; else packWant[k] = false; }).catch(() => { packWant[k] = false; });
   };
-  const loadPacks = () => { if (recDir()) loadPack(settings.rec); if (enRecV()) loadPack('en/' + enRecV()); };
+  const loadPacks = () => { if (recDir()) loadPack(settings.rec); if (enRecV()) { loadPack('en/' + enRecV()); if (enRecV() === 'R') loadPack('en/K'); } };
   const clipSrc = (f) => {
     const cut = f.lastIndexOf('/'), k = f.slice(0, cut), name = f.slice(cut + 1), d = packData[k], at = d && clips.packs[k].idx[name];
     if (!at) return 'voice/' + f;
@@ -8572,7 +8573,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
       <h4 class="pn-group">中文聲音：點一下就換，也會唸一句給你聽</h4>
       <div class="vcards">${clips.voices.map((v, i) => `<button class="pill vcard${settings.rec === v ? ' on' : ''}" data-rec="${v}" style="--vt:${VTINT[i % VTINT.length]}" aria-pressed="${settings.rec === v}"><span class="av" aria-hidden="true">${v}</span>姐姐 ${v}<small>${settings.rec === v ? '使用中' : '點我試聽'}</small></button>`).join('') || '<p class="pn-note">聲音包還在載入，等一下再打開看看。</p>'}</div>
       <h4 class="pn-group">英文聲音</h4>
-      <div class="vcards">${clips.enVoices.map((v, i) => `<button class="pill vcard${enRecV() === v ? ' on' : ''}" data-enrec="${v}" style="--vt:${VTINT[(i + 2) % VTINT.length]}" aria-pressed="${enRecV() === v}"><span class="av" aria-hidden="true">${v === 'K' ? '🍎' : v}</span>${EN_LABEL[v] || v}<small>${enRecV() === v ? '使用中' : '點我試聽'}</small></button>`).join('')}</div>
+      <div class="vcards">${clips.enVoices.map((v, i) => `<button class="pill vcard${enRecV() === v ? ' on' : ''}" data-enrec="${v}" style="--vt:${VTINT[(i + 2) % VTINT.length]}" aria-pressed="${enRecV() === v}"><span class="av" aria-hidden="true">${v === 'K' ? '🍎' : v === 'R' ? '🗣️' : v}</span>${EN_LABEL[v] || v}<small>${enRecV() === v ? '使用中' : '點我試聽'}</small></button>`).join('')}</div>
       <h4 class="pn-group">音樂和音效</h4>
       ${prow('聲音', pseg([[1, '開', settings.sound], [0, '關', !settings.sound]].map(([v, n, on]) => [`data-k="sound" data-v="${v}"`, n, on]), '聲音'), '關掉後全部安靜，包含姐姐說話')}
       ${prow('背景音樂', pseg([['shuffle', '輪流'], ['forest', '森林'], ['kite', '風箏'], ['river', '小河'], ['off', '關']].map(([v, n]) => [`data-music="${v}"`, n, (settings.music || 'off') === v]), '背景音樂'))}
