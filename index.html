@@ -4927,7 +4927,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     const Q = {
       name: I.n[0],
       html: `<div class="nwhere"><div class="nwflag"><span class="nflag">${I.n[5]}</span>${L >= 3 ? '' : `<b>${I.n[0]}</b>`}</div>${nationMapSVG(I, { pick: shuffle(pick) })}</div>`,
-      ask: () => say(recOnly([`找找看，${I.n[0]}在哪裡？`, I.n[0]])[0]),
+      ask: () => say(recOnly([`${I.n[0]}在哪裡呢？`, I.n[0]])[0]),
       mount: (st, tr, win) => {
         let wrong = 0;
         const tap = (c, el) => {
