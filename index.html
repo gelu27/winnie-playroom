@@ -120,7 +120,9 @@ h1 { font-size: clamp(28px, 5vw, 44px); margin: 0; font-weight: 400; letter-spac
   font-size: 20px; white-space: nowrap; outline: 4px solid transparent; outline-offset: -4px; transition: transform .2s ease, outline-color .2s ease;
 }
 .stk { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -.18em; line-height: 0; } .stk svg { width: 100%; height: 100%; display: block; overflow: visible; }
-.tile .pic svg.wcico, .pic svg.wcico { width: 1.35em; height: 1.35em; display: block; margin: auto; }
+.stk img, img.wcico { width: 100%; height: 100%; display: block; object-fit: contain; pointer-events: none; -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
+.ptile .tp img.wcico, .ptile .tp svg.wcico, .lvrow .tp img.wcico, .lvrow .tp svg.wcico { width: 1.35em; height: 1.35em; display: block; margin: auto; }
+.tile .pic svg.wcico, .pic svg.wcico, .pic img.wcico { width: 1.35em; height: 1.35em; display: block; margin: auto; }
 .tile .pic { font-size: 56px; line-height: 1; filter: drop-shadow(0 3px 2px color-mix(in srgb, var(--ink) 14%, transparent)); }
 /* 開場：拿掉小動物下面的木架，小動物放大（家長 2026-12-06 要求） */
 #start .friends::after { display: none; }
@@ -2112,7 +2114,20 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     return '';
   });
   for (const k in ICONS) ICONS[k] = hoistDefs(ICONS[k]);
-  GAMES.forEach(g => { if (ICONS[g.id]) g.pic = `<svg class="wcico" viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#wcInk)">${ICONS[g.id]}</g></svg>`; });
+  const icoSvg = (id) => `<svg class="wcico" viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#wcInk)">${ICONS[id]}</g></svg>`;
+  // 選單圖示：擬真柔和插畫（img/menu/<遊戲id>.webp）；圖片載不到時退回水彩 SVG
+  const MENU_PHOTO = 'abc add animals beads bells body book clock colors count dots dress feel fruit grow half help kana keys learn map maze memory mul net pattern place plant princess puzzle rhythm safe sandp shadow shapes share size sleep sort sound spindle taigi tidy weather world xmas zhuyin'.split(' ');
+  GAMES.forEach(g => {
+    if (MENU_PHOTO.includes(g.id)) g.pic = `<img class="wcico" src="img/menu/${g.id}.webp" alt="" draggable="false" decoding="async" data-ico="${g.id}">`;
+    else if (ICONS[g.id]) g.pic = icoSvg(g.id);
+  });
+  document.addEventListener('error', (e) => {
+    const t = e.target; if (!t || t.tagName !== 'IMG') return;
+    if (t.dataset.ico && ICONS[t.dataset.ico]) t.outerHTML = icoSvg(t.dataset.ico);
+    else if (t.dataset.e) { const sp = document.createElement('span'); sp.dataset.nostk = ''; sp.textContent = t.dataset.e; t.replaceWith(sp); }
+  }, true);
+  // 有擬真圖的 emoji（碼位，用 - 連接；FE0F 不算）
+  const PHOTO = '1f308 1f30a 1f311 1f315 1f316 1f31e 1f32d 1f32f 1f330 1f331 1f332 1f333 1f335 1f336 1f337 1f338 1f339 1f33a 1f33b 1f33c 1f33d 1f33f 1f340 1f341 1f342 1f343 1f344 1f345 1f346 1f347 1f348 1f349 1f34a 1f34b 1f34c 1f34d 1f34e 1f34f 1f350 1f351 1f352 1f353 1f354 1f355 1f357 1f35a 1f35c 1f35e 1f360 1f361 1f362 1f366 1f367 1f369 1f36a 1f36c 1f36e 1f370 1f372 1f374 1f375 1f37c 1f37d 1f380 1f382 1f388 1f392 1f3b7 1f3b8 1f3b9 1f3ba 1f3bb 1f3be 1f3c0 1f3cd 1f3ce 1f3d0 1f3d3 1f3f8 1f403 1f404 1f405 1f406 1f407 1f408-200d-2b1b 1f408 1f40a 1f40b 1f40c 1f40d 1f40e 1f410 1f411 1f412 1f413 1f414 1f415 1f416 1f418 1f419 1f41a 1f41b 1f41c 1f41d 1f41e 1f41f 1f420 1f421 1f422 1f423 1f424 1f425 1f426-200d-2b1b 1f426 1f427 1f428 1f429 1f42a 1f42c 1f42d 1f42e 1f42f 1f430 1f431 1f433 1f434 1f435 1f436 1f437 1f438 1f439 1f43a 1f43b-200d-2744 1f43b 1f43c 1f43f 1f452 1f453 1f454 1f455 1f456 1f457 1f45a 1f45e 1f45f 1f48e 1f4a7 1f4ba 1f4cf 1f4d0 1f4e6 1f511 1f514 1f54a 1f56f 1f576 1f577 1f681 1f682 1f684 1f686 1f687 1f68c 1f690 1f691 1f693 1f695 1f697 1f699 1f69a 1f69c 1f6a0 1f6a2 1f6a4 1f6aa 1f6b2 1f6bd 1f6bf 1f6c1 1f6cf 1f6dd 1f6df 1f6f4 1f6f5 1f6f6 1f6f7 1f93f 1f941 1f944 1f951 1f952 1f954 1f955 1f95a 1f95b 1f95c 1f95d 1f95e 1f95f 1f962 1f963 1f964 1f965 1f966 1f96b 1f96c 1f96d 1f96e 1f97d 1f97e 1f97f 1f980 1f981 1f982 1f983 1f985 1f986 1f987 1f988 1f989 1f98a 1f98b 1f98c 1f98d 1f98e 1f98f 1f990 1f991 1f992 1f993 1f994 1f997 1f998 1f999 1f99a 1f99b 1f99c 1f99d 1f99e 1f99f 1f9a1 1f9a2 1f9a5 1f9a6 1f9a7 1f9a8 1f9a9 1f9aa 1f9ab 1f9ac 1f9ad 1f9c0 1f9c1 1f9c2 1f9c3 1f9c4 1f9c5 1f9ca 1f9cb 1f9e2 1f9e3 1f9e4 1f9e5 1f9e6 1f9f1 1f9f4 1f9f9 1f9fa 1f9fb 1f9fc 1f9fd 1fa71 1fa72 1fa73 1fa74 1fa7a 1fa80 1fa81 1fa86 1fa87 1fa88 1fa91 1fa97 1fa98 1fa9c 1fa9e 1fa9f 1faa3 1faa5 1faa8 1fab0 1fab2 1fab4 1fab8 1faba 1fabc 1fabf 1face 1facf 1fad0 1fad1 1fad6 1fad9 1fada 1fadb 1fae7 23f0 23f3 2600 2602 2603 2614 2615 2693 26bd 26be 26c4 26f5 26f8 26fa 2702 2744';
 
   // ---------- 水彩貼紙：畫面上的 emoji 自動換成同一套水彩繪本風原創圖（STICKERS 沒有的 emoji 照舊） ----------
   const STICKERS = {
@@ -2294,9 +2309,15 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   {
     const norm = (k) => k.replace(/️/g, '');
     const MAP = {}; for (const k in STICKERS) MAP[norm(k)] = hoistDefs(STICKERS[k]);
-    const keys = Object.keys(MAP).sort((a, b) => b.length - a.length);
+    // 擬真圖（img/e/<碼位>.webp）優先；沒有擬真圖的才用上面的水彩 SVG
+    const hex = (k) => [...k].map(c => c.codePointAt(0).toString(16)).join('-');
+    const PH = new Set(PHOTO.split(' '));
+    PHOTO.split(' ').forEach(h => { MAP[String.fromCodePoint(...h.split('-').map(x => parseInt(x, 16)))] = null; });
+    const keys = Object.keys(MAP).sort((a, b) => [...b].length - [...a].length);
     if (keys.length) {
-      const re = new RegExp('(' + keys.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\uFE0F?').join('|') + ')', 'gu');
+      // 每個字後面可以有 FE0F；前後不能接 ZWJ（避免把「🐈‍⬛ 黑貓」拆成 🐈 和 ⬛ 兩張圖）
+      const pat = (k) => [...k].map(c => c === '\u200D' ? c : c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\uFE0F?').join('');
+      const re = new RegExp('(?<!\u200D)(' + keys.map(pat).join('|') + ')(?![\u200D\uFE0F])', 'gu');
       const SKIP = 'script,style,textarea,input,svg,canvas,[data-nostk]';
       const fix = (t) => {
         const p = t.parentElement; if (!p || p.closest(SKIP)) return;
@@ -2305,7 +2326,9 @@ body:has(#bed:not([hidden])) { background: #12161F; }
         for (const m of txt.matchAll(re)) {
           if (m.index > last) frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
           const sp = document.createElement('span'); sp.className = 'stk'; sp.setAttribute('role', 'img'); sp.setAttribute('aria-label', m[0]);
-          sp.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#wcInk)">${MAP[norm(m[0])]}</g></svg>`;
+          const k = norm(m[0]), h = hex(k);
+          sp.innerHTML = PH.has(h) ? `<img class="stkimg" src="img/e/${h}.webp" alt="" draggable="false" decoding="async" data-e="${k}">`
+            : `<svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#wcInk)">${MAP[k]}</g></svg>`;
           frag.appendChild(sp); last = m.index + m[0].length;
         }
         if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
