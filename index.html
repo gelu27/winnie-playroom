@@ -3164,6 +3164,12 @@ body:has(#bed:not([hidden])) { background: #12161F; }
 
 
   // ---------- 認識東西（點一下唸中英文並顯示字卡，不計分） ----------
+  // 星球與恐龍的水彩風小圖（用柔和色塊，不用亮色）
+  const PLANET = (c1, c2, before = '', after = '') => `<svg class="ic" viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true">${before}<circle cx="50" cy="50" r="40" fill="${c1}"/><ellipse cx="40" cy="38" rx="20" ry="14" fill="#fff" opacity=".22"/><circle cx="60" cy="64" r="16" fill="${c2}" opacity=".35"/>${after}</svg>`;
+  Object.assign(ICON, {
+    triceratops: '<svg class="ic" viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true"><path d="M60 40Q46 14 24 34Q38 30 60 54Z" fill="#D9CBA6"/><ellipse cx="46" cy="60" rx="30" ry="17" fill="#A9B89B"/><circle cx="72" cy="50" r="14" fill="#A9B89B"/><path d="M84 46L96 40L86 54Z" fill="#F1EADB"/><path d="M76 38L80 26L70 36Z" fill="#F1EADB"/><rect x="28" y="70" width="7" height="14" rx="3" fill="#8F9E80"/><rect x="48" y="70" width="7" height="14" rx="3" fill="#8F9E80"/></svg>',
+    stegosaurus: '<svg class="ic" viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true"><path d="M10 58Q4 50 12 46" fill="none" stroke="#9DB58F" stroke-width="6" stroke-linecap="round"/><ellipse cx="48" cy="62" rx="32" ry="16" fill="#9DB58F"/><circle cx="82" cy="54" r="9" fill="#9DB58F"/><path d="M22 48L26 30L34 46L42 28L50 46L58 30L64 48Z" fill="#D9A77C"/><rect x="30" y="72" width="7" height="13" rx="3" fill="#7F9477"/><rect x="58" y="72" width="7" height="13" rx="3" fill="#7F9477"/></svg>',
+  });
   const CATS = [
     { id: 'water', en: 'Water animals', name: '水裡動物', pic: '🐟', items: null },
     { id: 'sky', en: 'Sky animals', name: '天空動物', pic: '🦋', items: null },
@@ -3182,6 +3188,22 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     { id: 'job', en: 'Jobs', name: '職業', pic: '👩‍⚕️', items: [['醫生','🧑‍⚕️','Doctor'],['老師','🧑‍🏫','Teacher'],['警察','👮','Police officer'],['消防員','🧑‍🚒','Firefighter'],['廚師','🧑‍🍳','Chef'],['農夫','🧑‍🌾','Farmer'],['太空人','🧑‍🚀','Astronaut'],['飛行員','🧑‍✈️','Pilot'],['畫家','🧑‍🎨','Painter'],['歌手','🧑‍🎤','Singer'],['科學家','🧑‍🔬','Scientist'],['工人','👷','Builder'],['郵差','📮','Mail carrier'],['司機','🚌','Driver'],['護理師','💉','Nurse'],['牙醫','🦷','Dentist']] },
     { id: 'sport', en: 'Sports', name: '運動', pic: '⚽', items: [['足球','⚽','Soccer'],['籃球','🏀','Basketball'],['棒球','⚾','Baseball'],['網球','🎾','Tennis'],['羽毛球','🏸','Badminton'],['桌球','🏓','Table tennis'],['游泳','🏊','Swimming'],['騎腳踏車','🚴','Cycling'],['跑步','🏃','Running'],['溜冰','⛸️','Ice skating'],['滑雪','⛷️','Skiing'],['衝浪','🏄','Surfing'],['體操','🤸','Gymnastics'],['跳舞','💃','Dancing'],['保齡球','🎳','Bowling'],['排球','🏐','Volleyball']] },
     { id: 'twfood', en: 'Taiwan treats', name: '台灣小吃', pic: '🧋', items: [['珍珠奶茶','🧋','Bubble tea'],['小籠包','🥟','Soup dumplings'],['牛肉麵','🍜','Beef noodles'],['刨冰','🍧','Shaved ice'],['關東煮','🍢','Oden'],['烤玉米','🌽','Grilled corn'],['烤地瓜','🍠','Roasted sweet potato'],['香腸','🌭','Sausage'],['雞排','🍗','Fried chicken'],['飯糰','🍙','Rice ball'],['便當','🍱','Lunch box'],['豆花','🍮','Tofu pudding'],['湯圓','🍡','Rice balls in soup'],['月餅','🥮','Mooncake'],['蛋餅','🌯','Egg pancake'],['仙草','🍵','Grass jelly']] },
+    { id: 'flags', en: 'Countries', name: '國家國旗', pic: '🇹🇼', items: [['台灣','🇹🇼','Taiwan'],['日本','🇯🇵','Japan'],['韓國','🇰🇷','Korea'],['中國','🇨🇳','China'],['泰國','🇹🇭','Thailand'],['越南','🇻🇳','Vietnam'],['印尼','🇮🇩','Indonesia'],['美國','🇺🇸','USA'],['加拿大','🇨🇦','Canada'],['巴西','🇧🇷','Brazil'],['英國','🇬🇧','UK'],['法國','🇫🇷','France'],['德國','🇩🇪','Germany'],['義大利','🇮🇹','Italy'],['埃及','🇪🇬','Egypt'],['澳洲','🇦🇺','Australia']] },
+    { id: 'planet', en: 'Planets', name: '星球', pic: '🪐', items: [
+      ['水星', PLANET('#C9B8A6', '#9C8A78'), 'Mercury'],
+      ['金星', PLANET('#E8D3A0', '#C9A96E'), 'Venus'],
+      ['地球', PLANET('#8DB8D6', '#7FA66A'), 'Earth'],
+      ['火星', PLANET('#D98C6E', '#A8593F'), 'Mars'],
+      ['木星', PLANET('#E0BE95', '#B98A63', '', '<path d="M12 40H88M12 58H88" stroke="#B98A63" stroke-width="4" opacity=".45"/>'), 'Jupiter'],
+      ['土星', PLANET('#E3CFA4', '#BFA574', '', '<ellipse cx="50" cy="52" rx="48" ry="11" fill="none" stroke="#D9C49A" stroke-width="5" transform="rotate(-14 50 52)"/>'), 'Saturn'],
+      ['天王星', PLANET('#A9D6DE', '#7FB4C0'), 'Uranus'],
+      ['海王星', PLANET('#8EA9D6', '#5F7FB5'), 'Neptune'],
+      ['太陽', '☀️', 'Sun'],
+      ['月亮', '🌕', 'Moon'],
+    ] },
+    { id: 'zodiac-sign', en: 'Star signs', name: '星座', pic: '♈', items: [['白羊座','♈','Aries'],['金牛座','♉','Taurus'],['雙子座','♊','Gemini'],['巨蟹座','♋','Cancer'],['獅子座','♌','Leo'],['處女座','♍','Virgo'],['天秤座','♎','Libra'],['天蠍座','♏','Scorpio'],['射手座','♐','Sagittarius'],['摩羯座','♑','Capricorn'],['水瓶座','♒','Aquarius'],['雙魚座','♓','Pisces']] },
+    { id: 'shengxiao', en: 'Chinese zodiac', name: '生肖', pic: '🐲', items: [['鼠','🐭','Rat'],['牛','🐮','Ox'],['虎','🐯','Tiger'],['兔','🐰','Rabbit'],['龍','🐲','Dragon'],['蛇','🐍','Snake'],['馬','🐴','Horse'],['羊','🐑','Goat'],['猴','🐵','Monkey'],['雞','🐔','Rooster'],['狗','🐶','Dog'],['豬','🐷','Pig']] },
+    { id: 'dino', en: 'Dinosaurs', name: '恐龍', pic: '🦖', items: [['霸王龍','🦖','T-rex'],['雷龍','🦕','Brontosaurus'],['三角龍',ICON.triceratops,'Triceratops'],['劍龍',ICON.stegosaurus,'Stegosaurus']] },
   ];
   ['water', 'sky', 'land'].forEach((z, i) => { CATS[i].items = [...ANIMALS, ...BOTH].filter(a => a.homes[0] === z).map(a => [a.name, a.pic, a.en]); });
   let learnCat = 0;
