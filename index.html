@@ -1048,10 +1048,10 @@ body:has(#bed:not([hidden])) { background: #12161F; }
 .dbubs i { position: absolute; bottom: -20px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255,255,255,.7); background: rgba(255,255,255,.18); animation: bubUp linear infinite; }
 .dbubs i:nth-child(2n) { width: 9px; height: 9px; }
 @keyframes bubUp { to { transform: translateY(-110vh) translateX(18px); } }
-.dfish { position: absolute; translate: -50% -50%; border: none; background: none; font-size: clamp(64px, 9vw, 104px); line-height: 1; padding: 6px; cursor: pointer; animation: swim ease-in-out infinite alternate; z-index: 1; }
+.dfish { position: absolute; translate: -50% -50%; border: none; background: none; font-size: clamp(52px, min(9vw, 14vh), 104px); line-height: 1; padding: 6px; cursor: pointer; animation: swim ease-in-out infinite alternate; z-index: 1; }
 .dfish.still { animation: subBob 4s ease-in-out infinite; }
 .dfish .dpic { display: block; transition: transform .9s cubic-bezier(.3,1.4,.5,1); }
-.dfish .seapic { display: block; width: calc(var(--w) * clamp(96px, 12vw, 140px)); height: auto; }
+.dfish .seapic { display: block; width: calc(var(--w) * clamp(70px, min(12vw, 19vh), 140px)); height: auto; }
 .dfish.hid { animation: none; }
 .dfish.hid .dpic { transform: translateY(34%) scale(.85); }
 .dfish.lum { z-index: 3; opacity: .55; filter: drop-shadow(0 0 10px rgba(246,228,154,.8)); }
@@ -1068,7 +1068,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
 .dchest.open .lid { transform: rotate(-40deg) translate(-6px, -8px); }
 .dchest .pearl { opacity: 0; transition: opacity .6s .3s; }
 .dchest.open .pearl { opacity: 1; filter: drop-shadow(0 0 8px rgba(255,250,220,.9)); }
-.dsub { position: absolute; width: clamp(130px, 17vw, 190px); translate: -50% -50%; z-index: 2; transition: left 1s ease-in-out, top 1s ease-in-out; transition-property: left, top; pointer-events: none; }
+.dsub { position: absolute; width: clamp(100px, min(17vw, 27vh), 190px); translate: -50% -50%; z-index: 2; transition: left 1s ease-in-out, top 1s ease-in-out; transition-property: left, top; pointer-events: none; }
 .dsubin { position: relative; transition: transform .4s ease; }
 .dsubin.left { transform: scaleX(-1); }
 .dsubin > svg { width: 100%; display: block; position: relative; animation: subBob 3s ease-in-out infinite; }
@@ -4923,7 +4923,8 @@ body:has(#bed:not([hidden])) { background: #12161F; }
       place();
       // 開到 (x, y)（百分比）；距離越遠開越久
       const goTo = (x, y) => {
-        x = Math.max(9, Math.min(91, x)); y = Math.max(li === 0 ? 17 : 12, Math.min(86, y));
+        const hy = sub.offsetHeight * 50 / (dv.clientHeight || 1) + 1;
+        x = Math.max(9, Math.min(91, x)); y = Math.max(li === 0 ? Math.max(17, hy) : hy, Math.min(100 - hy, y));
         const d = Math.hypot((x - sx) * dv.clientWidth / 100, (y - sy) * dv.clientHeight / 100);
         sub.style.transitionDuration = Math.round(Math.max(450, Math.min(1700, d * 2.6))) + 'ms';
         if (Math.abs(x - sx) > 1.5) subIn.classList.toggle('left', x < sx);
@@ -4988,7 +4989,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
           let best = null;
           for (let t = 0; t < 40; t++) {
             const x = z === 'boat' ? 14 + rnd(18) : wide ? 24 + rnd(28) : z === 'sky' ? 12 + rnd(58) : 12 + rnd(66);
-            const y = z === 'sky' ? 5 + rnd(5) : z === 'boat' ? 10 : z === 'jump' ? 26 + rnd(8) : z === 'floor' ? 70 + rnd(8) : 32 + rnd(34);
+            const y = z === 'sky' ? 10 + rnd(3) : z === 'boat' ? 13 : z === 'jump' ? 26 + rnd(8) : z === 'floor' ? 70 + rnd(8) : 32 + rnd(34);
             const d = Math.min(...out.map(([a, b]) => Math.hypot((a - x) * 1.4, b - y)), Math.hypot((50 - x) * 1.4, (17 - y) * 2), 999);
             if (!best || d > best[2]) best = [x, y, d];
             if (d > 30) break;
