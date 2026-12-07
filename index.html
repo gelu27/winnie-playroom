@@ -609,6 +609,23 @@ svg.ic { display: inline-block; vertical-align: middle; width: 1.2em; height: 1.
 .qz .qmain:has(.addrow), .qz .qmain:has(.plates) { flex-direction: column; flex-wrap: nowrap; }
 #play .tray2 { flex-shrink: 0; }
 .qz .qmain { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; gap: clamp(12px, 3vw, 30px); flex-wrap: wrap; }
+/* 塗鴉與上色 */
+.drwwrap { flex: 1; min-height: 0; width: 100%; border-radius: 22px; background: #FBF6EA; box-shadow: var(--sink); overflow: hidden; position: relative; }
+.drwcv { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+.cfill { flex: 1; min-height: 0; width: 100%; display: flex; justify-content: center; align-items: center; }
+.cfill svg { height: 100%; width: auto; max-width: 100%; aspect-ratio: 1/1; background: #F6EFE0; border-radius: 22px; box-shadow: var(--sink); touch-action: manipulation; }
+.cfill .rg { cursor: pointer; }
+.cfill .rg.pop { animation: rgpop .35s ease-out; transform-box: fill-box; transform-origin: center; }
+@keyframes rgpop { 0% { transform: scale(.94); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
+.drwbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; }
+.dsw { width: 56px; height: 56px; border-radius: 50%; border: 3px solid transparent; background: var(--c); box-shadow: var(--lift); cursor: pointer; padding: 0; }
+.dsw.on { outline: 4px solid var(--wood); outline-offset: 2px; }
+.dtool { min-width: 56px; min-height: 56px; border: none; border-radius: 18px; background: var(--panel); box-shadow: var(--lift); font-size: 26px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0 8px; }
+.dtool.on { outline: 3px solid var(--wood); background: color-mix(in srgb, var(--sun) 25%, var(--panel)); }
+.dtool i { display: block; border-radius: 50%; background: #7A6552; }
+.dtool.dok { background: color-mix(in srgb, var(--ok) 45%, var(--panel)); }
+.dsep { width: 8px; }
+@media (max-height: 520px) { .dsw { width: 46px; height: 46px; } .dtool { min-width: 46px; min-height: 46px; font-size: 22px; } .drwbar { gap: 6px; } }
 .seg { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 .seg button { border: none; border-radius: 22px; background: var(--panel); padding: 10px 22px; font-size: 22px; box-shadow: var(--lift); cursor: pointer; min-height: 64px; min-width: 64px; }
 .seg button.on { outline: 3px solid var(--wood); background: color-mix(in srgb, var(--sun) 25%, var(--panel)); }
@@ -2087,6 +2104,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     { id: 'dress', name: '看天氣穿衣服', pic: '🧥', ready: true },
     { id: 'rhythm', name: '唱歌律動', pic: '🥁', ready: true },
     { id: 'taigi', name: '台語小教室', pic: '<span class="txtpic">台</span>', ready: true },
+    { id: 'draw', name: '塗鴉與上色', pic: '🖍️', ready: true },
     { id: 'xmas', name: '聖誕節', pic: '🎄', ready: true },
   ];
   // 選單圖示：水彩柔和風（原創 SVG，取代 emoji；外層 svg 與水彩濾鏡由這裡加）
@@ -2118,6 +2136,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     keys: `<defs><linearGradient id="keys-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9D6E2"/><stop offset="1" stop-color="#93B3C6"/></linearGradient><linearGradient id="keys-k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF8E6"/><stop offset="1" stop-color="#F0E0BE"/></linearGradient></defs> <rect x="9" y="26" width="82" height="52" rx="11" fill="url(#keys-b)" stroke="#8A6F5C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/> <g stroke="#8A6F5C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" fill="url(#keys-k)"> <rect x="16" y="33" width="14" height="14" rx="4"/><rect x="33" y="33" width="14" height="14" rx="4" fill="#F2B8C6"/><rect x="50" y="33" width="14" height="14" rx="4"/><rect x="67" y="33" width="14" height="14" rx="4"/> <rect x="22" y="50" width="14" height="14" rx="4"/><rect x="39" y="50" width="14" height="14" rx="4"/><rect x="56" y="50" width="14" height="14" rx="4" fill="#F3DC8C"/> <rect x="30" y="66" width="40" height="7" rx="3.5"/></g> <text x="40" y="45" font-size="12" font-family="Iansui, 'Noto Sans TC', sans-serif" fill="#6E5A44" text-anchor="middle">A</text><ellipse cx="30" cy="32" rx="18" ry="3" fill="#fff" opacity=".42" transform="rotate(-4 30 32)"/>`,
     safe: `<defs><radialGradient id="safe-s" cx=".4" cy=".35" r=".85"><stop offset="0" stop-color="#D3E4EE"/><stop offset="1" stop-color="#9DBBD0"/></radialGradient></defs> <path d="M50 10 L82 21 C83 52 72 76 50 90 C28 76 17 52 18 21 Z" fill="url(#safe-s)" stroke="#8A6F5C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/> <path d="M50 70 C32 58 33 42 42 39 C47 38 50 42 50 45 C50 42 53 38 58 39 C67 42 68 58 50 70Z" fill="#F2B8C6" stroke="#8A6F5C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/> <ellipse cx="36" cy="28" rx="6" ry="14" fill="#fff" opacity=".42" transform="rotate(25 36 28)"/><ellipse cx="45" cy="45" rx="3" ry="2" fill="#fff" opacity=".5"/>`,
     world: `<defs><radialGradient id="world-g" cx=".4" cy=".35" r=".85"><stop offset="0" stop-color="#CFE4EE"/><stop offset="1" stop-color="#8FB4CC"/></radialGradient></defs> <circle cx="46" cy="56" r="31" fill="url(#world-g)" stroke="#8A6F5C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/> <path d="M28 45 C34 36 44 38 46 44 C44 52 36 52 34 60 C28 58 24 52 28 45Z" fill="#A9CFA4" stroke="#8A6F5C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/> <path d="M54 54 C62 50 70 56 68 64 C66 72 58 76 54 70 C52 64 50 58 54 54Z" fill="#A9CFA4" stroke="#8A6F5C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/> <ellipse cx="34" cy="38" rx="6" ry="12" fill="#fff" opacity=".42" transform="rotate(30 34 38)"/> <path d="M62 30 L90 14 L76 40 L72 32Z" fill="#FFF3DC" stroke="#8A6F5C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/><path d="M72 32 L90 14" fill="none" stroke="#C9A27A" stroke-width="1.4" stroke-linecap="round"/> <path d="M58 40 C48 44 40 40 34 30" fill="none" stroke="#E39A8C" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/>`,
+    draw: `<rect x="14" y="16" width="64" height="68" rx="8" fill="#FBF6EA" stroke="#8A6F5C" stroke-width="2.2"/><path d="M24 62C34 40 42 70 52 48S66 36 68 30" fill="none" stroke="#7E9CC0" stroke-width="6" stroke-linecap="round"/><path d="M24 40C32 28 40 46 50 34" fill="none" stroke="#E3A3B2" stroke-width="6" stroke-linecap="round"/><path d="M64 80L84 36L92 40L72 84Z" fill="#DDBF6A" stroke="#8A6F5C" stroke-width="2.2" stroke-linejoin="round"/><path d="M84 36L88 24L96 28L92 40Z" fill="#C9776B" stroke="#8A6F5C" stroke-width="2.2" stroke-linejoin="round"/>`,
     sandp: `<defs><linearGradient id="sandp-c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3E3BE"/><stop offset="1" stop-color="#E3CD9C"/></linearGradient></defs> <rect x="14" y="14" width="72" height="72" rx="10" fill="url(#sandp-c)" stroke="#8A6F5C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/> <g fill="#D8BE8E" opacity=".8"><circle cx="24" cy="26" r="1.2"/><circle cx="70" cy="22" r="1.2"/><circle cx="76" cy="72" r="1.2"/><circle cx="26" cy="74" r="1.2"/><circle cx="60" cy="80" r="1.2"/><circle cx="20" cy="50" r="1.2"/></g> <path d="M66 34 C54 24 32 30 36 42 C40 54 66 50 64 64 C62 76 38 76 32 66" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="10" stroke-linecap="round"/> <path d="M66 34 C54 24 32 30 36 42 C40 54 66 50 64 64 C62 76 38 76 32 66" fill="none" stroke="#E39A8C" stroke-width="5" stroke-linecap="round"/> <circle cx="66" cy="34" r="3.2" fill="#F3DC8C" stroke="#8A6F5C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5"/>`,
     spindle: `<defs><linearGradient id="spindle-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9B88E"/><stop offset="1" stop-color="#B58F66"/></linearGradient><linearGradient id="spindle-s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E8C8"/><stop offset="1" stop-color="#E0C99C"/></linearGradient></defs> <g stroke="#8A6F5C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"> <rect x="26" y="12" width="9" height="56" rx="4" fill="url(#spindle-s)" transform="rotate(-10 30 50)"/><rect x="38" y="8" width="9" height="60" rx="4" fill="url(#spindle-s)" transform="rotate(-4 42 50)"/><rect x="50" y="14" width="9" height="54" rx="4" fill="url(#spindle-s)" transform="rotate(3 54 50)"/><rect x="62" y="18" width="9" height="50" rx="4" fill="url(#spindle-s)" transform="rotate(9 66 50)"/> <rect x="30" y="12" width="9" height="9" rx="3" fill="#F2B8C6" transform="rotate(-10 34 16)" stroke="none"/><rect x="42" y="8" width="9" height="9" rx="3" fill="#A9C6E0" stroke="none" transform="rotate(-4 46 12)"/><rect x="54" y="14" width="9" height="9" rx="3" fill="#A9CFA4" stroke="none" transform="rotate(3 58 18)"/><rect x="66" y="18" width="9" height="9" rx="3" fill="#F3DC8C" stroke="none" transform="rotate(9 70 22)"/> </g> <path d="M12 56 H88 V84 Q88 88 84 88 H16 Q12 88 12 84Z" fill="url(#spindle-w)" stroke="#8A6F5C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/> <path d="M12 56 H88" stroke="#fff" stroke-opacity=".4" stroke-width="2"/><path d="M38 58 V86 M62 58 V86" stroke="#8A6F5C" stroke-width="1.6" fill="none"/><ellipse cx="30" cy="66" rx="12" ry="3" fill="#fff" opacity=".42" transform="rotate(0 30 66)"/>`,
     grow: `<defs><radialGradient id="grow-m" cx=".4" cy=".35" r=".85"><stop offset="0" stop-color="#C9A27A"/><stop offset="1" stop-color="#A88560"/></radialGradient><radialGradient id="grow-l" cx=".4" cy=".35" r=".85"><stop offset="0" stop-color="#BEDDB4"/><stop offset="1" stop-color="#8FB67E"/></radialGradient></defs> <path d="M8 82 Q50 66 92 82 L92 90 H8Z" fill="url(#grow-m)" stroke="#8A6F5C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/> <ellipse cx="22" cy="78" rx="5.5" ry="3.8" fill="#A88560" stroke="#8A6F5C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/> <path d="M50 78 V64" stroke="#8A6F5C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#86A872" stroke-width="2.6"/><path d="M50 66 C42 66 38 60 38 56 C46 56 50 60 50 66Z" fill="url(#grow-l)" stroke="#8A6F5C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/><path d="M50 62 C58 62 62 56 62 52 C54 52 50 56 50 62Z" fill="url(#grow-l)" stroke="#8A6F5C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/> <path d="M80 78 V38" fill="none" stroke="#86A872" stroke-width="3" stroke-linecap="round"/><path d="M80 62 C70 62 64 56 64 50 C74 50 80 55 80 62Z" fill="url(#grow-l)" stroke="#8A6F5C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/><path d="M80 54 C90 54 94 48 94 44 C84 44 80 48 80 54Z" fill="url(#grow-l)" stroke="#8A6F5C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/> <g transform="translate(80 30)"><g fill="#F2B8C6" stroke="#8A6F5C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"><circle cx="0" cy="-8" r="6"/><circle cx="8" cy="-2" r="6"/><circle cx="5" cy="7" r="6"/><circle cx="-5" cy="7" r="6"/><circle cx="-8" cy="-2" r="6"/></g><circle r="5" fill="#F3DC8C" stroke="#8A6F5C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/></g> <path d="M20 30 Q32 22 40 28" fill="none" stroke="#C9A27A" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/>`,
@@ -2397,7 +2416,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
           armed = true; armedAt = now; b.classList.add('armed'); say(g.name); clearTimeout(armTimer); armTimer = setTimeout(disarm, 4000); return;
         }
         if (now - armedAt < 450 || menuTaps.length > 3) return;
-        disarm(); logStart(g.id); ({ animals: startAnimals, colors: startColors, shapes: startShapes, count: startCount, tidy: startTidy, dots: startDots, learn: startLearn, sound: startSound, size: startSize, shadow: startShadow, sort: startSort, help: startHelp, puzzle: startPuzzle, weather: startWeather, half: startHalf, net: startNet, clock: startClock, abc: startAbc, kana: startKana, zhuyin: startZhuyin, mul: startMul, add: startAdd, princess: startPrincess, fruit: startFruit, keys: startKeys, safe: startSafe, world: startWorld, sandp: startSandp, spindle: startSpindle, grow: startGrow, memory: startMemory, pattern: startPattern, feel: startFeel, maze: startMaze, map: startMap, place: startPlace, bells: startBells, beads: startBeads, sleep: startBed, book: startBook, share: startShare, plant: startPlant, body: startBody, dress: startDress, rhythm: startRhythm, taigi: startTaigi, xmas: startXmas })[g.id]();
+        disarm(); logStart(g.id); ({ animals: startAnimals, colors: startColors, shapes: startShapes, count: startCount, tidy: startTidy, dots: startDots, learn: startLearn, sound: startSound, size: startSize, shadow: startShadow, sort: startSort, help: startHelp, puzzle: startPuzzle, weather: startWeather, half: startHalf, net: startNet, clock: startClock, abc: startAbc, kana: startKana, zhuyin: startZhuyin, mul: startMul, add: startAdd, princess: startPrincess, fruit: startFruit, keys: startKeys, safe: startSafe, world: startWorld, sandp: startSandp, spindle: startSpindle, grow: startGrow, memory: startMemory, pattern: startPattern, feel: startFeel, maze: startMaze, map: startMap, place: startPlace, bells: startBells, beads: startBeads, sleep: startBed, book: startBook, share: startShare, plant: startPlant, body: startBody, dress: startDress, rhythm: startRhythm, taigi: startTaigi, draw: startDraw, xmas: startXmas })[g.id]();
       });
       const disarm = () => { armed = false; b.classList.remove('armed'); clearTimeout(armTimer); };
       b.addEventListener('disarm', disarm);
@@ -5674,6 +5693,89 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     roundActive = true; tray.innerHTML = ''; one();
   } } };
   const startSandp = () => modeGame(SANDP);
+
+  // ---------- 塗鴉與上色：自由畫畫＋幫圖案上色（不計分、不出題；畫好了按 ✔） ----------
+  const DRAW_COLORS = [['紅色', '#C9776B'], ['橘色', '#DE9A5E'], ['黃色', '#DDBF6A'], ['綠色', '#86AA82'], ['藍色', '#7E9CC0'], ['紫色', '#A897BC'], ['粉紅色', '#E3A3B2'], ['咖啡色', '#9A7050'], ['灰色', '#8E8A84']];
+  const DRAW_PAPER = '#FBF6EA', DRAW_INK = '#7A6552';
+  const drawBar = (tray, state, extra) => {
+    tray.innerHTML = `<div class="drwbar">${DRAW_COLORS.map(([n, c], i) => `<button class="dsw${i === state.ci ? ' on' : ''}" data-i="${i}" style="--c:${c}" aria-label="${n}"></button>`).join('')}${extra}</div>`;
+    const sws = [...tray.querySelectorAll('.dsw')];
+    sws.forEach((b, i) => b.addEventListener('click', () => {
+      state.ci = i; state.erase = false; sws.forEach(x => x.classList.toggle('on', x === b));
+      ding(500 + i * 60); say(DRAW_COLORS[i][0]); if (state.onPick) state.onPick();
+    }));
+    return tray;
+  };
+  const DRAW_PICS = [
+    { name: '小魚', r: ['<ellipse cx="45" cy="52" rx="30" ry="20"/>', '<path d="M72 52L94 34V70Z"/>', '<path d="M34 34Q46 20 58 34Z"/>', '<circle cx="20" cy="82" r="7"/>', '<circle cx="34" cy="88" r="5"/>'], f: '<circle cx="28" cy="46" r="3" fill="#4A3628"/>' },
+    { name: '小貓', r: ['<path d="M24 36L26 12L44 28Z"/>', '<path d="M76 36L74 12L56 28Z"/>', '<ellipse cx="50" cy="80" rx="26" ry="16"/>', '<circle cx="50" cy="48" r="26"/>', '<path d="M74 82Q96 80 92 56Q88 70 74 70Z"/>'], f: '<circle cx="40" cy="46" r="3" fill="#4A3628"/><circle cx="60" cy="46" r="3" fill="#4A3628"/><path d="M46 56L54 56L50 61Z" fill="#C98B8B"/>' },
+    { name: '房子', r: ['<rect x="22" y="46" width="56" height="42"/>', '<path d="M14 48L50 14L86 48Z"/>', '<rect x="42" y="62" width="16" height="26"/>', '<rect x="26" y="54" width="12" height="12"/>', '<circle cx="86" cy="16" r="9"/>', '<rect x="64" y="22" width="9" height="16"/>'], f: '' },
+    { name: '花', r: ['<ellipse cx="50" cy="22" rx="11" ry="15"/>', '<ellipse cx="73" cy="38" rx="15" ry="11"/>', '<ellipse cx="64" cy="64" rx="11" ry="15" transform="rotate(30 64 64)"/>', '<ellipse cx="36" cy="64" rx="11" ry="15" transform="rotate(-30 36 64)"/>', '<ellipse cx="27" cy="38" rx="15" ry="11"/>', '<circle cx="50" cy="45" r="11"/>', '<path d="M47 60H53V94H47Z"/>', '<path d="M53 80Q74 70 80 86Q64 94 53 84Z"/>'], f: '' },
+    { name: '蝴蝶', r: ['<path d="M48 48Q30 6 12 22Q6 44 48 52Z"/>', '<path d="M52 48Q70 6 88 22Q94 44 52 52Z"/>', '<path d="M48 54Q16 56 20 82Q34 92 48 62Z"/>', '<path d="M52 54Q84 56 80 82Q66 92 52 62Z"/>', '<ellipse cx="50" cy="52" rx="5" ry="22"/>'], f: '<path d="M48 30Q42 16 36 14M52 30Q58 16 64 14" fill="none" stroke="#7A6552" stroke-width="2"/>' },
+    { name: '小兔子', r: ['<ellipse cx="38" cy="20" rx="8" ry="20"/>', '<ellipse cx="62" cy="20" rx="8" ry="20"/>', '<ellipse cx="50" cy="80" rx="24" ry="16"/>', '<circle cx="50" cy="50" r="24"/>', '<circle cx="80" cy="84" r="9"/>'], f: '<circle cx="42" cy="48" r="3" fill="#4A3628"/><circle cx="58" cy="48" r="3" fill="#4A3628"/><path d="M47 56L53 56L50 60Z" fill="#C98B8B"/>' },
+    { name: '汽車', r: ['<path d="M10 62V50Q10 44 18 44H30L40 28H62L74 44H86Q92 44 92 52V62Z"/>', '<path d="M36 44L43 33H50V44Z"/>', '<path d="M54 44V33H60L68 44Z"/>', '<circle cx="28" cy="68" r="12"/>', '<circle cx="74" cy="68" r="12"/>'], f: '' },
+    { name: '樹', r: ['<rect x="44" y="56" width="12" height="38"/>', '<circle cx="50" cy="34" r="26"/>', '<circle cx="40" cy="30" r="7"/>', '<circle cx="60" cy="40" r="7"/>', '<circle cx="14" cy="14" r="9"/>'], f: '' },
+    { name: '小雞', r: ['<ellipse cx="50" cy="66" rx="30" ry="24"/>', '<circle cx="50" cy="32" r="20"/>', '<path d="M68 30L84 36L68 42Z"/>', '<ellipse cx="38" cy="68" rx="10" ry="14"/>'], f: '<circle cx="44" cy="28" r="3" fill="#4A3628"/><path d="M40 90L36 98M52 90L52 98M64 90L68 98" fill="none" stroke="#7A6552" stroke-width="3" stroke-linecap="round"/>' },
+  ];
+  let drawPic = -1;
+  const DRAW = { modes: [['free', '🖍️ 自由畫畫'], ['fill', '🎨 幫它上色']], run: {
+    free: (stage, tray, again) => {
+      const st = { ci: 4, size: 22, erase: false };
+      stage.innerHTML = `<div class="drwwrap"><canvas class="drwcv" aria-label="畫布"></canvas></div>`;
+      const wrap = stage.querySelector('.drwwrap'), cv = stage.querySelector('canvas'), cx = cv.getContext('2d');
+      const stack = []; let drawn = false;
+      const fit = () => {
+        const r = wrap.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+        cv.width = Math.max(100, Math.round(r.width * d)); cv.height = Math.max(100, Math.round(r.height * d));
+        cx.lineCap = 'round'; cx.lineJoin = 'round';
+      };
+      requestAnimationFrame(fit);
+      const sc = () => cv.width / (cv.getBoundingClientRect().width || 1);
+      const pos = (e) => { const r = cv.getBoundingClientRect(), k = sc(); return [(e.clientX - r.left) * k, (e.clientY - r.top) * k]; };
+      let last = null, down = false;
+      const setup = () => { cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.globalCompositeOperation = st.erase ? 'destination-out' : 'source-over'; cx.strokeStyle = cx.fillStyle = DRAW_COLORS[st.ci][1]; cx.lineWidth = (st.erase ? st.size * 1.8 : st.size) * sc(); };
+      cv.addEventListener('pointerdown', (e) => {
+        e.preventDefault(); if (down) return; down = true; try { cv.setPointerCapture(e.pointerId); } catch {}
+        if (stack.length >= 12) stack.shift(); stack.push(cx.getImageData(0, 0, cv.width, cv.height));
+        setup(); last = pos(e); cx.beginPath(); cx.arc(last[0], last[1], cx.lineWidth / 2, 0, 7); cx.fill(); drawn = true;
+      });
+      cv.addEventListener('pointermove', (e) => {
+        if (!down) return; e.preventDefault();
+        const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+        for (const ev of (evs.length ? evs : [e])) { const p = pos(ev); cx.beginPath(); cx.moveTo(last[0], last[1]); cx.lineTo(p[0], p[1]); cx.stroke(); last = p; }
+      });
+      const up = () => { down = false; last = null; };
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => cv.addEventListener(t, up));
+      drawBar(tray, st, `<span class="dsep"></span>${[10, 22, 40].map(s => `<button class="dtool dsz${s === st.size ? ' on' : ''}" data-s="${s}" aria-label="筆的粗細"><i style="width:${Math.round(s * .6 + 8)}px;height:${Math.round(s * .6 + 8)}px"></i></button>`).join('')}<button class="dtool" id="dErase" aria-label="橡皮擦">🧽</button><button class="dtool" id="dUndo" aria-label="上一步">↩️</button><button class="dtool" id="dClear" aria-label="全部擦掉">🗑️</button><button class="dtool dok" id="dDone" aria-label="畫好了">✔</button>`);
+      tray.querySelectorAll('.dsz').forEach(b => b.addEventListener('click', () => { st.size = +b.dataset.s; tray.querySelectorAll('.dsz').forEach(x => x.classList.toggle('on', x === b)); ding(600); }));
+      const er = tray.querySelector('#dErase');
+      er.addEventListener('click', () => { st.erase = !st.erase; er.classList.toggle('on', st.erase); tray.querySelectorAll('.dsw').forEach(x => x.classList.toggle('on', !st.erase && +x.dataset.i === st.ci)); ding(420); });
+      st.onPick = () => { er.classList.remove('on'); };
+      tray.querySelector('#dUndo').addEventListener('click', () => { const s = stack.pop(); if (s) { cx.globalCompositeOperation = 'source-over'; cx.putImageData(s, 0, 0); ding(520); } });
+      let armed = 0; const clr = tray.querySelector('#dClear');
+      clr.addEventListener('click', () => {
+        if (!armed) { armed = 1; clr.classList.add('on'); ding(400); setTimeout(() => { armed = 0; clr.classList.remove('on'); }, 2500); return; }
+        armed = 0; clr.classList.remove('on'); stack.push(cx.getImageData(0, 0, cv.width, cv.height)); cx.globalCompositeOperation = 'source-over'; cx.clearRect(0, 0, cv.width, cv.height); ding(380);
+      });
+      tray.querySelector('#dDone').addEventListener('click', () => { if (drawn) say('好漂亮'); tray.innerHTML = ''; later(() => finishFree(again), 900); });
+      roundActive = true;
+    },
+    fill: (stage, tray, again) => {
+      const p = DRAW_PICS[drawPic = (drawPic + 1) % DRAW_PICS.length], st = { ci: 0 };
+      stage.innerHTML = `<div class="cfill"><svg viewBox="0 0 100 100" role="img" aria-label="${p.name}">${p.r.map((s, i) => s.replace(/^<(\w+)/, `<$1 class="rg" data-i="${i}" fill="${DRAW_PAPER}" stroke="${DRAW_INK}" stroke-width="2.4" stroke-linejoin="round"`)).join('')}${p.f}</svg></div>`;
+      const rgs = [...stage.querySelectorAll('.rg')], left = new Set(rgs);
+      drawBar(tray, st, `<span class="dsep"></span><button class="dtool" id="dSwap" aria-label="換一張圖">🔄</button>`);
+      tray.querySelector('#dSwap').addEventListener('click', () => { ding(520); again(); });
+      rgs.forEach(r => r.addEventListener('click', () => {
+        r.setAttribute('fill', DRAW_COLORS[st.ci][1]); r.classList.remove('pop'); void r.getBoundingClientRect(); r.classList.add('pop'); ding(560 + st.ci * 40);
+        left.delete(r);
+        if (!left.size) { say(['好漂亮', p.name]); tray.innerHTML = ''; later(() => finishFree(again), 1800); }
+      }));
+      roundActive = true;
+    },
+  } };
+  const startDraw = () => modeGame(DRAW);
+
 
   // ---------- B. 紡錘棒箱（0–9：每一格放進一樣多的棒子；零就是沒有） ----------
   const SPINDLE = '<svg viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 2c5 14 6 30 6 48s-1 34-6 48c-5-14-6-30-6-48s1-34 6-48z" fill="#D6B27E" stroke="#9A7650" stroke-width="1.5"/><path d="M8 20q-1 30 0 60" stroke="#F0DDB8" stroke-width="1.5" fill="none"/></svg>';
@@ -9058,7 +9160,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     $('lClear').addEventListener('click', () => { for (const k of Object.keys(gameLog)) delete gameLog[k]; for (const k of Object.keys(dayLog)) delete dayLog[k]; save('wt_log', gameLog); save('wt_days', dayLog); showLog(); });
   };
   // 難度設定：每款遊戲「自動」或固定 1–5 級；自動時可以設定最高到第幾級
-  const NO_LV = ['learn', 'princess', 'safe', 'help', 'sleep', 'book', 'plant', 'xmas', 'xsnow'];
+  const NO_LV = ['learn', 'princess', 'safe', 'help', 'sleep', 'book', 'plant', 'draw', 'xmas', 'xsnow'];
   const showLv = () => {
     const rows = GAMES.concat(XMG).filter(g => !NO_LV.includes(g.id)).map(g => {
       const fix = settings.lvFix[g.id] || 0, cur = lvOf(g.id), mx = settings.lvMax[g.id] || LV_TOP;
@@ -9077,7 +9179,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   // 家長選單：依蒙特梭利教室的區域分組（沒分到的放「其他」）
   const TILE_GROUPS = [
     ['🧹', '日常生活', 'tidy help dress plant body safe'],
-    ['🎨', '感官與思考', 'colors shapes size shadow sound sort half net puzzle memory pattern place maze bells'],
+    ['🎨', '感官與思考', 'draw colors shapes size shadow sound sort half net puzzle memory pattern place maze bells'],
     ['🔢', '數學', 'count dots add mul beads spindle clock'],
     ['🔤', '語文', 'learn abc kana zhuyin sandp keys taigi book'],
     ['🌏', '自然與世界', 'animals weather world map grow'],
