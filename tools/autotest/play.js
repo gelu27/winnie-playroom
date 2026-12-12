@@ -44,8 +44,8 @@ const INIT = () => {
 // 聖誕節小遊戲：先進「聖誕節」再點裡面的圖示（網址加 ?xmas=1 讓其他月份也出現）
 const XM = ['xtree', 'xgift', 'xdeer', 'xcookie', 'xsock', 'xsnow', 'xbell', 'xword'];
 const XM_NAMES = ['裝飾聖誕樹', '送禮物', '麋鹿排排站', '薑餅人烘焙', '聖誕襪找一找', '雪花對稱畫', '聖誕鈴鐺音樂', '聖誕單字卡'];
-const GAMES = ['animals', 'colors', 'shapes', 'count', 'tidy', 'dots', 'learn', 'sound', 'size', 'shadow', 'sort', 'help', 'puzzle', 'weather', 'half', 'net', 'clock', 'abc', 'kana', 'zhuyin', 'mul', 'add', 'princess', 'fruit', 'keys', 'safe'];
-const NAMES = ['動物回家', '顏色排排站', '形狀嵌板', '數一數', '整理房間', '數字連連看', '認識東西', '聲音配對', '大小排排站', '影子配對', '一樣的放一起', '生活小幫手', '拼圖', '四季與天氣', '猜猜另一半', '摺摺看立體', '認識時鐘', '英文字母', '日文五十音', '注音符號', '九九乘法', '看圖加法', '兔兔公主', '切水果', '打字練習', '身體小祕密'];
+const GAMES = ['animals', 'colors', 'shapes', 'count', 'tidy', 'dots', 'learn', 'sound', 'size', 'shadow', 'sort', 'help', 'puzzle', 'weather', 'half', 'net', 'clock', 'abc', 'kana', 'zhuyin', 'mul', 'add', 'princess', 'fruit', 'keys', 'safe', 'draw'];
+const NAMES = ['動物回家', '顏色排排站', '形狀嵌板', '數一數', '整理房間', '數字連連看', '認識東西', '聲音配對', '大小排排站', '影子配對', '一樣的放一起', '生活小幫手', '拼圖', '四季與天氣', '猜猜另一半', '摺摺看立體', '認識時鐘', '英文字母', '日文五十音', '注音符號', '九九乘法', '看圖加法', '兔兔公主', '切水果', '打字練習', '身體小祕密', '塗鴉與上色'];
 
 // 在頁面裡找出目前畫面上可以操作的東西
 const SCAN = () => {
