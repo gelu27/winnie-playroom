@@ -2198,7 +2198,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   for (const k in ICONS) ICONS[k] = hoistDefs(ICONS[k]);
   const icoSvg = (id) => `<svg class="wcico" viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#wcInk)">${ICONS[id]}</g></svg>`;
   // 選單圖示：擬真柔和插畫（img/menu/<遊戲id>.webp）；圖片載不到時退回水彩 SVG
-  const MENU_PHOTO = 'abc add animals beads bells body book clock colors count dots dress feel fruit grow half help kana keys learn map maze memory mul net pattern place plant princess puzzle rhythm safe sandp shadow shapes share size sleep sort sound spindle taigi tidy weather world xmas zhuyin'.split(' ');
+  const MENU_PHOTO = ''.split(' ');
   GAMES.forEach(g => {
     if (MENU_PHOTO.includes(g.id)) g.pic = `<img class="wcico" src="img/menu/${g.id}.webp" alt="" draggable="false" decoding="async" data-ico="${g.id}">`;
     else if (ICONS[g.id]) g.pic = icoSvg(g.id);
