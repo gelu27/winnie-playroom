@@ -143,8 +143,10 @@ h1 { font-size: clamp(28px, 5vw, 44px); margin: 0; font-weight: 400; letter-spac
   font-size: 30px; cursor: pointer; box-shadow: var(--lift);
 }
 .home { position: relative; touch-action: none; }
-.home::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 4px solid var(--wood); opacity: 0; transform: scale(.7); pointer-events: none; }
-.home.holding::after { opacity: 1; transform: scale(1); transition: transform .8s linear, opacity .2s; }
+.hring { position: absolute; inset: -5px; width: calc(100% + 10px); height: calc(100% + 10px); transform: rotate(-90deg); pointer-events: none; overflow: visible; }
+.hring circle { fill: none; stroke: var(--wood); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 101; stroke-dashoffset: 101; opacity: 0; }
+/* 按住房子：外圈像時鐘一樣慢慢填滿，滿了就回選單（0.8 秒）；放開就退回 */
+.holding > .hring circle { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .8s linear, opacity .15s; }
 .home.nudge { animation: hop .5s ease; }
 .skybox { width: 96px; height: 56px; border-radius: 16px; background: linear-gradient(var(--sky), color-mix(in srgb, var(--sky) 60%, var(--bg))); position: relative; overflow: hidden; box-shadow: var(--lift); }
 .skybox .s { position: absolute; left: 34px; width: 28px; height: 28px; border-radius: 50%; background: var(--sun); transition: top 1s linear, background 2s; }
@@ -2470,6 +2472,10 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   const tilesBox = $('menuTiles');
   const TINTS = ['#C9DCE6', '#EED6C4', '#DCD3C2', '#F0D8D4', '#E2D6EA', '#D6E4CE', '#E8E0C8', '#D4E2E2'];
   let menuTaps = [];
+  // 點一下唸名稱、再點一下進入：第二下至少隔 TAP_GAP（太快當成同一下），ARM_MS 內有效
+  // 2026-12-14 盤點：原本 450 毫秒／4 秒，4 歲連點常被吃掉又沒有反應 → 放寬並加回饋
+  const TAP_GAP = 300, ARM_MS = 6000;
+  const tapHop = (b) => { const p = b.querySelector('.pic'); if (!p) return; p.style.animation = 'none'; void p.offsetWidth; p.style.animation = ''; };
   const renderMenu = () => {
     tilesBox.innerHTML = '';
     // 12 月：「聖誕節」自動放在第一格（家長設定可以關掉）
@@ -2488,9 +2494,10 @@ body:has(#bed:not([hidden])) { background: #12161F; }
         // 點一下唸名稱，隔一下再點才進入
         if (!armed) {
           for (const t of tilesBox.querySelectorAll('.armed')) t.dispatchEvent(new Event('disarm'));
-          armed = true; armedAt = now; b.classList.add('armed'); say(g.name); clearTimeout(armTimer); armTimer = setTimeout(disarm, 4000); return;
+          armed = true; armedAt = now; b.classList.add('armed'); say(g.name); clearTimeout(armTimer); armTimer = setTimeout(disarm, ARM_MS); return;
         }
-        if (now - armedAt < 450 || menuTaps.length > 3) return;
+        // 第二下太快（小手連點）：不進入，但格子跳一下讓孩子知道有按到，等待時間重新算
+        if (now - armedAt < TAP_GAP || menuTaps.length > 3) { tapHop(b); clearTimeout(armTimer); armTimer = setTimeout(disarm, ARM_MS); return; }
         disarm(); logStart(g.id); ({ animals: startAnimals, colors: startColors, shapes: startShapes, count: startCount, tidy: startTidy, dots: startDots, learn: startLearn, sound: startSound, size: startSize, shadow: startShadow, sort: startSort, help: startHelp, puzzle: startPuzzle, weather: startWeather, half: startHalf, net: startNet, clock: startClock, abc: startAbc, kana: startKana, zhuyin: startZhuyin, mul: startMul, add: startAdd, princess: startPrincess, fruit: startFruit, keys: startKeys, safe: startSafe, world: startWorld, sandp: startSandp, spindle: startSpindle, grow: startGrow, memory: startMemory, pattern: startPattern, feel: startFeel, maze: startMaze, map: startMap, place: startPlace, bells: startBells, beads: startBeads, sleep: startBed, book: startBook, share: startShare, plant: startPlant, body: startBody, dress: startDress, rhythm: startRhythm, taigi: startTaigi, draw: startDraw, xmas: startXmas, dino: startDino })[g.id]();
       });
       const disarm = () => { armed = false; b.classList.remove('armed'); clearTimeout(armTimer); };
@@ -2503,6 +2510,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   let holdHintAt = 0;
   const holdHome = (el, fn) => {
     let t = null, fired = false;
+    if (!el.querySelector('.hring')) el.insertAdjacentHTML('beforeend', '<svg class="hring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16"/></svg>');
     const cancel = () => { clearTimeout(t); t = null; el.classList.remove('holding'); };
     el.addEventListener('pointerdown', (e) => { e.preventDefault(); fired = false; el.classList.add('holding'); clearTimeout(t); t = setTimeout(() => { fired = true; cancel(); fn(); }, 800); });
     el.addEventListener('pointerup', () => {
@@ -8690,8 +8698,8 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     board.querySelectorAll('.xmtile').forEach(b => b.addEventListener('click', () => {
       const g = XMG.find(x => x.id === b.dataset.g), now = performance.now();
       taps = taps.filter(t => now - t < 1500); taps.push(now);
-      if (armed !== b) { board.querySelectorAll('.armed').forEach(x => x.classList.remove('armed')); armed = b; armedAt = now; b.classList.add('armed'); say(g.name); return; }
-      if (now - armedAt < 450 || taps.length > 3) return;
+      if (armed !== b || now - armedAt > ARM_MS) { board.querySelectorAll('.armed').forEach(x => x.classList.remove('armed')); armed = b; armedAt = now; b.classList.add('armed'); say(g.name); return; }
+      if (now - armedAt < TAP_GAP || taps.length > 3) { tapHop(b); return; }
       b.classList.remove('armed'); armed = null; logStart(g.id); XM_START[g.id]();
     }));
     say('聖誕節快到了，想玩什麼呢？');
