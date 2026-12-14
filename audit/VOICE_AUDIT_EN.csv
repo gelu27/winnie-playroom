@@ -1,0 +1,858 @@
+﻿英文詞,K 檔名,K 單檔存在,K 在聲音包,K 有效語音(秒),K 平均音量(dB),真人R,R 檔名,R 有效語音(秒),R 平均音量(dB),覆蓋狀態,問題描述,優先級,驗證方式
+Airplane,en001.mp3,是,是,0.708,-18.5,有,en001.mp3,0.814,-21.4,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Alarm clock,en002.mp3,是,是,0.876,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Alpaca,en003.mp3,是,是,0.732,-18.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Ambulance,en004.mp3,是,是,0.804,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Ant,en005.mp3,是,是,0.54,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Apple,en006.mp3,是,是,0.564,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Appliances,en007.mp3,是,是,0.9,-18.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Autumn,en008.mp3,是,是,0.54,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Avocado,en009.mp3,是,是,0.78,-18.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Backpack,en010.mp3,是,是,0.78,-18.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Ball,en011.mp3,是,是,0.516,-18.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Banana,en012.mp3,是,是,0.636,-19.0,有,en012.mp3,0.744,-19.3,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Basket,en013.mp3,是,是,0.708,-18.7,有,en013.mp3,0.932,-22.4,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Bat,en014.mp3,是,是,0.54,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Bathtub,en015.mp3,是,是,0.708,-18.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Battery,en016.mp3,是,是,0.612,-18.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Beach,en017.mp3,是,是,0.564,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Bear,en018.mp3,是,是,0.492,-18.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Beaver,en019.mp3,是,是,0.588,-19.1,有,en019.mp3,0.893,-21.4,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Bed,en020.mp3,是,是,0.54,-18.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Bee,en021.mp3,是,是,0.468,-18.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Beetle,en022.mp3,是,是,0.612,-18.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Bell pepper,en023.mp3,是,是,0.78,-18.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Bicycle,en024.mp3,是,是,0.684,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Blocks,en025.mp3,是,是,0.66,-19.2,有,en025.mp3,1.519,-25.3,真人＋K,真人 R 與 K 平均音量差 6.1 dB，切換時音量會跳,P2,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Blue,en026.mp3,是,是,0.54,-18.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Blueberry,en027.mp3,是,是,0.684,-19.5,有,en027.mp3,1.284,-20.3,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Book,en028.mp3,是,是,0.492,-18.9,有,en028.mp3,0.69,-21.3,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Bookshelf,en029.mp3,是,是,0.756,-18.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Bowl,en030.mp3,是,是,0.54,-18.8,有,en030.mp3,0.622,-20.5,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Broccoli,en031.mp3,是,是,0.684,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Broom,en032.mp3,是,是,0.588,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Brown,en033.mp3,是,是,0.588,-19.4,有,en033.mp3,0.753,-22.3,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Bucket,en034.mp3,是,是,0.636,-18.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Bus,en035.mp3,是,是,0.564,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Butterfly,en036.mp3,是,是,0.78,-18.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Cable car,en037.mp3,是,是,0.781,-18.9,有,en037.mp3,1.009,-19.6,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Camel,en038.mp3,是,是,0.541,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Camera,en039.mp3,是,是,0.588,-19.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Canoe,en040.mp3,是,是,0.54,-19.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Capybara,en041.mp3,是,是,0.708,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Car,en042.mp3,是,是,0.492,-18.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Carrot,en043.mp3,是,是,0.612,-19.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Caterpillar,en044.mp3,是,是,0.78,-19.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Chair,en045.mp3,是,是,0.516,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Cherry,en046.mp3,是,是,0.564,-19.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Chick,en047.mp3,是,是,0.516,-19.3,有,en047.mp3,0.696,-21.2,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Chopsticks,en048.mp3,是,是,0.852,-18.8,有,en048.mp3,1.078,-23.2,真人＋K,真人 R 與 K 平均音量差 4.4 dB，切換時音量會跳,P2,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Circle,en049.mp3,是,是,0.636,-19.7,有,en049.mp3,0.847,-20.1,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Closet,en050.mp3,是,是,0.684,-20.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Clothes,en051.mp3,是,是,0.66,-19.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Coat,en052.mp3,是,是,0.54,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Coconut,en053.mp3,是,是,0.708,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Cold,en054.mp3,是,是,0.588,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Computer,en055.mp3,是,是,0.732,-18.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Computer mouse,en056.mp3,是,是,1.044,-18.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Coral,en057.mp3,是,是,0.564,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Corn,en058.mp3,是,是,0.564,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Cow,en059.mp3,是,是,0.468,-18.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Crab,en060.mp3,是,是,0.564,-19.3,有,en060.mp3,0.934,-22.2,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Crayon,en061.mp3,是,是,0.612,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Cucumber,en062.mp3,是,是,0.684,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Cup,en063.mp3,是,是,0.492,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Daily items,en064.mp3,是,是,0.948,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Deer,en065.mp3,是,是,0.492,-18.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Dinosaur,en066.mp3,是,是,0.732,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Dolphin,en067.mp3,是,是,0.684,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Door,en068.mp3,是,是,0.516,-18.9,有,en068.mp3,0.636,-20.6,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Dove,en069.mp3,是,是,0.564,-19.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Dress,en070.mp3,是,是,0.612,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Dry your hands,en071.mp3,是,是,0.972,-18.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Duckling,en072.mp3,是,是,0.636,-19.0,有,en072.mp3,0.921,-21.0,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Eagle,en073.mp3,是,是,0.564,-18.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Eggplant,en074.mp3,是,是,0.732,-18.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Eight,en075.mp3,是,是,0.516,-18.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Elephant,en076.mp3,是,是,0.684,-18.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Eleven,en077.mp3,是,是,0.588,-21.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Fallen leaves,en078.mp3,是,是,0.9,-20.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Fire truck,en079.mp3,是,是,0.828,-19.1,有,en079.mp3,0.931,-22.3,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Fish,en080.mp3,是,是,0.588,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Five,en081.mp3,是,是,0.588,-19.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Flamingo,en082.mp3,是,是,0.684,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Flashlight,en083.mp3,是,是,0.756,-19.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Flip-flops,en084.mp3,是,是,0.828,-19.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Flower,en085.mp3,是,是,0.588,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Flowers,en086.mp3,是,是,0.684,-19.8,有,en086.mp3,1.005,-23.6,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Fork and knife,en087.mp3,是,是,0.924,-18.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Four,en088.mp3,是,是,0.516,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Fox,en089.mp3,是,是,0.636,-19.4,有,en089.mp3,0.923,-22.4,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Frog,en090.mp3,是,是,0.612,-19.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Fruit,en091.mp3,是,是,0.588,-19.7,有,en091.mp3,0.817,-20.7,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Full moon,en092.mp3,是,是,0.732,-19.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Game controller,en093.mp3,是,是,0.996,-18.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Garlic,en094.mp3,是,是,0.66,-19.6,有,en094.mp3,0.862,-20.1,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Giraffe,en095.mp3,是,是,0.636,-19.2,有,en095.mp3,1.296,-21.9,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Glasses,en096.mp3,是,是,0.78,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Gloves,en097.mp3,是,是,0.66,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Goat,en098.mp3,是,是,0.564,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Gorilla,en099.mp3,是,是,0.588,-19.4,有,en099.mp3,1.024,-21.1,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Grapes,en100.mp3,是,是,0.66,-19.9,有,en100.mp3,0.852,-24.3,真人＋K,真人 R 與 K 平均音量差 4.4 dB，切換時音量會跳,P2,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Green,en101.mp3,是,是,0.588,-19.3,有,en101.mp3,0.925,-20.1,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Green apple,en102.mp3,是,是,0.78,-19.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Guitar,en103.mp3,是,是,0.612,-19.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Hamster,en104.mp3,是,是,0.732,-19.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Headphones,en105.mp3,是,是,0.852,-18.9,有,en105.mp3,0.911,-21.3,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Heart,en106.mp3,是,是,0.54,-19.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Hedgehog,en107.mp3,是,是,0.636,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Helicopter,en108.mp3,是,是,0.9,-18.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+High-speed train,en109.mp3,是,是,1.02,-20.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Hippo,en110.mp3,是,是,0.588,-19.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Horse,en111.mp3,是,是,0.612,-19.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Hot pot,en112.mp3,是,是,0.804,-18.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Ice cream,en113.mp3,是,是,0.756,-20.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Jellyfish,en114.mp3,是,是,0.756,-18.7,有,en114.mp3,1.026,-21.3,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Kangaroo,en115.mp3,是,是,0.66,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Key,en116.mp3,是,是,0.468,-18.3,有,en116.mp3,0.756,-19.7,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Keyboard,en117.mp3,是,是,0.636,-19.3,有,en117.mp3,1.368,-21.1,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Kick scooter,en118.mp3,是,是,0.756,-18.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Kitten,en119.mp3,是,是,0.612,-19.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Kiwi,en120.mp3,是,是,0.564,-19.1,有,en120.mp3,0.981,-19.8,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Koala,en121.mp3,是,是,0.588,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Ladybug,en122.mp3,是,是,0.732,-18.9,有,en122.mp3,1.194,-20.5,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Lamb,en123.mp3,是,是,0.564,-19.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Land,en124.mp3,是,是,0.588,-19.3,有,en124.mp3,0.914,-21.4,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Land animals,en125.mp3,是,是,1.02,-18.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Laundry basket,en126.mp3,是,是,1.116,-18.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Leaf,en127.mp3,是,是,0.564,-19.0,有,en127.mp3,0.783,-20.5,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Lemon,en128.mp3,是,是,0.588,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Leopard,en129.mp3,是,是,0.66,-19.1,有,en129.mp3,0.786,-21.7,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Light bulb,en130.mp3,是,是,0.804,-19.0,有,en130.mp3,0.91,-23.1,真人＋K,真人 R 與 K 平均音量差 4.1 dB，切換時音量會跳,P2,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Lion,en131.mp3,是,是,0.588,-19.4,有,en131.mp3,0.828,-23.2,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Lizard,en132.mp3,是,是,0.636,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Lobster,en133.mp3,是,是,0.732,-19.0,有,en133.mp3,0.906,-20.6,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Lotion,en134.mp3,是,是,0.684,-19.6,有,en134.mp3,0.841,-20.5,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Mammoth,en135.mp3,是,是,0.612,-18.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Mango,en136.mp3,是,是,0.636,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Melon,en137.mp3,是,是,0.588,-19.3,有,en137.mp3,0.816,-22.3,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Microphone,en138.mp3,是,是,0.828,-18.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Mirror,en139.mp3,是,是,0.564,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Monkey,en140.mp3,是,是,0.66,-19.3,有,en140.mp3,0.76,-20.9,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Mooncake,en141.mp3,是,是,0.708,-18.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Motorcycle,en142.mp3,是,是,0.852,-18.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Mouse,en143.mp3,是,是,0.612,-18.6,有,en143.mp3,0.934,-24.3,真人＋K,真人 R 與 K 平均音量差 5.7 dB，切換時音量會跳,P2,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Nine,en144.mp3,是,是,0.516,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Octopus,en145.mp3,是,是,0.78,-18.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+One,en146.mp3,是,是,0.492,-18.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Onion,en147.mp3,是,是,0.564,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Orange,en148.mp3,是,是,0.612,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Otter,en149.mp3,是,是,0.564,-19.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Oval,en150.mp3,是,是,0.54,-18.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Owl,en151.mp3,是,是,0.492,-18.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Panda,en152.mp3,是,是,0.564,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Pants,en153.mp3,是,是,0.588,-19.7,有,en153.mp3,1.022,-23.5,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Parrot,en154.mp3,是,是,0.612,-19.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Peach,en155.mp3,是,是,0.588,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Peacock,en156.mp3,是,是,0.684,-19.2,有,en156.mp3,1.296,-21.2,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Pear,en157.mp3,是,是,0.516,-19.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Pencil,en158.mp3,是,是,0.612,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Phone,en159.mp3,是,是,0.54,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Picture book,en160.mp3,是,是,0.804,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Piglet,en161.mp3,是,是,0.612,-19.2,有,en161.mp3,0.768,-20.3,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Pineapple,en162.mp3,是,是,0.684,-19.8,有,en162.mp3,0.862,-19.1,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Pink tower,en163.mp3,是,是,0.828,-18.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Plate,en164.mp3,是,是,0.588,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Plug,en165.mp3,是,是,0.588,-19.3,有,en165.mp3,0.828,-22.2,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Police car,en166.mp3,是,是,0.756,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Potato,en167.mp3,是,是,0.66,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Printer,en168.mp3,是,是,0.612,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Pufferfish,en169.mp3,是,是,0.78,-19.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Puppy,en170.mp3,是,是,0.588,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Purple,en171.mp3,是,是,0.612,-19.1,有,en171.mp3,1.08,-23.5,真人＋K,真人 R 與 K 平均音量差 4.4 dB，切換時音量會跳,P2,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Rabbit,en172.mp3,是,是,0.636,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Raccoon,en173.mp3,是,是,0.684,-18.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Race car,en174.mp3,是,是,0.78,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Radio,en175.mp3,是,是,0.612,-18.8,有,en175.mp3,1.248,-21.0,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Rain boots,en176.mp3,是,是,0.876,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Rainy,en177.mp3,是,是,0.54,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Rectangle,en178.mp3,是,是,0.828,-18.8,有,en178.mp3,1.066,-23.6,真人＋K,真人 R 與 K 平均音量差 4.8 dB，切換時音量會跳,P2,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Red,en179.mp3,是,是,0.54,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Rhino,en180.mp3,是,是,0.612,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Rinse,en181.mp3,是,是,0.612,-19.4,有,en181.mp3,0.873,-20.1,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Rocket,en182.mp3,是,是,0.708,-18.4,有,en182.mp3,0.813,-24.1,真人＋K,真人 R 與 K 平均音量差 5.7 dB，切換時音量會跳,P2,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Rooster,en183.mp3,是,是,0.684,-19.2,有,en183.mp3,0.869,-19.4,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Rub your hands,en184.mp3,是,是,0.972,-18.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Ruler,en185.mp3,是,是,0.588,-19.0,有,en185.mp3,0.983,-21.0,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Sailboat,en186.mp3,是,是,0.732,-19.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Scarf,en187.mp3,是,是,0.636,-19.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Scissors,en188.mp3,是,是,0.684,-19.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Scooter,en189.mp3,是,是,0.612,-19.0,有,en189.mp3,0.862,-20.7,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Sea turtle,en190.mp3,是,是,0.756,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Seal,en191.mp3,是,是,0.54,-19.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Seashell,en192.mp3,是,是,0.636,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Seven,en193.mp3,是,是,0.564,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Shark,en194.mp3,是,是,0.588,-19.9,有,en194.mp3,0.79,-21.9,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Ship,en195.mp3,是,是,0.54,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Shoe rack,en196.mp3,是,是,0.732,-19.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Shorts,en197.mp3,是,是,0.636,-19.7,有,en197.mp3,1.056,-18.9,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Shrimp,en198.mp3,是,是,0.612,-19.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Six,en199.mp3,是,是,0.588,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Sky,en200.mp3,是,是,0.564,-19.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Sky animals,en201.mp3,是,是,0.948,-19.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Sloth,en202.mp3,是,是,0.588,-19.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Snail,en203.mp3,是,是,0.612,-19.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Snake,en204.mp3,是,是,0.612,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Sneakers,en205.mp3,是,是,0.78,-19.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Snowflake,en206.mp3,是,是,0.756,-19.6,有,en206.mp3,1.584,-21.3,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Soap,en207.mp3,是,是,0.564,-19.6,有,en207.mp3,0.792,-20.7,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Socks,en208.mp3,是,是,0.636,-19.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Speaker,en209.mp3,是,是,0.708,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Speedboat,en210.mp3,是,是,0.756,-19.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Sponge,en211.mp3,是,是,0.636,-19.7,有,en211.mp3,1.033,-23.2,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Spoon,en212.mp3,是,是,0.636,-19.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Spring,en213.mp3,是,是,0.636,-19.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Square,en214.mp3,是,是,0.612,-19.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Squid,en215.mp3,是,是,0.588,-19.7,有,en215.mp3,0.891,-19.7,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Squirrel,en216.mp3,是,是,0.612,-19.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Star,en217.mp3,是,是,0.588,-19.6,有,en217.mp3,0.883,-25.1,真人＋K,真人 R 與 K 平均音量差 5.5 dB，切換時音量會跳,P2,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Steam train,en218.mp3,是,是,0.876,-19.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Storybook,en219.mp3,是,是,0.732,-19.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Strawberry,en220.mp3,是,是,0.732,-19.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Subway,en221.mp3,是,是,0.636,-19.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Summer,en222.mp3,是,是,0.564,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Sun hat,en223.mp3,是,是,0.732,-19.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Sunglasses,en224.mp3,是,是,0.924,-19.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Sunny,en225.mp3,是,是,0.54,-19.5,有,en225.mp3,0.982,-21.3,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Sweater,en226.mp3,是,是,0.588,-19.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Swimsuit,en227.mp3,是,是,0.732,-19.7,有,en227.mp3,0.816,-20.4,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+TV,en228.mp3,是,是,0.66,-19.4,有,en228.mp3,0.853,-19.0,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Tableware,en229.mp3,是,是,0.708,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Taxi,en230.mp3,是,是,0.684,-19.7,有,en230.mp3,0.805,-25.7,真人＋K,真人 R 與 K 平均音量差 6.0 dB，切換時音量會跳,P2,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Teapot,en231.mp3,是,是,0.66,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Teddy bear,en232.mp3,是,是,0.708,-18.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Telephone,en233.mp3,是,是,0.757,-18.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Ten,en234.mp3,是,是,0.516,-19.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Three,en235.mp3,是,是,0.516,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Tiger,en236.mp3,是,是,0.588,-19.4,有,en236.mp3,1.176,-23.0,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Toilet,en237.mp3,是,是,0.588,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Toilet paper,en238.mp3,是,是,0.902,-18.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Tomato,en239.mp3,是,是,0.661,-19.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Toothbrush,en240.mp3,是,是,0.732,-18.9,有,en240.mp3,1.208,-21.9,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Tortoise,en241.mp3,是,是,0.612,-19.2,有,en241.mp3,1.127,-22.7,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Towel,en242.mp3,是,是,0.516,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Toy box,en243.mp3,是,是,0.756,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Toy car,en244.mp3,是,是,0.637,-18.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Tractor,en245.mp3,是,是,0.684,-19.4,有,en245.mp3,0.801,-25.0,真人＋K,真人 R 與 K 平均音量差 5.6 dB，切換時音量會跳,P2,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Train,en246.mp3,是,是,0.588,-19.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Triangle,en247.mp3,是,是,0.708,-19.4,有,en247.mp3,0.926,-22.2,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Tropical fish,en248.mp3,是,是,0.996,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Truck,en249.mp3,是,是,0.564,-19.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Turkey,en250.mp3,是,是,0.66,-19.5,有,en250.mp3,1.063,-23.2,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Turn on the tap,en251.mp3,是,是,0.901,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Twelve,en252.mp3,是,是,0.612,-19.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Two,en253.mp3,是,是,0.468,-18.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Umbrella,en254.mp3,是,是,0.66,-19.0,有,en254.mp3,0.899,-18.7,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Van,en255.mp3,是,是,0.54,-19.1,有,en255.mp3,0.793,-22.4,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Vegetables,en256.mp3,是,是,0.804,-18.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Vehicles,en257.mp3,是,是,0.756,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Video camera,en258.mp3,是,是,0.9,-18.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Watch,en259.mp3,是,是,0.588,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Water,en260.mp3,是,是,0.564,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Water animals,en261.mp3,是,是,1.044,-18.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Watermelon,en262.mp3,是,是,0.78,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Whale,en263.mp3,是,是,0.516,-19.0,有,en263.mp3,0.681,-20.8,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Window,en264.mp3,是,是,0.612,-19.1,有,en264.mp3,0.742,-18.6,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Winter,en265.mp3,是,是,0.636,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Wolf,en266.mp3,是,是,0.588,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Yellow,en267.mp3,是,是,0.612,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Zebra,en268.mp3,是,是,0.636,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Zero,en269.mp3,是,是,0.54,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Bell,en270.mp3,是,是,0.516,-18.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Cap,en271.mp3,是,是,0.516,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Crocodile,en272.mp3,是,是,0.732,-19.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Drum,en273.mp3,是,是,0.54,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Duck,en274.mp3,是,是,0.54,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Penguin,en275.mp3,是,是,0.588,-19.4,有,en275.mp3,0.939,-22.4,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Piano,en276.mp3,是,是,0.636,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Shirt,en277.mp3,是,是,0.564,-19.5,有,en277.mp3,0.805,-20.6,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Shoes,en278.mp3,是,是,0.636,-19.9,有,en278.mp3,1.344,-20.0,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Swan,en279.mp3,是,是,0.588,-19.6,有,en279.mp3,1.231,-22.8,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Trumpet,en280.mp3,是,是,0.708,-19.5,有,en280.mp3,0.914,-23.8,真人＋K,真人 R 與 K 平均音量差 4.3 dB，切換時音量會跳,P2,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Accordion,en281.mp3,是,是,0.756,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Animals,en282.mp3,是,是,0.708,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Arm,en283.mp3,是,是,0.54,-18.9,有,en283.mp3,0.719,-19.7,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Baby bottle,en284.mp3,是,是,0.828,-18.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Badger,en285.mp3,是,是,0.564,-19.1,有,en285.mp3,0.672,-23.5,真人＋K,真人 R 與 K 平均音量差 4.4 dB，切換時音量會跳,P2,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Balloon,en286.mp3,是,是,0.612,-18.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Beach ball,en287.mp3,是,是,0.732,-18.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Bison,en288.mp3,是,是,0.66,-20.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Black cat,en289.mp3,是,是,0.852,-18.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Blouse,en290.mp3,是,是,0.636,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Body,en291.mp3,是,是,0.54,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Boots,en292.mp3,是,是,0.612,-18.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Bread,en293.mp3,是,是,0.54,-19.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Brush your teeth,en294.mp3,是,是,0.972,-20.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Bubble tea,en295.mp3,是,是,0.804,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Cactus,en296.mp3,是,是,0.732,-19.2,有,en296.mp3,1.069,-24.1,真人＋K,真人 R 與 K 平均音量差 4.9 dB，切換時音量會跳,P2,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Cake,en297.mp3,是,是,0.54,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Cheese,en298.mp3,是,是,0.612,-19.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Chili pepper,en299.mp3,是,是,0.828,-18.9,有,en299.mp3,1.006,-20.1,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Cloud,en300.mp3,是,是,0.54,-19.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Cookie,en301.mp3,是,是,0.611,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Cricket,en302.mp3,是,是,0.636,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Cross,en303.mp3,是,是,0.636,-19.6,有,en303.mp3,0.887,-21.8,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Crow,en304.mp3,是,是,0.54,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Cup with straw,en305.mp3,是,是,0.924,-18.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Day,en306.mp3,是,是,0.492,-18.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Diamond,en307.mp3,是,是,0.66,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Doll,en308.mp3,是,是,0.492,-18.9,有,en308.mp3,0.884,-21.9,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Donkey,en309.mp3,是,是,0.66,-19.8,有,en309.mp3,0.798,-23.7,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Donut,en310.mp3,是,是,0.612,-19.2,有,en310.mp3,1.013,-22.8,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Drawing book,en311.mp3,是,是,0.804,-19.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Dumplings,en312.mp3,是,是,0.78,-18.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Ear,en313.mp3,是,是,0.468,-18.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Earth,en314.mp3,是,是,0.54,-19.2,有,en314.mp3,0.791,-21.4,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Egg,en315.mp3,是,是,0.492,-18.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Eyes,en316.mp3,是,是,0.54,-19.3,有,en316.mp3,0.838,-23.7,真人＋K,真人 R 與 K 平均音量差 4.4 dB，切換時音量會跳,P2,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Fan,en317.mp3,是,是,0.54,-19.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Flat shoes,en318.mp3,是,是,0.852,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Flute,en319.mp3,是,是,0.612,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Fly,en320.mp3,是,是,0.588,-19.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Folding umbrella,en321.mp3,是,是,1.044,-18.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Food,en322.mp3,是,是,0.564,-19.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Foot,en323.mp3,是,是,0.516,-19.1,有,en323.mp3,0.819,-22.6,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Frying pan,en324.mp3,是,是,0.9,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Ginger,en325.mp3,是,是,0.564,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Goose,en326.mp3,是,是,0.612,-19.1,有,en326.mp3,0.912,-19.2,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Gray,en327.mp3,是,是,0.54,-19.2,有,en327.mp3,1.056,-21.9,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Hamburger,en328.mp3,是,是,0.756,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Hand,en329.mp3,是,是,0.564,-19.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Hexagon,en330.mp3,是,是,0.78,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Hot cocoa,en331.mp3,是,是,0.852,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+House,en332.mp3,是,是,0.54,-19.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Humpback whale,en333.mp3,是,是,0.996,-18.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Instruments,en334.mp3,是,是,0.804,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Jar,en335.mp3,是,是,0.492,-19.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Jump rope,en336.mp3,是,是,0.804,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Kite,en337.mp3,是,是,0.54,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Leafy greens,en338.mp3,是,是,0.972,-18.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Leather shoes,en339.mp3,是,是,0.924,-18.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Leg,en340.mp3,是,是,0.516,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Lightning,en341.mp3,是,是,0.636,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Long drum,en342.mp3,是,是,0.828,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Maple leaf,en343.mp3,是,是,0.876,-18.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Maracas,en344.mp3,是,是,0.804,-18.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Milk,en345.mp3,是,是,0.564,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Moon,en346.mp3,是,是,0.54,-18.9,有,en346.mp3,0.813,-18.5,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Moose,en347.mp3,是,是,0.612,-18.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Mosquito,en348.mp3,是,是,0.708,-18.0,有,en348.mp3,1.178,-18.5,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Mountain,en349.mp3,是,是,0.636,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Mouth,en350.mp3,是,是,0.564,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Mushroom,en351.mp3,是,是,0.732,-19.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Nature,en352.mp3,是,是,0.66,-18.9,有,en352.mp3,0.783,-19.2,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Night,en353.mp3,是,是,0.564,-19.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Noodles,en354.mp3,是,是,0.66,-19.1,有,en354.mp3,0.862,-19.0,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Nose,en355.mp3,是,是,0.66,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Notebook,en356.mp3,是,是,0.708,-18.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Oyster,en357.mp3,是,是,0.66,-18.9,有,en357.mp3,0.826,-22.0,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Pajamas,en358.mp3,是,是,0.828,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Peanut,en359.mp3,是,是,0.636,-19.6,有,en359.mp3,1.059,-22.0,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Peas,en360.mp3,是,是,0.588,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Pentagon,en361.mp3,是,是,0.708,-19.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Pink,en362.mp3,是,是,0.564,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Pizza,en363.mp3,是,是,0.66,-19.2,有,en363.mp3,0.852,-20.1,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Polar bear,en364.mp3,是,是,0.756,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Pony,en365.mp3,是,是,0.516,-19.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Poodle,en366.mp3,是,是,0.564,-18.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Pudding,en367.mp3,是,是,0.516,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Puzzle,en368.mp3,是,是,0.588,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Rain,en369.mp3,是,是,0.516,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Rainbow,en370.mp3,是,是,0.66,-19.4,有,en370.mp3,0.797,-21.1,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Red envelope,en371.mp3,是,是,0.9,-20.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Rice,en372.mp3,是,是,0.588,-19.7,有,en372.mp3,0.886,-21.6,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Rice ball,en373.mp3,是,是,0.78,-19.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Rinse your mouth,en374.mp3,是,是,0.948,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Roasted sweet potato,en375.mp3,是,是,1.404,-20.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Robot,en376.mp3,是,是,0.684,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Salt,en377.mp3,是,是,0.564,-19.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Saxophone,en378.mp3,是,是,0.852,-19.5,有,en378.mp3,1.086,-24.2,真人＋K,真人 R 與 K 平均音量差 4.7 dB，切換時音量會跳,P2,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+School,en379.mp3,是,是,0.636,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Semicircle,en380.mp3,是,是,0.948,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Skunk,en381.mp3,是,是,0.588,-19.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Sky blue,en382.mp3,是,是,0.756,-20.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Sleep,en383.mp3,是,是,0.588,-19.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Slide,en384.mp3,是,是,0.636,-19.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Snowman,en385.mp3,是,是,0.684,-20.0,有,en385.mp3,1.259,-20.0,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Spider,en386.mp3,是,是,0.636,-19.7,有,en386.mp3,0.826,-22.8,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Sprout,en387.mp3,是,是,0.636,-19.7,有,en387.mp3,1.024,-21.0,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Story time,en388.mp3,是,是,0.852,-19.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Sun,en389.mp3,是,是,0.54,-19.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Sunflower,en390.mp3,是,是,0.78,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Sunscreen,en391.mp3,是,是,0.828,-19.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Sweet potato,en392.mp3,是,是,0.996,-18.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Swimming,en393.mp3,是,是,0.636,-19.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Take a bath,en394.mp3,是,是,0.804,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Tongue,en395.mp3,是,是,0.516,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Tooth,en396.mp3,是,是,0.564,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Toothpaste,en397.mp3,是,是,0.756,-18.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Toy train,en398.mp3,是,是,0.757,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Toys,en399.mp3,是,是,0.588,-19.4,有,en399.mp3,1.397,-21.6,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Tree,en400.mp3,是,是,0.54,-19.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Turtle,en401.mp3,是,是,0.54,-19.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Underwear,en402.mp3,是,是,0.66,-19.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Unicorn,en403.mp3,是,是,0.78,-19.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Violin,en404.mp3,是,是,0.66,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Volcano,en405.mp3,是,是,0.828,-19.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Water buffalo,en406.mp3,是,是,0.996,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Wave,en407.mp3,是,是,0.588,-19.4,有,en407.mp3,0.671,-19.8,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Wind chime,en408.mp3,是,是,0.804,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Windmill,en409.mp3,是,是,0.636,-19.0,有,en409.mp3,0.963,-20.0,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Windy,en410.mp3,是,是,0.588,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Yo-yo,en411.mp3,是,是,0.564,-19.1,有,en411.mp3,0.886,-20.6,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Pancakes,en412.mp3,是,是,0.78,-19.2,有,en412.mp3,1.01,-23.2,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Winnie,en413.mp3,是,是,0.487,-19.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Winnie!,en414.mp3,是,是,0.463,-18.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+ay,en415.mp3,是,是,0.223,-21.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,K 有效語音 0.223 秒，偏短,P2,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+B,en416.mp3,是,是,0.391,-19.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+C,en417.mp3,是,是,0.415,-19.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Cat,en418.mp3,是,是,0.439,-20.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+D,en419.mp3,是,是,0.391,-19.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Dog,en420.mp3,是,是,0.439,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+E,en421.mp3,是,是,0.343,-19.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,K 有效語音 0.343 秒，偏短,P2,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+F,en422.mp3,是,是,0.391,-20.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+G,en423.mp3,是,是,0.391,-19.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+H,en424.mp3,是,是,0.343,-19.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,K 有效語音 0.343 秒，偏短,P2,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Hat,en425.mp3,是,是,0.391,-20.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+eye,en426.mp3,是,是,0.223,-21.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,K 有效語音 0.223 秒，偏短,P2,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+J,en427.mp3,是,是,0.391,-19.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Juice,en428.mp3,是,是,0.487,-19.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+K,en429.mp3,是,是,0.367,-20.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+L,en430.mp3,是,是,0.37,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+M,en431.mp3,是,是,0.391,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+N,en432.mp3,是,是,0.391,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Nest,en433.mp3,是,是,0.487,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+O,en434.mp3,是,是,0.226,-21.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,K 有效語音 0.226 秒，偏短,P2,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+P,en435.mp3,是,是,0.423,-20.4,有,en435.mp3,0.575,-19.3,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Pig,en436.mp3,是,是,0.442,-19.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Q,en437.mp3,是,是,0.466,-19.3,有,en437.mp3,1.054,-20.2,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Queen,en438.mp3,是,是,0.471,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+R,en439.mp3,是,是,0.347,-19.2,有,en439.mp3,0.888,-20.8,真人＋K,K 有效語音 0.347 秒，偏短,P2,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+S,en440.mp3,是,是,0.415,-19.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+T,en441.mp3,是,是,0.42,-20.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+U,en442.mp3,是,是,0.391,-18.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+V,en443.mp3,是,是,0.391,-19.9,有,en443.mp3,1.098,-19.1,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+W,en444.mp3,是,是,0.559,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+X,en445.mp3,是,是,0.439,-19.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Y,en446.mp3,是,是,0.391,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Z,en447.mp3,是,是,0.415,-20.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Christmas tree,en448.mp3,是,是,0.823,-20.3,有,en448.mp3,1.03,-17.7,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Crown,en449.mp3,是,是,0.487,-19.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Cupcake,en450.mp3,是,是,0.631,-19.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Cylinder,en451.mp3,是,是,0.583,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Cube,en452.mp3,是,是,0.517,-19.4,有,en452.mp3,0.745,-20.0,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Triangular prism,en453.mp3,是,是,1.111,-21.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Cone,en454.mp3,是,是,0.448,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Pyramid,en455.mp3,是,是,0.559,-19.2,有,en455.mp3,1.035,-21.9,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Tent,en456.mp3,是,是,0.439,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+One o'clock,en457.mp3,是,是,0.727,-19.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Half past one,en458.mp3,是,是,0.895,-21.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Two o'clock,en459.mp3,是,是,0.686,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Half past two,en460.mp3,是,是,0.991,-21.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Three o'clock,en461.mp3,是,是,0.727,-20.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Half past three,en462.mp3,是,是,0.943,-21.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Four o'clock,en463.mp3,是,是,0.703,-19.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Half past four,en464.mp3,是,是,0.943,-21.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Five o'clock,en465.mp3,是,是,0.727,-20.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Half past five,en466.mp3,是,是,0.943,-21.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Six o'clock,en467.mp3,是,是,0.775,-20.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Half past six,en468.mp3,是,是,0.991,-21.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Seven o'clock,en469.mp3,是,是,0.847,-19.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Half past seven,en470.mp3,是,是,1.039,-21.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Eight o'clock,en471.mp3,是,是,0.681,-19.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Half past eight,en472.mp3,是,是,0.895,-20.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Nine o'clock,en473.mp3,是,是,0.751,-19.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Half past nine,en474.mp3,是,是,0.943,-21.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Ten o'clock,en475.mp3,是,是,0.731,-19.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Half past ten,en476.mp3,是,是,0.967,-21.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Eleven o'clock,en477.mp3,是,是,0.895,-20.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Half past eleven,en478.mp3,是,是,1.063,-21.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Twelve o'clock,en479.mp3,是,是,0.804,-20.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Half past twelve,en480.mp3,是,是,0.991,-21.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+cat,en418.mp3,是,是,0.439,-20.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+dog,en420.mp3,是,是,0.439,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+sun,en389.mp3,是,是,0.54,-19.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+pig,en436.mp3,是,是,0.442,-19.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+bus,en035.mp3,是,是,0.564,-19.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+car,en042.mp3,是,是,0.492,-18.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+bee,en021.mp3,是,是,0.468,-18.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+cow,en059.mp3,是,是,0.468,-18.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+egg,en315.mp3,是,是,0.492,-18.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+hat,en425.mp3,是,是,0.391,-20.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+fox,en089.mp3,是,是,0.636,-19.4,有,en089.mp3,0.923,-22.4,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+bed,en020.mp3,是,是,0.54,-18.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+cup,en063.mp3,是,是,0.492,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+key,en116.mp3,是,是,0.468,-18.3,有,en116.mp3,0.756,-19.7,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+bat,en014.mp3,是,是,0.54,-19.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+ant,en005.mp3,是,是,0.54,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Achoo,en481.mp3,是,是,0.559,-20.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Adult,en482.mp3,是,是,0.583,-20.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Africa,en483.mp3,是,是,0.708,-21.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Amazon River,en484.mp3,是,是,0.943,-21.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Anchor,en485.mp3,是,是,0.583,-20.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Angry,en486.mp3,是,是,0.559,-20.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Antarctica,en487.mp3,是,是,0.895,-21.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Arctic Ocean,en488.mp3,是,是,0.967,-21.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Asia,en489.mp3,是,是,0.535,-20.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Asian elephant,en490.mp3,是,是,1.015,-22.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Astronaut,en491.mp3,是,是,0.751,-21.7,有,en491.mp3,0.958,-25.2,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Atlantic Ocean,en492.mp3,是,是,1.111,-22.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Baby,en493.mp3,是,是,0.559,-21.1,有,en493.mp3,0.624,-20.6,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Baby elephant,en494.mp3,是,是,0.967,-21.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Baby monkey,en495.mp3,是,是,0.871,-21.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Baby turtle,en496.mp3,是,是,0.823,-21.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Badminton,en497.mp3,是,是,0.751,-20.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Bald eagle,en498.mp3,是,是,0.751,-21.0,有,en498.mp3,1.123,-22.9,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Baseball,en499.mp3,是,是,0.727,-20.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Basketball,en500.mp3,是,是,0.799,-21.6,有,en500.mp3,0.983,-24.5,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Bath,en501.mp3,是,是,0.511,-21.0,有,en501.mp3,0.734,-22.4,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Bath towel,en502.mp3,是,是,0.775,-21.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Bear cub,en503.mp3,是,是,0.751,-20.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Beef noodles,en504.mp3,是,是,0.847,-21.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Big star,en505.mp3,是,是,0.727,-20.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Black,en506.mp3,是,是,0.535,-20.7,有,en506.mp3,2.04,-24.1,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Bowling,en507.mp3,是,是,0.607,-20.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Breakfast,en508.mp3,是,是,0.751,-20.9,有,en508.mp3,0.887,-22.7,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Brush teeth,en509.mp3,是,是,0.775,-20.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Builder,en510.mp3,是,是,0.583,-20.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Bunny,en511.mp3,是,是,0.559,-20.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Calf,en512.mp3,是,是,0.487,-21.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Castle,en513.mp3,是,是,0.607,-21.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Central Taiwan,en514.mp3,是,是,1.063,-22.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Chef,en515.mp3,是,是,0.487,-20.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Chicken,en516.mp3,是,是,0.607,-21.2,有,en516.mp3,0.727,-22.6,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Child,en517.mp3,是,是,0.559,-21.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Chrysalis,en518.mp3,是,是,0.679,-21.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Clapping,en519.mp3,是,是,0.632,-21.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Clock,en520.mp3,是,是,0.559,-20.6,有,en520.mp3,0.824,-22.2,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Cover with soil,en521.mp3,是,是,0.943,-21.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Cover with your elbow,en522.mp3,是,是,0.871,-23.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Crescent,en523.mp3,是,是,0.631,-20.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Cuboid,en524.mp3,是,是,0.585,-20.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Cupboard,en525.mp3,是,是,0.559,-20.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Cycling,en526.mp3,是,是,0.655,-21.0,有,en526.mp3,1.061,-24.4,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Dancing,en527.mp3,是,是,0.655,-20.7,有,en527.mp3,1.091,-22.5,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Dentist,en528.mp3,是,是,0.727,-20.7,有,en528.mp3,1.161,-22.7,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Desert,en529.mp3,是,是,0.631,-20.7,有,en529.mp3,0.816,-22.2,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Dig a hole,en530.mp3,是,是,0.727,-21.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Do,en531.mp3,是,是,0.439,-20.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Doctor,en532.mp3,是,是,0.631,-20.5,有,en532.mp3,0.806,-23.6,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Doorbell,en533.mp3,是,是,0.583,-20.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Dragon fruit,en534.mp3,是,是,0.919,-21.3,有,en534.mp3,1.079,-20.1,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Driver,en535.mp3,是,是,0.583,-20.8,有,en535.mp3,0.796,-22.2,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Eastern Taiwan,en536.mp3,是,是,1.015,-21.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Eating leaves,en537.mp3,是,是,0.847,-21.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Egg pancake,en538.mp3,是,是,0.895,-21.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Eggs,en539.mp3,是,是,0.535,-21.2,有,en539.mp3,0.831,-23.5,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Eiffel Tower,en540.mp3,是,是,0.823,-21.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Eighteen,en541.mp3,是,是,0.679,-20.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Emu,en542.mp3,是,是,0.535,-20.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Europe,en543.mp3,是,是,0.535,-20.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Evening,en544.mp3,是,是,0.631,-21.6,有,en544.mp3,0.922,-18.5,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Fa,en545.mp3,是,是,0.487,-20.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Farm,en546.mp3,是,是,0.535,-19.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Farmer,en547.mp3,是,是,0.559,-19.9,有,en547.mp3,0.766,-23.0,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Fifteen,en548.mp3,是,是,0.727,-21.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Firefighter,en549.mp3,是,是,0.751,-21.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Fold in half,en550.mp3,是,是,0.919,-21.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Fold the sleeves,en551.mp3,是,是,0.967,-20.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Formosan black bear,en552.mp3,是,是,1.327,-21.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Fourteen,en553.mp3,是,是,0.727,-19.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Fox cub,en554.mp3,是,是,0.799,-21.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Fridge,en555.mp3,是,是,0.511,-20.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Fried chicken,en556.mp3,是,是,0.847,-21.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Frog eggs,en557.mp3,是,是,0.823,-21.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Froglet,en558.mp3,是,是,0.655,-20.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Garden,en559.mp3,是,是,0.631,-20.8,有,en559.mp3,0.836,-21.7,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Grand Canyon,en560.mp3,是,是,0.943,-21.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Grandparent,en561.mp3,是,是,0.871,-21.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Grass jelly,en562.mp3,是,是,0.823,-21.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Great Barrier Reef,en563.mp3,是,是,1.135,-22.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Great Wall,en564.mp3,是,是,0.728,-21.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Grilled corn,en565.mp3,是,是,0.823,-21.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Guava,en566.mp3,是,是,0.559,-20.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Gymnastics,en567.mp3,是,是,0.895,-20.9,有,en567.mp3,1.432,-19.8,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Happy,en568.mp3,是,是,0.583,-20.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Hatching,en569.mp3,是,是,0.607,-21.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Hexagonal prism,en570.mp3,是,是,1.183,-22.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Hold hands,en571.mp3,是,是,0.823,-21.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Hold the cup,en572.mp3,是,是,0.775,-20.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Ice skating,en573.mp3,是,是,0.823,-21.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Iceberg,en574.mp3,是,是,0.703,-20.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Indian Ocean,en575.mp3,是,是,1.015,-21.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Inside,en576.mp3,是,是,0.655,-20.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+It sprouts,en577.mp3,是,是,0.799,-21.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Jade Mountain,en578.mp3,是,是,0.823,-20.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Jaguar,en579.mp3,是,是,0.607,-20.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Jobs,en580.mp3,是,是,0.535,-20.4,有,en580.mp3,1.056,-24.3,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Knock knock,en581.mp3,是,是,0.775,-21.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Koala joey,en582.mp3,是,是,0.799,-20.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+La,en583.mp3,是,是,0.415,-20.5,有,en583.mp3,0.839,-20.5,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Lay it flat,en584.mp3,是,是,0.847,-21.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Leaves,en585.mp3,是,是,0.631,-21.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Left of,en586.mp3,是,是,0.679,-21.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Leopard cat,en587.mp3,是,是,0.871,-21.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Lion cub,en588.mp3,是,是,0.679,-20.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Llama,en589.mp3,是,是,0.559,-20.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Look left and right,en590.mp3,是,是,1.111,-22.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Lunch,en591.mp3,是,是,0.583,-20.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Lunch box,en592.mp3,是,是,0.895,-20.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Lychee,en593.mp3,是,是,0.607,-20.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Mail carrier,en594.mp3,是,是,0.847,-21.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Mi,en595.mp3,是,是,0.415,-20.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Morning,en596.mp3,是,是,0.583,-19.5,有,en596.mp3,0.907,-20.6,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Mount Everest,en597.mp3,是,是,0.967,-21.2,有,en597.mp3,1.198,-19.7,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Mount Fuji,en598.mp3,是,是,0.799,-20.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Nap,en599.mp3,是,是,0.511,-20.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Next to,en600.mp3,是,是,0.775,-20.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Nile River,en601.mp3,是,是,0.799,-21.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Nineteen,en602.mp3,是,是,0.751,-20.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Noon,en603.mp3,是,是,0.535,-21.1,有,en603.mp3,0.745,-21.0,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+North America,en604.mp3,是,是,0.943,-21.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Northern Taiwan,en605.mp3,是,是,1.087,-21.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Nurse,en606.mp3,是,是,0.583,-19.9,有,en606.mp3,1.272,-21.3,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Oceania,en607.mp3,是,是,0.775,-20.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Octagon,en608.mp3,是,是,0.751,-21.2,有,en608.mp3,0.822,-26.0,真人＋K,真人 R 與 K 平均音量差 4.8 dB，切換時音量會跳,P2,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Oden,en609.mp3,是,是,0.559,-20.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+On the road,en610.mp3,是,是,0.751,-20.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+On top of,en611.mp3,是,是,0.799,-21.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Orangutan,en612.mp3,是,是,0.799,-20.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Pacific Ocean,en613.mp3,是,是,0.991,-22.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Painter,en614.mp3,是,是,0.608,-20.7,有,en614.mp3,1.123,-21.7,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Panda cub,en615.mp3,是,是,0.775,-21.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Parallelogram,en616.mp3,是,是,0.895,-21.9,有,en616.mp3,1.174,-22.4,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Passion fruit,en617.mp3,是,是,0.895,-21.7,有,en617.mp3,1.128,-22.3,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Penghu,en618.mp3,是,是,0.591,-20.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Penguin chick,en619.mp3,是,是,0.823,-20.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Persimmon,en620.mp3,是,是,0.679,-20.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Pick up the pitcher,en621.mp3,是,是,1.015,-21.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Pilot,en622.mp3,是,是,0.559,-20.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Police officer,en623.mp3,是,是,0.895,-21.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Pour slowly,en624.mp3,是,是,0.799,-20.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Put in a seed,en625.mp3,是,是,0.895,-21.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Put it away,en626.mp3,是,是,0.758,-21.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Pyramids,en627.mp3,是,是,0.679,-20.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Rainforest,en628.mp3,是,是,0.847,-20.9,有,en628.mp3,1.171,-25.8,真人＋K,真人 R 與 K 平均音量差 4.9 dB，切換時音量會跳,P2,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Re,en629.mp3,是,是,0.439,-20.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Rice balls in soup,en630.mp3,是,是,1.255,-22.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Right of,en631.mp3,是,是,0.607,-21.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Rock,en632.mp3,是,是,0.535,-20.6,有,en632.mp3,0.74,-22.3,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Rubber duck,en633.mp3,是,是,0.823,-20.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Running,en634.mp3,是,是,0.559,-20.4,有,en634.mp3,0.776,-21.0,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Sad,en635.mp3,是,是,0.511,-21.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Sausage,en636.mp3,是,是,0.679,-21.1,有,en636.mp3,0.929,-23.6,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Scared,en637.mp3,是,是,0.607,-21.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Scientist,en638.mp3,是,是,0.775,-21.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Scorpion,en639.mp3,是,是,0.703,-20.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Seed,en640.mp3,是,是,0.559,-22.0,有,en640.mp3,0.906,-20.7,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Seventeen,en641.mp3,是,是,0.823,-20.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Shampoo,en642.mp3,是,是,0.679,-21.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Shaved ice,en643.mp3,是,是,0.871,-21.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Sika deer,en644.mp3,是,是,0.751,-21.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Singer,en645.mp3,是,是,0.535,-20.5,有,en645.mp3,1.116,-21.2,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Sink,en646.mp3,是,是,0.559,-20.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Sixteen,en647.mp3,是,是,0.775,-21.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Skiing,en648.mp3,是,是,0.631,-21.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Sneaker,en649.mp3,是,是,0.631,-20.4,有,en649.mp3,0.844,-19.6,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+So,en650.mp3,是,是,0.463,-20.8,有,en650.mp3,0.788,-20.3,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Soccer,en651.mp3,是,是,0.607,-20.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Soup dumplings,en652.mp3,是,是,0.991,-21.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+South America,en653.mp3,是,是,0.967,-21.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Southern Taiwan,en654.mp3,是,是,0.991,-21.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Space,en655.mp3,是,是,0.631,-21.6,有,en655.mp3,0.932,-21.6,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Sports,en656.mp3,是,是,0.679,-21.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Star fruit,en657.mp3,是,是,0.847,-20.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Statue of Liberty,en658.mp3,是,是,1.111,-21.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Stop,en659.mp3,是,是,0.535,-20.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Sun Moon Lake,en660.mp3,是,是,0.943,-20.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Surfing,en661.mp3,是,是,0.679,-21.4,有,en661.mp3,0.888,-22.2,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Surprised,en662.mp3,是,是,0.799,-21.6,有,en662.mp3,1.192,-22.8,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Sydney Opera House,en663.mp3,是,是,1.207,-22.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Table tennis,en664.mp3,是,是,0.871,-21.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Tadpole,en665.mp3,是,是,0.659,-21.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Taiwan,en666.mp3,是,是,0.588,-20.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Taiwan blue magpie,en667.mp3,是,是,1.258,-22.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Taiwan treats,en668.mp3,是,是,0.943,-20.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Teacher,en669.mp3,是,是,0.608,-21.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Tennis,en670.mp3,是,是,0.583,-21.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Thirteen,en671.mp3,是,是,0.751,-20.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Ti,en672.mp3,是,是,0.463,-21.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Tiger cub,en673.mp3,是,是,0.776,-21.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Tofu pudding,en674.mp3,是,是,0.853,-21.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Top hat,en675.mp3,是,是,0.703,-21.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Towel rack,en676.mp3,是,是,0.703,-20.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Trapezoid,en677.mp3,是,是,0.751,-21.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Twenty,en678.mp3,是,是,0.684,-20.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Under,en679.mp3,是,是,0.559,-20.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Under the sea,en680.mp3,是,是,0.775,-20.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Vegetable basket,en681.mp3,是,是,1.183,-22.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Volleyball,en682.mp3,是,是,0.655,-21.2,有,en682.mp3,1.094,-19.1,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+WINNIE,en683.mp3,是,是,0.919,-21.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Wake up,en684.mp3,是,是,0.631,-20.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Walk on green,en685.mp3,是,是,0.943,-20.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Wash your hands,en686.mp3,是,是,0.967,-21.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Water drops,en687.mp3,是,是,0.919,-21.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Water it,en688.mp3,是,是,0.679,-20.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+White,en689.mp3,是,是,0.535,-20.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Wipe up,en690.mp3,是,是,0.631,-20.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Wipe your nose,en691.mp3,是,是,0.919,-21.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Young chicken,en692.mp3,是,是,0.799,-20.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+T-shirt,en693.mp3,是,是,0.679,-21.3,有,en693.mp3,0.936,-19.7,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+High,en694.mp3,是,是,0.415,-20.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Kenya,en695.mp3,是,是,0.538,-20.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Jacket,en696.mp3,是,是,0.607,-20.7,有,en696.mp3,0.92,-22.6,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Shoulder,en697.mp3,是,是,0.607,-20.7,有,en697.mp3,0.9,-21.1,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Sandals,en698.mp3,是,是,0.703,-21.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Twelve forty-five,en699.mp3,是,是,1.114,-22.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Ears,en700.mp3,是,是,0.559,-20.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Italy,en701.mp3,是,是,0.511,-20.6,有,en701.mp3,0.767,-19.2,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+N is for Nest,en702.mp3,是,是,0.991,-21.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Hair,en703.mp3,是,是,0.463,-20.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Knee,en704.mp3,是,是,0.439,-20.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Mexico,en705.mp3,是,是,0.679,-19.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+S is for Sun,en706.mp3,是,是,0.943,-22.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Eleven forty-five,en707.mp3,是,是,1.183,-22.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Low,en708.mp3,是,是,0.439,-20.6,有,en708.mp3,0.842,-20.7,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Eight forty-five,en709.mp3,是,是,1.039,-22.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Quarter past twelve,en710.mp3,是,是,1.159,-22.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Quarter past two,en711.mp3,是,是,1.111,-21.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+A is for Apple,en712.mp3,是,是,0.943,-21.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+B is for Ball,en713.mp3,是,是,0.943,-21.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+C is for Cat,en714.mp3,是,是,0.967,-21.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+D is for Dog,en715.mp3,是,是,1.015,-22.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+E is for Elephant,en716.mp3,是,是,1.159,-22.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+F is for Fish,en717.mp3,是,是,1.015,-22.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+G is for Grapes,en718.mp3,是,是,1.063,-21.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+H is for Hat,en719.mp3,是,是,0.967,-22.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+I is for Ice cream,en720.mp3,是,是,1.159,-22.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+J is for Juice,en721.mp3,是,是,1.039,-22.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+K is for Kite,en722.mp3,是,是,0.967,-21.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+L is for Lion,en723.mp3,是,是,0.967,-21.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+M is for Moon,en724.mp3,是,是,0.919,-21.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+O is for Orange,en725.mp3,是,是,1.111,-22.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+P is for Pig,en726.mp3,是,是,0.871,-21.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Q is for Queen,en727.mp3,是,是,1.063,-21.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+R is for Rabbit,en728.mp3,是,是,1.063,-22.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+T is for Tiger,en729.mp3,是,是,1.135,-22.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+U is for Umbrella,en730.mp3,是,是,1.135,-22.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+V is for Violin,en731.mp3,是,是,1.207,-22.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+W is for Whale,en732.mp3,是,是,1.255,-22.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Y is for Yo-yo,en733.mp3,是,是,1.063,-22.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Z is for Zebra,en734.mp3,是,是,1.11,-22.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+One forty-five,en735.mp3,是,是,1.063,-21.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Two forty-five,en736.mp3,是,是,0.997,-21.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Three forty-five,en737.mp3,是,是,1.063,-22.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Four forty-five,en738.mp3,是,是,1.015,-21.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Five forty-five,en739.mp3,是,是,1.135,-22.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Six forty-five,en740.mp3,是,是,1.063,-22.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Seven forty-five,en741.mp3,是,是,1.159,-21.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Nine forty-five,en742.mp3,是,是,1.087,-21.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Ten forty-five,en743.mp3,是,是,1.016,-21.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Quarter past one,en744.mp3,是,是,1.087,-21.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Quarter past three,en745.mp3,是,是,1.111,-21.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Quarter past four,en746.mp3,是,是,1.063,-21.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Quarter past five,en747.mp3,是,是,1.159,-22.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Quarter past six,en748.mp3,是,是,1.135,-22.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Quarter past seven,en749.mp3,是,是,1.183,-22.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Quarter past eight,en750.mp3,是,是,1.087,-22.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Quarter past nine,en751.mp3,是,是,1.111,-21.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Quarter past ten,en752.mp3,是,是,1.039,-21.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Quarter past eleven,en753.mp3,是,是,1.255,-22.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Amsterdam,en754.mp3,是,是,0.799,-21.2,有,en754.mp3,1.032,-19.3,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Anglerfish,en755.mp3,是,是,0.871,-21.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Argentina,en756.mp3,是,是,0.823,-20.3,有,en756.mp3,1.361,-20.0,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Australia,en757.mp3,是,是,0.775,-20.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Bangkok,en758.mp3,是,是,0.679,-20.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Brazil,en759.mp3,是,是,0.655,-21.0,有,en759.mp3,1.269,-22.2,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Buenos Aires,en760.mp3,是,是,0.991,-21.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Cairo,en761.mp3,是,是,0.511,-21.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Canada,en762.mp3,是,是,0.637,-20.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Canberra,en763.mp3,是,是,0.661,-20.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Clownfish,en764.mp3,是,是,0.703,-20.7,有,en764.mp3,1.054,-22.5,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Coral reef,en765.mp3,是,是,0.775,-20.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Deep ocean floor,en766.mp3,是,是,1.159,-22.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Deep sea,en767.mp3,是,是,0.703,-21.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Deep sea crab,en768.mp3,是,是,0.991,-21.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Egypt,en769.mp3,是,是,0.583,-20.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Flying fish,en770.mp3,是,是,0.895,-21.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+France,en771.mp3,是,是,0.607,-20.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+India,en772.mp3,是,是,0.583,-20.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Japan,en773.mp3,是,是,0.655,-21.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Korea,en774.mp3,是,是,0.566,-20.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Lima,en775.mp3,是,是,0.559,-20.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+London,en776.mp3,是,是,0.631,-20.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Mexico City,en777.mp3,是,是,0.991,-21.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Nairobi,en778.mp3,是,是,0.655,-20.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Netherlands,en779.mp3,是,是,0.799,-20.9,有,en779.mp3,1.174,-19.3,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+New Delhi,en780.mp3,是,是,0.679,-19.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+New Zealand,en781.mp3,是,是,0.775,-20.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Ottawa,en782.mp3,是,是,0.583,-20.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Paris,en783.mp3,是,是,0.607,-21.4,有,en783.mp3,0.931,-21.7,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Peru,en784.mp3,是,是,0.54,-20.3,有,en784.mp3,1.195,-22.4,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Pretoria,en785.mp3,是,是,0.679,-20.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Rome,en786.mp3,是,是,0.511,-20.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Sea cucumber,en787.mp3,是,是,0.895,-21.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Sea surface,en788.mp3,是,是,0.895,-22.0,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Seagull,en789.mp3,是,是,0.583,-20.9,有,en789.mp3,1.29,-20.1,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Seoul,en790.mp3,是,是,0.511,-20.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+South Africa,en791.mp3,是,是,0.967,-22.1,有,en791.mp3,1.225,-20.7,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Starfish,en792.mp3,是,是,0.751,-21.0,有,en792.mp3,1.105,-25.1,真人＋K,真人 R 與 K 平均音量差 4.1 dB，切換時音量會跳,P2,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Taipei,en793.mp3,是,是,0.655,-21.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Thailand,en794.mp3,是,是,0.657,-21.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Tokyo,en795.mp3,是,是,0.684,-20.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+United Kingdom,en796.mp3,是,是,1.015,-21.4,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+United States,en797.mp3,是,是,1.015,-20.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+"Washington, D.C.",en798.mp3,是,是,1.423,-21.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Wellington,en799.mp3,是,是,0.727,-20.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Whale shark,en800.mp3,是,是,0.799,-20.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Santa Claus,en5001.mp3,是,是,0.967,-19.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Reindeer,en5002.mp3,是,是,0.655,-18.6,有,en5002.mp3,1.242,-18.3,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Gift,en5003.mp3,是,是,0.559,-18.5,有,en5003.mp3,0.773,-21.5,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Stocking,en5004.mp3,是,是,0.775,-19.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Gingerbread man,en5005.mp3,是,是,1.087,-20.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Sleigh,en5006.mp3,是,是,0.583,-19.3,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Candle,en5007.mp3,是,是,0.607,-18.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Candy cane,en5008.mp3,是,是,0.903,-19.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Ornament,en5009.mp3,是,是,0.727,-18.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Mittens,en5010.mp3,是,是,0.727,-19.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Angel,en5011.mp3,是,是,0.635,-18.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Wreath,en5012.mp3,是,是,0.559,-19.3,有,en5012.mp3,1.58,-21.7,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Chimney,en5013.mp3,是,是,0.607,-18.5,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Santa hat,en5014.mp3,是,是,0.871,-19.7,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Ribbon,en5015.mp3,是,是,0.607,-18.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Snow,en5016.mp3,是,是,0.583,-18.9,有,en5016.mp3,0.828,-21.0,真人＋K,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Manta ray,eo001.mp3,是,否,0.823,-23.1,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Garden eel,eo002.mp3,是,否,0.871,-23.8,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Manatee,eo003.mp3,是,否,0.775,-22.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Parrotfish,eo004.mp3,是,否,0.823,-23.9,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Hermit crab,eo005.mp3,是,否,0.919,-23.6,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Giant isopod,eo006.mp3,是,否,1.111,-24.2,無（設定「真人老師」時改播 K）,,,,K（Kokoro af_heart 預錄合成）,自動檢查無明顯問題,P3,manifest 比對＋ffmpeg 靜態量測；未人耳、未實機
+Ankylosaurus,,否,否,,,無,,,,沒有錄音 → 裝置語音（TTS）,程式中出現此英文但 manifest.en 沒有（靜態 regex 掃描，可能不完整）；恐龍名稱與分類標題居多,P2,index.html regex 掃描；待自動試玩確認是否真的會唸出
+Big,,否,否,,,無,,,,沒有錄音 → 裝置語音（TTS）,程式中出現此英文但 manifest.en 沒有（靜態 regex 掃描，可能不完整）；恐龍名稱與分類標題居多,P2,index.html regex 掃描；待自動試玩確認是否真的會唸出
+Brachiosaurus,,否,否,,,無,,,,沒有錄音 → 裝置語音（TTS）,程式中出現此英文但 manifest.en 沒有（靜態 regex 掃描，可能不完整）；恐龍名稱與分類標題居多,P2,index.html regex 掃描；待自動試玩確認是否真的會唸出
+Brown stair,,否,否,,,無,,,,沒有錄音 → 裝置語音（TTS）,程式中出現此英文但 manifest.en 沒有（靜態 regex 掃描，可能不完整）；恐龍名稱與分類標題居多,P2,index.html regex 掃描；待自動試玩確認是否真的會唸出
+Chinese zodiac,,否,否,,,無,,,,沒有錄音 → 裝置語音（TTS）,程式中出現此英文但 manifest.en 沒有（靜態 regex 掃描，可能不完整）；恐龍名稱與分類標題居多,P2,index.html regex 掃描；待自動試玩確認是否真的會唸出
+Countries,,否,否,,,無,,,,沒有錄音 → 裝置語音（TTS）,程式中出現此英文但 manifest.en 沒有（靜態 regex 掃描，可能不完整）；恐龍名稱與分類標題居多,P2,index.html regex 掃描；待自動試玩確認是否真的會唸出
+Dinosaurs,,否,否,,,無,,,,沒有錄音 → 裝置語音（TTS）,程式中出現此英文但 manifest.en 沒有（靜態 regex 掃描，可能不完整）；恐龍名稱與分類標題居多,P2,index.html regex 掃描；待自動試玩確認是否真的會唸出
+Hen,,否,否,,,無,,,,沒有錄音 → 裝置語音（TTS）,程式中出現此英文但 manifest.en 沒有（靜態 regex 掃描，可能不完整）；恐龍名稱與分類標題居多,P2,index.html regex 掃描；待自動試玩確認是否真的會唸出
+Meat,,否,否,,,無,,,,沒有錄音 → 裝置語音（TTS）,程式中出現此英文但 manifest.en 沒有（靜態 regex 掃描，可能不完整）；恐龍名稱與分類標題居多,P2,index.html regex 掃描；待自動試玩確認是否真的會唸出
+Parasaurolophus,,否,否,,,無,,,,沒有錄音 → 裝置語音（TTS）,程式中出現此英文但 manifest.en 沒有（靜態 regex 掃描，可能不完整）；恐龍名稱與分類標題居多,P2,index.html regex 掃描；待自動試玩確認是否真的會唸出
+Planets,,否,否,,,無,,,,沒有錄音 → 裝置語音（TTS）,程式中出現此英文但 manifest.en 沒有（靜態 regex 掃描，可能不完整）；恐龍名稱與分類標題居多,P2,index.html regex 掃描；待自動試玩確認是否真的會唸出
+Red rods,,否,否,,,無,,,,沒有錄音 → 裝置語音（TTS）,程式中出現此英文但 manifest.en 沒有（靜態 regex 掃描，可能不完整）；恐龍名稱與分類標題居多,P2,index.html regex 掃描；待自動試玩確認是否真的會唸出
+Small,,否,否,,,無,,,,沒有錄音 → 裝置語音（TTS）,程式中出現此英文但 manifest.en 沒有（靜態 regex 掃描，可能不完整）；恐龍名稱與分類標題居多,P2,index.html regex 掃描；待自動試玩確認是否真的會唸出
+Spinosaurus,,否,否,,,無,,,,沒有錄音 → 裝置語音（TTS）,程式中出現此英文但 manifest.en 沒有（靜態 regex 掃描，可能不完整）；恐龍名稱與分類標題居多,P2,index.html regex 掃描；待自動試玩確認是否真的會唸出
+Star signs,,否,否,,,無,,,,沒有錄音 → 裝置語音（TTS）,程式中出現此英文但 manifest.en 沒有（靜態 regex 掃描，可能不完整）；恐龍名稱與分類標題居多,P2,index.html regex 掃描；待自動試玩確認是否真的會唸出
+Stegosaurus,,否,否,,,無,,,,沒有錄音 → 裝置語音（TTS）,程式中出現此英文但 manifest.en 沒有（靜態 regex 掃描，可能不完整）；恐龍名稱與分類標題居多,P2,index.html regex 掃描；待自動試玩確認是否真的會唸出
+T. rex,,否,否,,,無,,,,沒有錄音 → 裝置語音（TTS）,程式中出現此英文但 manifest.en 沒有（靜態 regex 掃描，可能不完整）；恐龍名稱與分類標題居多,P2,index.html regex 掃描；待自動試玩確認是否真的會唸出
+Triceratops,,否,否,,,無,,,,沒有錄音 → 裝置語音（TTS）,程式中出現此英文但 manifest.en 沒有（靜態 regex 掃描，可能不完整）；恐龍名稱與分類標題居多,P2,index.html regex 掃描；待自動試玩確認是否真的會唸出
+Velociraptor,,否,否,,,無,,,,沒有錄音 → 裝置語音（TTS）,程式中出現此英文但 manifest.en 沒有（靜態 regex 掃描，可能不完整）；恐龍名稱與分類標題居多,P2,index.html regex 掃描；待自動試玩確認是否真的會唸出
