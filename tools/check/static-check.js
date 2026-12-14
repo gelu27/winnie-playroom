@@ -39,7 +39,10 @@ if (man) {
     for (const [o, l] of Object.values(pk.idx)) end = Math.max(end, o + l);
     if (end > size) errs.push(`聲音包 voice/${pk.file} 比索引短（索引到 ${end}，檔案只有 ${size} bytes）`);
   }
-  const has = (dir, file) => fs.existsSync(path.join(ROOT, 'voice', dir, file)) || !!(packs[dir] && packs[dir].idx[file]);
+  // 遊戲不下載超過 12 MB 的聲音包（index.html 的 PACK_MAX），這種聲音的每一句都要有單句檔
+  const PACK_MAX = 12 * 1048576;
+  const bigPack = (dir) => { const pk = packs[dir]; if (!pk) return false; let e = 0; for (const [o, l] of Object.values(pk.idx)) e = Math.max(e, o + l); return e > PACK_MAX; };
+  const has = (dir, file) => fs.existsSync(path.join(ROOT, 'voice', dir, file)) || (!bigPack(dir) && !!(packs[dir] && packs[dir].idx[file]));
   const missing = {};
   const miss = (dir, text, file) => { (missing[dir] = missing[dir] || []).push(`${file}「${text}」`); };
   for (const v of man.voices || []) for (const [t, f] of Object.entries(man.zh || {})) if (!has(v, f)) miss(v, t, f);
