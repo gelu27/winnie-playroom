@@ -8,9 +8,9 @@
 - 給家長操作步驟時：附連結、一步一步寫，要貼的指令或文字放在程式碼框裡。
 
 ## 檔案結構
-- `index.html`：整個遊戲（HTML＋CSS＋JS 全在這一個檔案，約 600 KB）。不要拆檔、不要引入框架或建置工具。外部資源目前只有 Google Fonts 字型（連不上時退回系統字），不要再加其他 CDN 或外部服務。
+- `index.html`：整個遊戲（HTML＋CSS＋JS 全在這一個檔案，約 1.4 MB）。不要拆檔、不要引入框架或建置工具。外部資源目前只有 Google Fonts 字型（連不上時退回系統字），不要再加其他 CDN 或外部服務。
 - `voice/manifest.json`：句子 → 語音檔對照。`zh`＝四位姐姐共用、`zhv.C`＝只有姐姐 C 錄的新句子、`en`＝英文（K）、`packs`＝聲音包索引。
-- `voice/<A|B|C|D>/zhNNN.mp3`、`voice/en/K/`、`voice/tg/`（台語）、`voice/*-pack.mp3`（聲音包）。
+- `voice/<A|B|C|D|E|G|H>/zhNNN.mp3`、`voice/en/K/`、`voice/en/R/`、`voice/tg/`（台語）、`voice/*-pack.mp3`（聲音包；超過 12 MB 的包遊戲不下載，改播單句檔，所以單句檔一定要都在）。
 - `tools/autotest/`：自動試玩（Playwright 模擬 iPad 觸控）。`tools/voice-check/`：發音檢查。`tools/check/`：快速檢查。
 
 ## 設計原則（不能破壞）

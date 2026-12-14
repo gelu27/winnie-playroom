@@ -1802,11 +1802,16 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   const enDir = (k) => { const v = enRecV(); return v === 'R' && !(clips.enR || {})[k] ? 'K' : v; };
   const enFile = (en) => { const k = enRecV() && enKey(en); return k ? `en/${enDir(k)}/` + clips.en[k] : null; };
   // 聲音包：manifest.packs = { 'en/K': { file: 'en-K-pack.mp3', idx: { 'en001.mp3': [起點, 長度] } } }，（一個大 mp3）下載一次後切成小段播放
-  // 只下載目前選用的聲音包（每包約 8MB），換聲音時再下載新的；還沒下載好之前先播單句檔
+  // 只下載目前選用的聲音包，換聲音時再下載新的；還沒下載好之前先播單句檔
+  // 2026-12-14：姐姐 A、C 的聲音包已長到 70 MB 以上，整包讀進記憶體對 iPad 太重（流量、記憶體）。
+  // 超過 PACK_MAX 的聲音包不下載，直接播單句檔（每句都在 voice/<聲音>/ 裡，瀏覽器會自己快取）
+  const PACK_MAX = 12 * 1048576;
+  const packBytes = (pk) => { let n = 0; for (const k in pk.idx) { const [a, b] = pk.idx[k]; if (a + b > n) n = a + b; } return n; };
   const packData = {}, packWant = {};
   const loadPack = (k) => {
     const pk = clips.packs && clips.packs[k];
     if (!pk || packWant[k]) return; packWant[k] = true;
+    if (packBytes(pk) > PACK_MAX) return;
     fetch('voice/' + pk.file).then(r => r.ok ? r.arrayBuffer() : null).then(b => { if (b) packData[k] = { buf: b, urls: {} }; else packWant[k] = false; }).catch(() => { packWant[k] = false; });
   };
   const loadPacks = () => { if (recDir()) loadPack(settings.rec); if (enRecV()) { loadPack('en/' + enRecV()); if (enRecV() === 'R') loadPack('en/K'); } };
