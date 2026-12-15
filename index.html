@@ -1951,9 +1951,11 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   }
   const lvStreak = {};
   // 2026-11 起：大家從 2 級開始（1 級太簡單），最高 4 級；舊紀錄低於 2 級的一次調到 2 級
+  // 2026-12-15 家長決定：新玩家每款都從 1 級（最簡單）開始；已經在玩的維持原本從 2 級起算，等級不變
+  if (settings.lvBase === undefined) { settings.lvBase = settings.lvMig2 ? 2 : 1; save('wt_settings', settings); }
   if (!settings.lvMig2) { for (const k of Object.keys(settings.lv)) settings.lv[k] = Math.max(2, settings.lv[k] || 2); for (const k of Object.keys(settings.lvMax)) if (settings.lvMax[k] === 3) delete settings.lvMax[k]; settings.lvMig2 = 1; save('wt_settings', settings); }
   const LV_TOP = 5;  // 2026-12：加第 5 級挑戰級（1～4 級內容不變）
-  const lvOf = (id) => settings.lvFix[id] || Math.min(settings.lv[id] || 2, settings.lvMax[id] || LV_TOP);
+  const lvOf = (id) => settings.lvFix[id] || Math.min(settings.lv[id] || settings.lvBase || 2, settings.lvMax[id] || LV_TOP);
   const lvStep = (d) => {
     const id = curGame; if (!id || settings.lvFix[id]) return;
     let st = lvStreak[id] || 0; st = d > 0 ? Math.max(st, 0) + 1 : Math.min(st, 0) - 1;
