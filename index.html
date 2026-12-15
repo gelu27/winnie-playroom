@@ -1742,7 +1742,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   // ---------- 儲存 ----------
   const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-  const settings = Object.assign({ lvCount: 1, stCount: 0, lvTidy: 1, stTidy: 0, lvColors: 1, stColors: 0, lvShapes: 1, stShapes: 0, play: 15, rest: 20, autoGo: true, dayMax: 60, hrs: [7, 20], night: false, sound: true, music: 'shuffle', musicVol: 1, level: 1, streak: 0, voice: 'sister', voiceName: '', rec: 'A', enRec: 'A' }, load('wt_settings', {}));
+  const settings = Object.assign({ lvCount: 1, stCount: 0, lvTidy: 1, stTidy: 0, lvColors: 1, stColors: 0, lvShapes: 1, stShapes: 0, play: 15, rest: 20, autoGo: true, dayMax: 60, hrs: [7, 20], night: false, sound: true, music: 'shuffle', musicVol: 1, level: 1, streak: 0, voice: 'sister', voiceName: '', rec: 'C', enRec: 'A' }, load('wt_settings', {}));
   // 舊的背景音樂（音樂盒、大自然、木琴）已移除，改成三首原創曲輪流
   if (['lullaby', 'nature', 'xylo'].includes(settings.music)) settings.music = 'shuffle';
   // 輕柔的姐姐聲：音調只微調，避免變得像機器
