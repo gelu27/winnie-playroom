@@ -304,6 +304,7 @@ h1 { font-size: clamp(28px, 5vw, 44px); margin: 0; font-weight: 400; letter-spac
 .dots-wrap .dot.done { fill: color-mix(in srgb, var(--wood) 75%, #fff); }
 .dots-wrap svg.fin .dotg { opacity: .25; transition: opacity 1s ease; }
 .dots-wrap .n { font: 6px var(--font); fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.dots-wrap .who .dshape { display: inline-block; width: 1em; height: 1em; } .dots-wrap .who .dshape svg { width: 100%; height: 100%; display: block; }
 .dots-wrap .who { position: absolute; transform: translate(-50%, -50%) scale(.6); font-size: clamp(110px, 28vh, 230px); line-height: 1; opacity: 0; transition: opacity 1s ease .3s, transform 1s ease .3s; pointer-events: none; }
 .dots-wrap .who.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 @keyframes pulse { 50% { transform: scale(1.25); } }
@@ -2462,7 +2463,9 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   const rotateTiles = (force) => {
     if (!settings.tileRotate && !force) return;
     if (!force && settings.tileWeek === weekNo()) return;
-    const log = load('wt_log', {}), ids = GAMES.map(g => g.id).filter(id => id !== 'safe' && id !== 'xmas');
+    // 進階遊戲（九九乘法、打字練習、日文五十音）對 4 歲偏難：家長自己放進選單的才會留著，輪替不會自動排進來
+    const ADV = ['mul', 'keys', 'kana'];
+    const log = load('wt_log', {}), ids = GAMES.map(g => g.id).filter(id => id !== 'safe' && id !== 'xmas' && (!ADV.includes(id) || settings.tiles.includes(id)));
     const keep = settings.tiles.filter(id => ids.includes(id)).sort((a, b) => ((log[b] || {}).p || 0) - ((log[a] || {}).p || 0)).slice(0, 5);
     const rest = ids.filter(id => !keep.includes(id)).sort((a, b) => ((log[a] || {}).last || 0) - ((log[b] || {}).last || 0) || Math.random() - .5);
     settings.tiles = [...keep, ...rest.slice(0, 10 - keep.length)];
@@ -3223,11 +3226,11 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   ];
   let dotsOrder = [];
   // 2026-12 優化：水彩紙底、木珠點點、手指拉出的鉛筆線、點錯會提示下一個、完成後整隻水彩圖出來
-  // 難度：1 級 8 點以內（剛開始 6 點）、2 級 6–12 點、3 級 10–17 點、4 級 14–20 點；3、4 級有時兩個兩個數（2、4、6…20）
+  // 難度：1 級 8 點以內（剛開始 3–5 點的形狀）、2 級 6–12 點、3 級 10–17 點、4 級 14–20 點；3、4 級有時兩個兩個數（2、4、6…20）
   const DOT_TINT = ['#F2D7A6', '#CFE0C3', '#F2C9C0', '#CADCE6', '#E6D3EA', '#F5E2B0'];
   const startDots = () => {
     const done = settings.dotsDone || 0, L = lvOf('dots');
-    const cap = L === 1 ? (done < 4 ? 6 : 8) : L === 2 ? 12 : L === 3 ? 17 : 20, low = L >= 4 ? 14 : L === 3 ? 10 : L === 2 ? 6 : 0;
+    const cap = L === 1 ? (done < 4 ? 5 : 8) : L === 2 ? 12 : L === 3 ? 17 : 20, low = L >= 4 ? 14 : L === 3 ? 10 : L === 2 ? 6 : 0;
     settings.dotsDone = done + 1; saveSettings();
     // 兩個兩個數（3、4 級四成的機會）：用 8–10 點的圖，數字最多到 20
     const by2 = L >= 3 && Math.random() < .4, step = by2 ? 2 : 1;
@@ -4310,6 +4313,9 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   const startNet = () => modeGame(NET);
 
   // ---------- 3. 數字連連看：多幾個小孩喜歡的東西 ----------
+  // 2026-12-15 盤點（4 歲入門）：1 級剛開始先連 3–5 點的形狀（三角形、正方形、菱形、五邊形），完成後出現形狀嵌板的木頭形狀
+  const dotShape = (n, pts) => { const sh = SHAPES.find(x => x.name === n); return { name: n, en: sh.en, pts, get pic() { return `<span class="dshape">${pieceSVG(sh)}</span>`; } }; };
+  OUTLINES.push(dotShape('三角形', [[50,10],[90,86],[10,86]]), dotShape('正方形', [[16,16],[84,16],[84,84],[16,84]]), dotShape('菱形', [[50,6],[90,50],[50,94],[10,50]]), dotShape('五邊形', [[50,8],[92,40],[76,90],[24,90],[8,40]]));
   OUTLINES.push(
     { name: '星星', en: 'Star', pic: '⭐', pts: Array.from({ length: 10 }, (_, k) => { const r = k % 2 ? 19 : 44, a = k * Math.PI / 5; return [Math.round(50 + r * Math.sin(a)), Math.round(54 - r * Math.cos(a))]; }) },
     { name: '愛心', en: 'Heart', pic: '❤️', pts: [[50,30],[62,16],[80,14],[92,28],[90,48],[72,70],[50,90],[28,70],[10,48],[8,28],[20,14],[38,16]] },
