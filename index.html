@@ -523,8 +523,8 @@ svg.ic { display: inline-block; vertical-align: middle; width: 1.2em; height: 1.
 .gate-top h2 { font-size: 24px; }
 .gate-msg { margin: 0; color: var(--soft); font-size: 17px; }
 .gate .q { font-size: 44px; padding: 14px 0; border-radius: 22px; background: color-mix(in srgb, var(--wood) 22%, var(--panel)); box-shadow: var(--sink); letter-spacing: 2px; }
-.gate .answers { gap: 12px; }
-.gate .answers button { min-height: 72px; font-size: 30px; border-radius: 22px; box-shadow: var(--lift); color: var(--ink); }
+.gate .answers { gap: 10px; grid-template-columns: repeat(4, 1fr); }
+.gate .answers button { min-height: 60px; font-size: 26px; padding: 8px 4px; border-radius: 22px; box-shadow: var(--lift); color: var(--ink); }
 .gate .answers button.no { animation: nope .45s ease; background: color-mix(in srgb, var(--wood) 30%, var(--panel)); }
 /* 直立 iPad、手機：分類改到上面一排 */
 @media (max-width: 760px), (orientation: portrait) {
@@ -8022,7 +8022,8 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     bedPlayed++; const t = bedTok;
     logDone();
     const N = settings.bedN || 1;
-    if (bedPlayed < N) { setTimeout(() => { if (t === bedTok) { bedLine('我們再聽一個故事', () => { if (t === bedTok) bedList(); }); } }, 2500); return; }
+    const timeUp = !!(session && session.end && !session.restEnd && session.end <= Date.now()); // 時間到了：只講完這一篇
+    if (bedPlayed < N && !timeUp) { setTimeout(() => { if (t === bedTok) { bedLine('我們再聽一個故事', () => { if (t === bedTok) bedList(); }); } }, 2500); return; }
     // 晚安：畫面慢慢變全黑；點一下才會回來
     const body = $('bedBody');
     body.innerHTML = '<div class="bedstage"><div class="bedpic in">🌙</div></div>';
@@ -9399,6 +9400,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     enterRest(true); return true;
   };
   const REST_STEPS = ['看看窗外遠遠的地方', '眨眨眼睛', '伸伸懶腰', '閉上眼睛休息一下'];
+  const REST_MORE = ['深呼吸', '看看窗外遠遠的地方', '伸伸懶腰', '眨眨眼睛', '閉上眼睛休息一下']; // 都是已經錄好的句子
   let restSpoken = -1;
   const enterRest = (fresh) => {
     graceUntil = null; roundActive = false;
@@ -9437,10 +9439,12 @@ body:has(#bed:not([hidden])) { background: #12161F; }
       [...dots.children].forEach((d, i) => d.classList.toggle('on', i < on));
       const elapsed = total - left;
       const step = Math.floor(elapsed / 20000);
-      if (step < REST_STEPS.length) {
-        $('restStep').textContent = REST_STEPS[step];
-        if (step !== restSpoken && elapsed > 3000) { restSpoken = step; say(REST_STEPS[step]); }
-      } else { $('restStep').textContent = '好好休息，等一下再玩'; }
+      // 前 80 秒每 20 秒一個小任務；之後每 2.5 分鐘再輕輕提醒一個（深呼吸、看遠方…），不讓休息只剩靜止畫面
+      let k, line;
+      if (step < REST_STEPS.length) { k = step; line = REST_STEPS[step]; }
+      else { const j = Math.floor((elapsed - 80000) / 150000); k = 100 + j; line = REST_MORE[j % REST_MORE.length]; }
+      $('restStep').textContent = line;
+      if (k !== restSpoken && elapsed > 3000) { restSpoken = k; say(line); }
     }
   };
   setInterval(tick, 1000);
@@ -9453,10 +9457,11 @@ body:has(#bed:not([hidden])) { background: #12161F; }
 
   const sheet = $('sheet');
   const close = () => { sheet.hidden = true; sheet.innerHTML = ''; sheet.classList.remove('pn-on'); delete sheet.dataset.tab; };
-  // 家長確認：答錯一次就關掉，要等一下才能再試（30 秒、60 秒、120 秒…），小孩亂點很難打開
+  // 家長確認：12 個選項；家長按錯第一次只換一題，第二次錯才關掉並等一下（30 秒、60 秒、120 秒…）。
+  // 兩次機會、每次 12 選 1，小孩亂點打開的機率（約 16%）和原本 6 選 1 一次差不多。
   let gateFails = load('wt_gate', { n: 0, until: 0 });
   const gateCard = (inner) => `<div class="card gate" role="dialog" aria-modal="true" aria-labelledby="gT"><div class="gate-top"><span aria-hidden="true" style="font-size:28px">🔑</span><h2 id="gT">家長確認</h2></div>${inner}</div>`;
-  const openGate = (onOk) => {
+  const openGate = (onOk, retry) => {
     sheet.classList.remove('pn-on');
     const wait = Math.ceil((gateFails.until - Date.now()) / 1000);
     if (wait > 0) {
@@ -9464,8 +9469,8 @@ body:has(#bed:not([hidden])) { background: #12161F; }
       sheet.hidden = false; $('gx').addEventListener('click', close); return;
     }
     const a = 11 + Math.floor(Math.random() * 30), b = 11 + Math.floor(Math.random() * 30), ans = a + b;
-    const opts = shuffle([ans, ans + 10, ans - 1, ans + 2, ans - 10, ans + 1]);
-    sheet.innerHTML = gateCard(`<p class="gate-msg">算一算，答對就能打開設定</p><div class="q">${a} + ${b} = ?</div>
+    const opts = shuffle([0, 1, -1, 2, -2, 9, -9, 10, -10, 11, -11, 20].map(d => ans + d));
+    sheet.innerHTML = gateCard(`<p class="gate-msg">${retry ? '答案不對，換一題再試一次' : '算一算，答對就能打開設定'}</p><div class="q">${a} + ${b} = ?</div>
       <div class="answers">${opts.map(o => `<button data-v="${o}">${o}</button>`).join('')}</div>
       <p class="wrong-note" id="wn"></p><button class="act plain" id="gx">取消</button>`);
     sheet.hidden = false;
@@ -9474,6 +9479,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
       if (used) return; used = true;
       if (+btn.dataset.v === ans) { gateFails = { n: 0, until: 0 }; save('wt_gate', gateFails); close(); onOk(); return; }
       btn.classList.add('no');
+      if (!retry) { $('wn').textContent = '答案不對，換一題'; setTimeout(() => { if (!sheet.hidden) openGate(onOk, true); }, 1200); return; }
       gateFails.n++; gateFails.until = Date.now() + 30000 * Math.pow(2, Math.min(gateFails.n - 1, 4)); save('wt_gate', gateFails);
       $('wn').textContent = `答案不對，${Math.round((gateFails.until - Date.now()) / 1000)} 秒後才能再試`;
       setTimeout(close, 1800);
