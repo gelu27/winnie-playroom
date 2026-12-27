@@ -16,3 +16,7 @@ node tools/autotest/scen.js
 結果寫在 `tools/autotest/out/`、`tools/autotest/scen/`（已加入 .gitignore）。
 限制：瀏覽器是 Chromium 不是 iPad Safari；雲端環境沒有喇叭，只能記錄播了哪個音檔，
 聽不到唸得對不對。發音要另外用語音辨識檢查（見 `tools/voice-check/`）。
+
+## 塗鴉與上色專項測試
+`node tools/autotest/draw.js`（要先開本機伺服器）：自由畫畫（筆刷、對稱、橡皮擦、上一步、清除、轉向保留）、
+幫它上色（12 張全塗完）、照樣上色與描一描（1～5 級，含故意塗錯／亂畫）。截圖放在 `tools/autotest/out/`。
