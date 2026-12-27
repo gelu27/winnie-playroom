@@ -631,6 +631,21 @@ svg.ic { display: inline-block; vertical-align: middle; width: 1.2em; height: 1.
 .dtool.dok { background: color-mix(in srgb, var(--ok) 45%, var(--panel)); }
 .dsep { width: 8px; }
 @media (max-height: 520px) { .dsw { width: 46px; height: 46px; } .dtool { min-width: 46px; min-height: 46px; font-size: 22px; } .drwbar { gap: 6px; } }
+@keyframes rgshake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-1.4px); } 75% { transform: translateX(1.4px); } }
+.rg.shake { animation: rgshake .3s ease-in-out; }
+.ccopy { flex: 1; min-height: 0; width: 100%; display: flex; gap: 3vw; justify-content: center; align-items: center; }
+.ccopy svg { display: block; background: #F6EFE0; border-radius: 22px; box-shadow: var(--sink); touch-action: manipulation; aspect-ratio: 1/1; }
+.ccopy .cm { height: 100%; max-width: 56%; }
+.ccopy .cs { height: 56%; max-width: 38%; transition: opacity .8s; }
+.ccopy .cs.hide { opacity: .05; }
+.ccopy .cs .rg { pointer-events: none; }
+.trbox { flex: 1; min-height: 0; width: 100%; display: flex; justify-content: center; align-items: center; }
+.trwrap { position: relative; height: 100%; aspect-ratio: 1/1; max-width: 100%; background: #FBF6EA; border-radius: 22px; box-shadow: var(--sink); overflow: hidden; }
+.trg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.trwrap .drwcv { z-index: 1; }
+.tgs { animation: tgpulse 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes tgpulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+@media (prefers-reduced-motion: reduce) { .tgs { animation: none; } }
 .seg { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 .seg button { border: none; border-radius: 22px; background: var(--panel); padding: 10px 22px; font-size: 22px; box-shadow: var(--lift); cursor: pointer; min-height: 64px; min-width: 64px; }
 .seg button.on { outline: 3px solid var(--wood); background: color-mix(in srgb, var(--sun) 25%, var(--panel)); }
@@ -5815,75 +5830,145 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   } } };
   const startSandp = () => modeGame(SANDP);
 
-  // ---------- 塗鴉與上色：自由畫畫＋幫圖案上色（不計分、不出題；畫好了按 ✔） ----------
+  // ---------- 塗鴉與上色：自由畫畫、幫它上色、照樣上色、描一描（不計分、不責備；畫好了按 ✔） ----------
   const DRAW_COLORS = [['紅色', '#C9776B'], ['橘色', '#DE9A5E'], ['黃色', '#DDBF6A'], ['綠色', '#86AA82'], ['藍色', '#7E9CC0'], ['紫色', '#A897BC'], ['粉紅色', '#E3A3B2'], ['咖啡色', '#9A7050'], ['灰色', '#8E8A84']];
   const DRAW_PAPER = '#FBF6EA', DRAW_INK = '#7A6552';
   const drawBar = (tray, state, extra) => {
-    tray.innerHTML = `<div class="drwbar">${DRAW_COLORS.map(([n, c], i) => `<button class="dsw${i === state.ci ? ' on' : ''}" data-i="${i}" style="--c:${c}" aria-label="${n}"></button>`).join('')}${extra}</div>`;
+    tray.innerHTML = `<div class="drwbar">${DRAW_COLORS.map(([n, c], i) => `<button class="dsw${i === state.ci ? ' on' : ''}" data-i="${i}" style="--c:${c}" aria-label="${n}"></button>`).join('')}${extra || ''}</div>`;
     const sws = [...tray.querySelectorAll('.dsw')];
     sws.forEach((b, i) => b.addEventListener('click', () => {
       state.ci = i; state.erase = false; sws.forEach(x => x.classList.toggle('on', x === b));
       ding(500 + i * 60); say(DRAW_COLORS[i][0]); if (state.onPick) state.onPick();
     }));
-    return tray;
+    return sws;
   };
+  // 畫板：手指畫線（平滑曲線）、彩色筆／蠟筆／彩虹筆、對稱、橡皮擦、上一步；畫面轉向時保留畫好的圖
+  const drawPad = (wrap, cv, st, hooks) => {
+    hooks = hooks || {};
+    const cx = cv.getContext('2d'), stack = [];
+    const fit = () => {
+      const r = wrap.getBoundingClientRect(), d = Math.min(1.5, window.devicePixelRatio || 1);
+      const w = Math.max(100, Math.round(r.width * d)), h = Math.max(100, Math.round(r.height * d));
+      if (cv.width === w && cv.height === h) return;
+      let old = null;
+      if (cv.width > 300 && cv.height > 100) { old = document.createElement('canvas'); old.width = cv.width; old.height = cv.height; old.getContext('2d').drawImage(cv, 0, 0); }
+      cv.width = w; cv.height = h; stack.length = 0;
+      if (old) cx.drawImage(old, 0, 0, w, h);
+    };
+    requestAnimationFrame(fit);
+    const onResize = () => { if (!cv.isConnected) return window.removeEventListener('resize', onResize); fit(); };
+    window.addEventListener('resize', onResize);
+    const sc = () => cv.width / (cv.getBoundingClientRect().width || 1);
+    const pos = (e) => { const r = cv.getBoundingClientRect(), k = sc(); return [(e.clientX - r.left) * k, (e.clientY - r.top) * k]; };
+    let down = false, prev = null, mid = null, dist = 0;
+    const colorNow = () => st.brush === 'rainbow' ? DRAW_COLORS[Math.floor(dist / (34 * sc())) % DRAW_COLORS.length][1] : DRAW_COLORS[st.ci][1];
+    const setup = () => {
+      cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.globalCompositeOperation = st.erase ? 'destination-out' : 'source-over';
+      cx.strokeStyle = cx.fillStyle = colorNow(); cx.lineWidth = (st.erase ? st.size * 1.8 : st.size) * sc();
+    };
+    const flip = (p) => [cv.width - p[0], p[1]];
+    const speckle = (p) => {
+      if (st.brush !== 'crayon' || st.erase) return;
+      const k = sc(), R = cx.lineWidth / 2;
+      cx.save(); cx.globalCompositeOperation = 'destination-out';
+      for (let i = 0; i < 4; i++) { const a = Math.random() * 6.3, d = Math.random() * R; cx.beginPath(); cx.arc(p[0] + Math.cos(a) * d, p[1] + Math.sin(a) * d, (0.7 + Math.random() * 1.2) * k, 0, 7); cx.fill(); }
+      cx.restore();
+    };
+    const curve = (a, c, b) => { cx.beginPath(); cx.moveTo(a[0], a[1]); cx.quadraticCurveTo(c[0], c[1], b[0], b[1]); cx.stroke(); speckle(b); };
+    const dot = (p) => { cx.beginPath(); cx.arc(p[0], p[1], cx.lineWidth / 2, 0, 7); cx.fill(); };
+    const norm = (p) => [p[0] / cv.width * 100, p[1] / cv.height * 100];
+    cv.addEventListener('pointerdown', (e) => {
+      e.preventDefault(); if (down || (hooks.locked && hooks.locked())) return; down = true; try { cv.setPointerCapture(e.pointerId); } catch {}
+      if (stack.length >= 8) stack.shift(); stack.push(cx.getImageData(0, 0, cv.width, cv.height));
+      prev = mid = pos(e); dist = 0; setup(); dot(prev); if (st.mirror) dot(flip(prev)); speckle(prev);
+      st.drawn = true; if (hooks.onPoint) hooks.onPoint(norm(prev));
+    });
+    cv.addEventListener('pointermove', (e) => {
+      if (!down) return; e.preventDefault();
+      const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+      for (const ev of (evs.length ? evs : [e])) {
+        const p = pos(ev), m = [(prev[0] + p[0]) / 2, (prev[1] + p[1]) / 2];
+        dist += Math.hypot(p[0] - prev[0], p[1] - prev[1]); setup();
+        curve(mid, prev, m); if (st.mirror) curve(flip(mid), flip(prev), flip(m));
+        mid = m; prev = p; if (hooks.onPoint) hooks.onPoint(norm(p));
+      }
+    });
+    const up = () => { if (!down) return; down = false; if (hooks.onEnd) hooks.onEnd(); };
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => cv.addEventListener(t, up));
+    return {
+      fit,
+      undo: () => { const s = stack.pop(); if (!s) return false; cx.globalCompositeOperation = 'source-over'; cx.putImageData(s, 0, 0); return true; },
+      clear: (keep) => { if (keep) { if (stack.length >= 8) stack.shift(); stack.push(cx.getImageData(0, 0, cv.width, cv.height)); } cx.globalCompositeOperation = 'source-over'; cx.clearRect(0, 0, cv.width, cv.height); },
+    };
+  };
+  // 9 張原創簡單圖：r＝可以上色的區塊（後面的蓋在前面上），f＝不能上色的細節；順序＝先畫後面的
+  const sunR = (x, y) => `<path d="M${x} ${y - 14}V${y - 11}M${x} ${y + 11}V${y + 14}M${x - 14} ${y}H${x - 11}M${x + 11} ${y}H${x + 14}" stroke="#7A6552" stroke-width="2" stroke-linecap="round" fill="none"/>`;
   const DRAW_PICS = [
-    { name: '小魚', r: ['<ellipse cx="45" cy="52" rx="30" ry="20"/>', '<path d="M72 52L94 34V70Z"/>', '<path d="M34 34Q46 20 58 34Z"/>', '<circle cx="20" cy="82" r="7"/>', '<circle cx="34" cy="88" r="5"/>'], f: '<circle cx="28" cy="46" r="3" fill="#4A3628"/>' },
-    { name: '小貓', r: ['<path d="M24 36L26 12L44 28Z"/>', '<path d="M76 36L74 12L56 28Z"/>', '<ellipse cx="50" cy="80" rx="26" ry="16"/>', '<circle cx="50" cy="48" r="26"/>', '<path d="M74 82Q96 80 92 56Q88 70 74 70Z"/>'], f: '<circle cx="40" cy="46" r="3" fill="#4A3628"/><circle cx="60" cy="46" r="3" fill="#4A3628"/><path d="M46 56L54 56L50 61Z" fill="#C98B8B"/>' },
-    { name: '房子', r: ['<rect x="22" y="46" width="56" height="42"/>', '<path d="M14 48L50 14L86 48Z"/>', '<rect x="42" y="62" width="16" height="26"/>', '<rect x="26" y="54" width="12" height="12"/>', '<circle cx="86" cy="16" r="9"/>', '<rect x="64" y="22" width="9" height="16"/>'], f: '' },
-    { name: '花', r: ['<ellipse cx="50" cy="22" rx="11" ry="15"/>', '<ellipse cx="73" cy="38" rx="15" ry="11"/>', '<ellipse cx="64" cy="64" rx="11" ry="15" transform="rotate(30 64 64)"/>', '<ellipse cx="36" cy="64" rx="11" ry="15" transform="rotate(-30 36 64)"/>', '<ellipse cx="27" cy="38" rx="15" ry="11"/>', '<circle cx="50" cy="45" r="11"/>', '<path d="M47 60H53V94H47Z"/>', '<path d="M53 80Q74 70 80 86Q64 94 53 84Z"/>'], f: '' },
-    { name: '蝴蝶', r: ['<path d="M48 48Q30 6 12 22Q6 44 48 52Z"/>', '<path d="M52 48Q70 6 88 22Q94 44 52 52Z"/>', '<path d="M48 54Q16 56 20 82Q34 92 48 62Z"/>', '<path d="M52 54Q84 56 80 82Q66 92 52 62Z"/>', '<ellipse cx="50" cy="52" rx="5" ry="22"/>'], f: '<path d="M48 30Q42 16 36 14M52 30Q58 16 64 14" fill="none" stroke="#7A6552" stroke-width="2"/>' },
-    { name: '小兔子', r: ['<ellipse cx="38" cy="20" rx="8" ry="20"/>', '<ellipse cx="62" cy="20" rx="8" ry="20"/>', '<ellipse cx="50" cy="80" rx="24" ry="16"/>', '<circle cx="50" cy="50" r="24"/>', '<circle cx="80" cy="84" r="9"/>'], f: '<circle cx="42" cy="48" r="3" fill="#4A3628"/><circle cx="58" cy="48" r="3" fill="#4A3628"/><path d="M47 56L53 56L50 60Z" fill="#C98B8B"/>' },
+    { name: '小魚', r: ['<path d="M72 52L94 34V70Z"/>', '<path d="M30 38Q46 2 62 38Z"/>', '<ellipse cx="45" cy="52" rx="30" ry="20"/>', '<circle cx="20" cy="82" r="7"/>', '<circle cx="34" cy="88" r="5"/>'], f: '<circle cx="28" cy="46" r="3" fill="#4A3628"/>' },
+    { name: '小貓', r: ['<path d="M74 82Q96 80 92 56Q88 70 74 70Z"/>', '<path d="M24 36L26 12L44 28Z"/>', '<path d="M76 36L74 12L56 28Z"/>', '<ellipse cx="50" cy="80" rx="26" ry="16"/>', '<circle cx="50" cy="48" r="26"/>'], f: '<circle cx="40" cy="46" r="3" fill="#4A3628"/><circle cx="60" cy="46" r="3" fill="#4A3628"/><path d="M46 56L54 56L50 61Z" fill="#C98B8B"/>' },
+    { name: '房子', r: ['<rect x="64" y="22" width="9" height="16"/>', '<rect x="22" y="46" width="56" height="42"/>', '<path d="M14 48L50 14L86 48Z"/>', '<rect x="42" y="62" width="16" height="26"/>', '<rect x="26" y="54" width="12" height="12"/>', '<circle cx="86" cy="16" r="7"/>'], f: sunR(86, 16) },
+    { name: '花', r: ['<path d="M47 60H53V94H47Z"/>', '<path d="M53 80Q74 70 80 86Q64 94 53 84Z"/>', '<ellipse cx="50" cy="22" rx="11" ry="15"/>', '<ellipse cx="73" cy="38" rx="15" ry="11"/>', '<ellipse cx="64" cy="64" rx="11" ry="15" transform="rotate(30 64 64)"/>', '<ellipse cx="36" cy="64" rx="11" ry="15" transform="rotate(-30 36 64)"/>', '<ellipse cx="27" cy="38" rx="15" ry="11"/>', '<circle cx="50" cy="45" r="11"/>'], f: '' },
+    { name: '蝴蝶', r: ['<path d="M48 48Q30 6 12 22Q6 44 48 52Z"/>', '<path d="M52 48Q70 6 88 22Q94 44 52 52Z"/>', '<path d="M48 54Q16 56 20 82Q34 92 48 62Z"/>', '<path d="M52 54Q84 56 80 82Q66 92 52 62Z"/>', '<ellipse cx="50" cy="52" rx="5" ry="22"/>'], f: '<path d="M48 30Q42 16 36 14M52 30Q58 16 64 14" fill="none" stroke="#7A6552" stroke-width="2" stroke-linecap="round"/>' },
+    { name: '小兔子', r: ['<circle cx="80" cy="84" r="9"/>', '<ellipse cx="38" cy="24" rx="8" ry="18"/>', '<ellipse cx="62" cy="24" rx="8" ry="18"/>', '<ellipse cx="50" cy="80" rx="24" ry="16"/>', '<circle cx="50" cy="52" r="24"/>'], f: '<circle cx="42" cy="50" r="3" fill="#4A3628"/><circle cx="58" cy="50" r="3" fill="#4A3628"/><path d="M47 58L53 58L50 62Z" fill="#C98B8B"/>' },
     { name: '汽車', r: ['<path d="M10 62V50Q10 44 18 44H30L40 28H62L74 44H86Q92 44 92 52V62Z"/>', '<path d="M36 44L43 33H50V44Z"/>', '<path d="M54 44V33H60L68 44Z"/>', '<circle cx="28" cy="68" r="12"/>', '<circle cx="74" cy="68" r="12"/>'], f: '' },
-    { name: '樹', r: ['<rect x="44" y="56" width="12" height="38"/>', '<circle cx="50" cy="34" r="26"/>', '<circle cx="40" cy="30" r="7"/>', '<circle cx="60" cy="40" r="7"/>', '<circle cx="14" cy="14" r="9"/>'], f: '' },
-    { name: '小雞', r: ['<ellipse cx="50" cy="66" rx="30" ry="24"/>', '<circle cx="50" cy="32" r="20"/>', '<path d="M68 30L84 36L68 42Z"/>', '<ellipse cx="38" cy="68" rx="10" ry="14"/>'], f: '<circle cx="44" cy="28" r="3" fill="#4A3628"/><path d="M40 90L36 98M52 90L52 98M64 90L68 98" fill="none" stroke="#7A6552" stroke-width="3" stroke-linecap="round"/>' },
+    { name: '樹', r: ['<rect x="44" y="56" width="12" height="38"/>', '<circle cx="50" cy="34" r="26"/>', '<circle cx="40" cy="30" r="7"/>', '<circle cx="60" cy="40" r="7"/>', '<circle cx="14" cy="14" r="7"/>'], f: sunR(14, 14) },
+    { name: '小雞', r: ['<path d="M68 30L84 36L68 42Z"/>', '<ellipse cx="50" cy="66" rx="30" ry="24"/>', '<circle cx="50" cy="32" r="20"/>', '<ellipse cx="38" cy="68" rx="10" ry="14"/>'], f: '<circle cx="44" cy="28" r="3" fill="#4A3628"/><path d="M40 90L36 97M52 90L52 97M64 90L68 97" fill="none" stroke="#7A6552" stroke-width="3" stroke-linecap="round"/>' },
+    { name: '小熊', r: ['<circle cx="28" cy="28" r="10"/>', '<circle cx="72" cy="28" r="10"/>', '<ellipse cx="50" cy="80" rx="26" ry="16"/>', '<circle cx="50" cy="48" r="26"/>', '<circle cx="28" cy="28" r="4.5"/>', '<circle cx="72" cy="28" r="4.5"/>', '<ellipse cx="50" cy="57" rx="11" ry="8"/>'], f: '<circle cx="40" cy="42" r="3" fill="#4A3628"/><circle cx="60" cy="42" r="3" fill="#4A3628"/><ellipse cx="50" cy="54" rx="3.4" ry="2.4" fill="#4A3628"/>' },
+    { name: '冰淇淋', r: ['<path d="M32 52L68 52L50 94Z"/>', '<ellipse cx="50" cy="50" rx="25" ry="11"/>', '<circle cx="50" cy="34" r="20"/>', '<circle cx="50" cy="11" r="6"/>'], f: '<path d="M40 60L55 74M50 56L60 70M60 58L44 76M44 56L52 68" fill="none" stroke="#7A6552" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>' },
+    { name: '帆船', r: ['<circle cx="82" cy="18" r="9"/>', '<path d="M52 16L52 62L84 62Z"/>', '<path d="M44 22L44 62L18 62Z"/>', '<rect x="46" y="12" width="4" height="52"/>', '<path d="M14 66H86L74 86H26Z"/>'], f: '<path d="M6 92Q14 86 22 92T38 92T54 92T70 92T86 92T98 92" fill="none" stroke="#7E9CC0" stroke-width="2.4" stroke-linecap="round"/>' },
   ];
+  const drawPicSvg = (p, cls, fillOf) => `<svg viewBox="0 0 100 100" role="img" aria-label="${p.name}" class="${cls}">${p.r.map((s, i) => s.replace(/^<(\w+)/, `<$1 class="rg" data-i="${i}" fill="${fillOf(i)}" stroke="${DRAW_INK}" stroke-width="2.4" stroke-linejoin="round"`)).join('')}${p.f}</svg>`;
+  // 「描一描」的線條：座標 0～100
+  const dPts = (pts, closed, step = 1.6) => {
+    const out = [], n = pts.length;
+    for (let i = 0; i < (closed ? n : n - 1); i++) {
+      const a = pts[i], b = pts[(i + 1) % n], k = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / step));
+      for (let j = 0; j < k; j++) out.push([a[0] + (b[0] - a[0]) * j / k, a[1] + (b[1] - a[1]) * j / k]);
+    }
+    if (!closed) out.push(pts[n - 1]);
+    return out;
+  };
+  const dCurve = (f, n, closed) => dPts(Array.from({ length: n + 1 }, (_, i) => f(i / n)), !!closed);
+  const DRAW_SHAPES = {
+    line: { pts: dPts([[14, 50], [86, 50]]) },
+    circle: { name: '圓形', closed: 1, pts: dCurve(t => [50 + 34 * Math.cos(t * 6.2832 - 1.5708), 50 + 34 * Math.sin(t * 6.2832 - 1.5708)], 90, 1) },
+    square: { name: '正方形', closed: 1, pts: dPts([[18, 18], [82, 18], [82, 82], [18, 82]], true) },
+    triangle: { name: '三角形', closed: 1, pts: dPts([[50, 14], [86, 82], [14, 82]], true) },
+    wave: { pts: dCurve(t => [10 + 80 * t, 50 + 16 * Math.sin(t * 12.566)], 90) },
+    zigzag: { pts: dPts([[10, 70], [26, 30], [42, 70], [58, 30], [74, 70], [90, 30]]) },
+    heart: { name: '愛心', closed: 1, pts: dCurve(t => { const a = t * 6.2832; return [50 + 2.1 * 16 * Math.pow(Math.sin(a), 3), 48 - 2.1 * (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a))]; }, 100, 1) },
+    star: { name: '星星', closed: 1, pts: dPts([0, 1, 2, 3, 4].map(k => { const a = (-90 + 144 * k) * Math.PI / 180; return [50 + 38 * Math.cos(a), 54 + 38 * Math.sin(a)]; }), true) },
+    spiral: { pts: dCurve(t => { const a = t * 15.708, r = 4 + 32 * t; return [50 + r * Math.cos(a), 50 + r * Math.sin(a)]; }, 140) },
+    house: { name: '房子', closed: 1, pts: dPts([[20, 86], [20, 48], [50, 16], [80, 48], [80, 86]], true) },
+  };
+  const DRAW_TRACE_LV = [['line', 'circle', 'square'], ['circle', 'square', 'triangle', 'wave'], ['triangle', 'wave', 'zigzag', 'heart'], ['heart', 'star', 'spiral', 'zigzag'], ['star', 'spiral', 'house', 'heart']];
   let drawPic = -1;
-  const DRAW = { modes: [['free', '🖍️ 自由畫畫'], ['fill', '🎨 幫它上色']], run: {
+  const DRAW = { modes: [['free', '🖍️ 自由畫畫'], ['fill', '🎨 幫它上色'], ['copy', '🔍 照樣上色'], ['trace', '✏️ 描一描']], run: {
     free: (stage, tray, again) => {
-      const st = { ci: 4, size: 22, erase: false };
+      const st = { ci: 4, size: 22, erase: false, brush: 'marker', mirror: false, drawn: false };
       stage.innerHTML = `<div class="drwwrap"><canvas class="drwcv" aria-label="畫布"></canvas></div>`;
-      const wrap = stage.querySelector('.drwwrap'), cv = stage.querySelector('canvas'), cx = cv.getContext('2d');
-      const stack = []; let drawn = false;
-      const fit = () => {
-        const r = wrap.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
-        cv.width = Math.max(100, Math.round(r.width * d)); cv.height = Math.max(100, Math.round(r.height * d));
-        cx.lineCap = 'round'; cx.lineJoin = 'round';
-      };
-      requestAnimationFrame(fit);
-      const sc = () => cv.width / (cv.getBoundingClientRect().width || 1);
-      const pos = (e) => { const r = cv.getBoundingClientRect(), k = sc(); return [(e.clientX - r.left) * k, (e.clientY - r.top) * k]; };
-      let last = null, down = false;
-      const setup = () => { cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.globalCompositeOperation = st.erase ? 'destination-out' : 'source-over'; cx.strokeStyle = cx.fillStyle = DRAW_COLORS[st.ci][1]; cx.lineWidth = (st.erase ? st.size * 1.8 : st.size) * sc(); };
-      cv.addEventListener('pointerdown', (e) => {
-        e.preventDefault(); if (down) return; down = true; try { cv.setPointerCapture(e.pointerId); } catch {}
-        if (stack.length >= 12) stack.shift(); stack.push(cx.getImageData(0, 0, cv.width, cv.height));
-        setup(); last = pos(e); cx.beginPath(); cx.arc(last[0], last[1], cx.lineWidth / 2, 0, 7); cx.fill(); drawn = true;
-      });
-      cv.addEventListener('pointermove', (e) => {
-        if (!down) return; e.preventDefault();
-        const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
-        for (const ev of (evs.length ? evs : [e])) { const p = pos(ev); cx.beginPath(); cx.moveTo(last[0], last[1]); cx.lineTo(p[0], p[1]); cx.stroke(); last = p; }
-      });
-      const up = () => { down = false; last = null; };
-      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => cv.addEventListener(t, up));
-      drawBar(tray, st, `<span class="dsep"></span>${[10, 22, 40].map(s => `<button class="dtool dsz${s === st.size ? ' on' : ''}" data-s="${s}" aria-label="筆的粗細"><i style="width:${Math.round(s * .6 + 8)}px;height:${Math.round(s * .6 + 8)}px"></i></button>`).join('')}<button class="dtool" id="dErase" aria-label="橡皮擦">🧽</button><button class="dtool" id="dUndo" aria-label="上一步">↩️</button><button class="dtool" id="dClear" aria-label="全部擦掉">🗑️</button><button class="dtool dok" id="dDone" aria-label="畫好了">✔</button>`);
+      const pad = drawPad(stage.querySelector('.drwwrap'), stage.querySelector('canvas'), st);
+      const BR = [['marker', '🖊️', '彩色筆'], ['crayon', '🖍️', '蠟筆'], ['rainbow', '🌈', '彩虹筆']];
+      drawBar(tray, st, `<span class="dsep"></span>${BR.map(([b, ic, n]) => `<button class="dtool dbr${b === st.brush ? ' on' : ''}" data-b="${b}" aria-label="${n}">${ic}</button>`).join('')}<button class="dtool" id="dMirror" aria-label="對稱畫">🦋</button><span class="dsep"></span>${[10, 22, 40].map(s => `<button class="dtool dsz${s === st.size ? ' on' : ''}" data-s="${s}" aria-label="筆的粗細"><i style="width:${Math.round(s * .6 + 8)}px;height:${Math.round(s * .6 + 8)}px"></i></button>`).join('')}<button class="dtool" id="dErase" aria-label="橡皮擦">🧽</button><button class="dtool" id="dUndo" aria-label="上一步">↩️</button><button class="dtool" id="dClear" aria-label="全部擦掉">🗑️</button><button class="dtool dok" id="dDone" aria-label="畫好了">✔</button>`);
+      const brs = [...tray.querySelectorAll('.dbr')], er = tray.querySelector('#dErase'), mi = tray.querySelector('#dMirror');
+      const showBr = () => brs.forEach(x => x.classList.toggle('on', !st.erase && x.dataset.b === st.brush));
+      brs.forEach(b => b.addEventListener('click', () => { st.brush = b.dataset.b; st.erase = false; er.classList.remove('on'); showBr(); ding(540); }));
+      mi.addEventListener('click', () => { st.mirror = !st.mirror; mi.classList.toggle('on', st.mirror); ding(st.mirror ? 640 : 480); });
       tray.querySelectorAll('.dsz').forEach(b => b.addEventListener('click', () => { st.size = +b.dataset.s; tray.querySelectorAll('.dsz').forEach(x => x.classList.toggle('on', x === b)); ding(600); }));
-      const er = tray.querySelector('#dErase');
-      er.addEventListener('click', () => { st.erase = !st.erase; er.classList.toggle('on', st.erase); tray.querySelectorAll('.dsw').forEach(x => x.classList.toggle('on', !st.erase && +x.dataset.i === st.ci)); ding(420); });
-      st.onPick = () => { er.classList.remove('on'); };
-      tray.querySelector('#dUndo').addEventListener('click', () => { const s = stack.pop(); if (s) { cx.globalCompositeOperation = 'source-over'; cx.putImageData(s, 0, 0); ding(520); } });
+      er.addEventListener('click', () => { st.erase = !st.erase; er.classList.toggle('on', st.erase); showBr(); tray.querySelectorAll('.dsw').forEach(x => x.classList.toggle('on', !st.erase && +x.dataset.i === st.ci)); ding(420); });
+      st.onPick = () => { er.classList.remove('on'); if (st.brush === 'rainbow') st.brush = 'marker'; showBr(); };
+      tray.querySelector('#dUndo').addEventListener('click', () => { if (pad.undo()) ding(520); });
       let armed = 0; const clr = tray.querySelector('#dClear');
       clr.addEventListener('click', () => {
         if (!armed) { armed = 1; clr.classList.add('on'); ding(400); setTimeout(() => { armed = 0; clr.classList.remove('on'); }, 2500); return; }
-        armed = 0; clr.classList.remove('on'); stack.push(cx.getImageData(0, 0, cv.width, cv.height)); cx.globalCompositeOperation = 'source-over'; cx.clearRect(0, 0, cv.width, cv.height); ding(380);
+        armed = 0; clr.classList.remove('on'); pad.clear(true); ding(380);
       });
-      tray.querySelector('#dDone').addEventListener('click', () => { if (drawn) say('好漂亮'); tray.innerHTML = ''; later(() => finishFree(again), 900); });
+      tray.querySelector('#dDone').addEventListener('click', () => { if (st.drawn) say('好漂亮'); tray.innerHTML = ''; later(() => finishFree(again), 900); });
       roundActive = true;
     },
     fill: (stage, tray, again) => {
       const p = DRAW_PICS[drawPic = (drawPic + 1) % DRAW_PICS.length], st = { ci: 0 };
-      stage.innerHTML = `<div class="cfill"><svg viewBox="0 0 100 100" role="img" aria-label="${p.name}">${p.r.map((s, i) => s.replace(/^<(\w+)/, `<$1 class="rg" data-i="${i}" fill="${DRAW_PAPER}" stroke="${DRAW_INK}" stroke-width="2.4" stroke-linejoin="round"`)).join('')}${p.f}</svg></div>`;
+      stage.innerHTML = `<div class="cfill">${drawPicSvg(p, '', () => DRAW_PAPER)}</div>`;
       const rgs = [...stage.querySelectorAll('.rg')], left = new Set(rgs);
       drawBar(tray, st, `<span class="dsep"></span><button class="dtool" id="dSwap" aria-label="換一張圖">🔄</button>`);
       tray.querySelector('#dSwap').addEventListener('click', () => { ding(520); again(); });
@@ -5893,6 +5978,76 @@ body:has(#bed:not([hidden])) { background: #12161F; }
         if (!left.size) { say(['好漂亮', p.name]); tray.innerHTML = ''; later(() => finishFree(again), 1800); }
       }));
       roundActive = true;
+    },
+    // 照著小圖的顏色塗：1～2 級 3 種顏色，3 級 5 種，4～5 級 9 種；4 級起小圖過幾秒會淡掉，要靠記憶（👁️ 可以再看一下）
+    copy: (stage, tray, again) => {
+      const L = lvOf('draw'), p = DRAW_PICS[drawPic = (drawPic + 1) % DRAW_PICS.length], st = { ci: 0 };
+      const k = [3, 3, 5, 9, 9][L - 1], pal = shuffle(DRAW_COLORS.map((_, i) => i)).slice(0, k);
+      let target; do { target = p.r.map(() => pal[Math.floor(Math.random() * k)]); } while (new Set(target).size < Math.min(k, 3));
+      stage.innerHTML = `<div class="ccopy">${drawPicSvg(p, 'cs', i => DRAW_COLORS[target[i]][1])}${drawPicSvg(p, 'cm', () => DRAW_PAPER)}</div>`;
+      const samp = stage.querySelector('.cs'), main = stage.querySelector('.cm');
+      samp.querySelectorAll('.rg').forEach(r => r.removeAttribute('data-i'));
+      const rgs = [...main.querySelectorAll('.rg')], left = new Set(rgs), wrong = rgs.map(() => 0); let errs = 0;
+      rgs.forEach((r, i) => r.setAttribute('data-t', target[i]));
+      const sws = drawBar(tray, st, L >= 4 ? `<span class="dsep"></span><button class="dtool" id="dPeek" aria-label="再看一下小圖">👁️</button>` : '');
+      let hideT = 0;
+      const peek = () => { samp.classList.remove('hide'); clearTimeout(hideT); if (L >= 4) hideT = setTimeout(() => samp.classList.add('hide'), 3000); };
+      if (L >= 4) { hideT = setTimeout(() => samp.classList.add('hide'), 5000); tray.querySelector('#dPeek').addEventListener('click', () => { ding(520); peek(); }); }
+      rgs.forEach((r, i) => r.addEventListener('click', () => {
+        if (!left.has(r)) return;
+        if (st.ci === target[i]) {
+          r.setAttribute('fill', DRAW_COLORS[st.ci][1]); r.classList.remove('pop'); void r.getBoundingClientRect(); r.classList.add('pop'); ding(560 + st.ci * 40);
+          left.delete(r);
+          if (!left.size) { clearTimeout(hideT); samp.classList.remove('hide'); if (!errs) lvOk(); say(['好漂亮', p.name]); tray.innerHTML = ''; later(() => finishFree(again), 1800); }
+        } else {
+          errs++; oops('嗯，再看看', '照樣上色'); r.classList.remove('shake'); void r.getBoundingClientRect(); r.classList.add('shake');
+          if (++wrong[i] >= 2) { nudge(sws[target[i]]); say(DRAW_COLORS[target[i]][0]); }
+          if (L >= 4 && wrong[i] >= 2) peek();
+        }
+      }));
+      roundActive = true;
+    },
+    // 描一描：沿著點點線描，線外的地方不算；難度越高形狀越難、容許的範圍越小
+    trace: (stage, tray, again) => {
+      const L = lvOf('draw'), tol = [12, 10, 8.5, 7.5, 6.5][L - 1], need = [.65, .7, .75, .78, .8][L - 1];
+      const seq = shuffle(DRAW_TRACE_LV[L - 1]).slice(0, L >= 5 ? 4 : 3), st = { ci: 4, size: 16, brush: 'marker' };
+      stage.innerHTML = `<div class="trbox"><div class="trwrap"><svg class="trg" viewBox="0 0 100 100" aria-hidden="true"></svg><canvas class="drwcv" aria-label="畫布"></canvas></div></div><div class="prog" aria-hidden="true">${seq.map(() => '<i></i>').join('')}</div>`;
+      const wrap = stage.querySelector('.trwrap'), svg = stage.querySelector('.trg'), dots = [...stage.querySelectorAll('.prog i')];
+      let n = 0, ink = [], locked = false, errs = 0, g = null, lastP = null;
+      const pad = drawPad(wrap, stage.querySelector('canvas'), st, {
+        locked: () => locked,
+        onPoint: (p) => {
+          if (lastP) { const d = Math.hypot(p[0] - lastP[0], p[1] - lastP[1]), m = Math.floor(d / 1.5); for (let j = 1; j < m; j++) ink.push([lastP[0] + (p[0] - lastP[0]) * j / m, lastP[1] + (p[1] - lastP[1]) * j / m]); }
+          ink.push(p); lastP = p;
+        },
+        onEnd: () => { lastP = null; judge(); },
+      });
+      drawBar(tray, st, `<span class="dsep"></span><button class="dtool" id="dRedo" aria-label="重描">🗑️</button>`);
+      const show = () => {
+        const s = DRAW_SHAPES[seq[n]]; g = s; ink = []; lastP = null;
+        const d = 'M' + s.pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L') + (s.closed ? 'Z' : '');
+        svg.innerHTML = `<path d="${d}" fill="none" stroke="#B9A58E" stroke-opacity=".16" stroke-width="${tol * 2}" stroke-linecap="round" stroke-linejoin="round"/><path class="tg" d="${d}" fill="none" stroke="#9A8068" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 5"/><circle class="tgs" cx="${s.pts[0][0].toFixed(1)}" cy="${s.pts[0][1].toFixed(1)}" r="3.6" fill="#86AA82" stroke="#fff" stroke-width="1"/>`;
+        if (s.name) say(s.name);
+      };
+      tray.querySelector('#dRedo').addEventListener('click', () => { if (locked) return; pad.clear(); ink = []; lastP = null; ding(420); });
+      const judge = () => {
+        if (!g || locked || ink.length < 8) return;
+        const pts = g.pts, t2 = tol * 1.5; let hit = 0, near = 0;
+        for (const q of pts) { for (const p of ink) { if (Math.hypot(p[0] - q[0], p[1] - q[1]) <= tol) { hit++; break; } } }
+        const step = Math.max(1, Math.floor(ink.length / 600));
+        let cnt = 0;
+        for (let a = 0; a < ink.length; a += step) { cnt++; for (const q of pts) { if (Math.hypot(ink[a][0] - q[0], ink[a][1] - q[1]) <= t2) { near++; break; } } }
+        const cov = hit / pts.length, prec = near / cnt;
+        if (cov >= need && prec >= .5) {
+          locked = true; ding(880); say('描得好漂亮'); dots[n].classList.add('on');
+          const tg = svg.querySelector('.tg'); tg.setAttribute('stroke', '#86AA82'); tg.setAttribute('stroke-dasharray', 'none'); tg.setAttribute('stroke-width', '3');
+          later(() => { if (++n >= seq.length) { tray.innerHTML = ''; if (!errs) lvOk(); return finishFree(again); } pad.clear(); locked = false; show(); }, 1900);
+        } else if (ink.length * 1.5 >= pts.length * 1.6 * .9) {
+          errs++; locked = true; oops('嗯，再看看', '描一描');
+          later(() => { pad.clear(); ink = []; lastP = null; locked = false; }, 1100);
+        }
+      };
+      show(); roundActive = true;
     },
   } };
   const startDraw = () => modeGame(DRAW);
@@ -9559,7 +9714,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
     $('lClear').addEventListener('click', () => { for (const k of Object.keys(gameLog)) delete gameLog[k]; for (const k of Object.keys(dayLog)) delete dayLog[k]; save('wt_log', gameLog); save('wt_days', dayLog); showLog(); });
   };
   // 難度設定：每款遊戲「自動」或固定 1–5 級；自動時可以設定最高到第幾級
-  const NO_LV = ['learn', 'princess', 'safe', 'help', 'sleep', 'book', 'plant', 'draw', 'xmas', 'xsnow'];
+  const NO_LV = ['learn', 'princess', 'safe', 'help', 'sleep', 'book', 'plant', 'xmas', 'xsnow'];
   const showLv = () => {
     const rows = GAMES.concat(XMG).filter(g => !NO_LV.includes(g.id)).map(g => {
       const fix = settings.lvFix[g.id] || 0, cur = lvOf(g.id), mx = settings.lvMax[g.id] || LV_TOP;
