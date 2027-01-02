@@ -8,6 +8,7 @@ Winnie Tai 遊戲室不放廣告、不收費、不收集資料。下面列出用
 |---|---|---|
 | `voice/A`～`D`、`E`、`G`、`H` | 姐姐中文語音 | 聯發科 BreezyVoice（Apache 2.0）合成；參考聲音取自 Mozilla Common Voice 台灣華語（CC0）。不模仿真實主持人或藝人。 |
 | `voice/en/K/` | 英文單字（合成） | Kokoro-82M，聲音 af_heart（Apache 2.0） |
+| `voice/ja/` | 日文五十音（假名與單字，合成） | Kokoro-82M，聲音 jf_tebukuro（Apache 2.0）；斷詞用 UniDic（BSD）。片假名與平假名同音，共用同一個檔。 |
 | `voice/en/R/` | 英文單字（真人） | Wikimedia Commons／Wiktionary 錄音，逐字授權見 [`voice/en/R/CREDITS.md`](voice/en/R/CREDITS.md) |
 | `voice/tg/` | 台語小教室 86 詞 | Meta `facebook/mms-tts-nan` 合成（**CC BY-NC 4.0**，限非商業使用）；白話字輸入見 `tools/tg-voice/poj.txt` |
 

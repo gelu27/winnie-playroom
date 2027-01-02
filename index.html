@@ -4152,13 +4152,16 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   // 兩個不一樣、而且不是答案的數字選項
   const numOpts = (ans, cands) => shuffle([ans, ...shuffle([...new Set(cands)].filter(v => v > 0 && v !== ans)).slice(0, 2)]);
   // 用裝置語音唸指定語言（英文字母、日文）：parts = [[文字, 語言], ...]
-  // 先找錄好的聲音（中文＝目前的姐姐，英文＝英語老師）；每一段都有錄音才播錄音，不然整句改用裝置語音
+  // 先找錄好的聲音（中文＝目前的姐姐，英文＝英語老師，日文＝日文姐姐）；每一段都有錄音才播錄音，不然整句改用裝置語音
   // parts 第三個值 'opt' 表示選用段落（例如字母的發音），沒錄音就略過
   const zFile = (p) => { const dir = recDir(), f = clips.zh[p] || ((clips.zhv || {})[settings.rec] || {})[p]; return dir && f ? dir + f : null; };
+  // 日文錄音（voice/ja/，Kokoro 日文女聲）：片假名和平假名同音，一律換成平假名查表
+  const toHira = (t) => t.replace(/[\u30A1-\u30F6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+  const jaFile = (t) => { const f = (clips.ja || {})[toHira(t)]; return f ? 'ja/' + f : null; };
   const sayLang = (parts) => {
     if (!settings.sound) return;
     if (window.__sayHook) window.__sayHook(parts.filter(p => p[1] === 'zh-TW').map(p => p[0]), (parts.find(p => p[1].startsWith('en')) || [])[0]);
-    const files = parts.map(([t, lang, opt]) => { const f = lang === 'zh-TW' ? zFile(t) : lang.startsWith('en') ? enFile(t) : null; return f || (opt ? '' : null); });
+    const files = parts.map(([t, lang, opt]) => { const f = lang === 'zh-TW' ? zFile(t) : lang.startsWith('en') ? enFile(t) : lang.startsWith('ja') ? jaFile(t) : null; return f || (opt ? '' : null); });
     if (files.every(f => f !== null) && files.some(Boolean)) { try { speechSynthesis.cancel(); } catch {} playSeq(files.filter(Boolean)); return; }
     parts = parts.filter(p => !p[2]);
     if (!('speechSynthesis' in window)) return;
@@ -4494,7 +4497,7 @@ body:has(#bed:not([hidden])) { background: #12161F; }
   } };
   const startAbc = () => modeGame(ABC);
 
-  const KANA_ITEMS = 'あ,a,あめ,☔,雨;い,i,いぬ,🐕,小狗;う,u,うさぎ,🐇,兔子;え,e,えんぴつ,✏️,鉛筆;お,o,おにぎり,🍙,飯糰;か,ka,かに,🦀,螃蟹;き,ki,きのこ,🍄,香菇;く,ku,くつ,👟,鞋子;け,ke,けーき,🍰,蛋糕;こ,ko,こあら,🐨,無尾熊;さ,sa,さかな,🐟,魚;し,shi,しか,🦌,鹿;す,su,すいか,🍉,西瓜;せ,se,せんせい,🧑‍🏫,老師;そ,so,そら,🌤️,天空;た,ta,たまご,🥚,蛋;ち,chi,ちず,🗺️,地圖;つ,tsu,つき,🌙,月亮;て,te,て,✋,手;と,to,とり,🐦,鳥;な,na,なす,🍆,茄子;に,ni,にんじん,🥕,紅蘿蔔;ぬ,nu,ぬいぐるみ,🧸,布偶;ね,ne,ねこ,🐈,貓;の,no,のーと,📓,筆記本;は,ha,はな,🌸,花;ひ,hi,ひこうき,✈️,飛機;ふ,fu,ふね,🚢,船;へ,he,へび,🐍,蛇;ほ,ho,ほし,⭐,星星;ま,ma,まど,🪟,窗戶;み,mi,みかん,🍊,橘子;む,mu,むし,🐛,蟲;め,me,めがね,👓,眼鏡;も,mo,もも,🍑,桃子;や,ya,やま,⛰️,山;ゆ,yu,ゆき,❄️,雪;よ,yo,よる,🌃,晚上;ら,ra,らいおん,🦁,獅子;り,ri,りんご,🍎,蘋果;る,ru,るーぺ,🔍,放大鏡;れ,re,れもん,🍋,檸檬;ろ,ro,ろけっと,🚀,火箭;わ,wa,わに,🐊,鱷魚;を,wo,ほんをよむ,📖,看書;ん,n,ぱん,🍞,麵包'
+  const KANA_ITEMS = 'あ,a,あめ,☔,下雨;い,i,いぬ,🐕,小狗;う,u,うさぎ,🐇,兔子;え,e,えんぴつ,✏️,鉛筆;お,o,おにぎり,🍙,飯糰;か,ka,かに,🦀,螃蟹;き,ki,きのこ,🍄,香菇;く,ku,くつ,👟,鞋子;け,ke,けーき,🍰,蛋糕;こ,ko,こあら,🐨,無尾熊;さ,sa,さかな,🐟,魚;し,shi,しか,🦌,鹿;す,su,すいか,🍉,西瓜;せ,se,せんせい,🧑‍🏫,老師;そ,so,そら,🌤️,天空;た,ta,たまご,🥚,蛋;ち,chi,ちず,🗺️,地圖;つ,tsu,つき,🌙,月亮;て,te,て,✋,手;と,to,とり,🐦,鳥;な,na,なす,🍆,茄子;に,ni,にんじん,🥕,紅蘿蔔;ぬ,nu,ぬいぐるみ,🧸,布偶;ね,ne,ねこ,🐈,貓;の,no,のーと,📓,筆記本;は,ha,はな,🌸,花;ひ,hi,ひこうき,✈️,飛機;ふ,fu,ふね,🚢,船;へ,he,へび,🐍,蛇;ほ,ho,ほし,⭐,星星;ま,ma,まど,🪟,窗戶;み,mi,みかん,🍊,橘子;む,mu,むし,🐛,蟲;め,me,めがね,👓,眼鏡;も,mo,もも,🍑,桃子;や,ya,やま,⛰️,山;ゆ,yu,ゆき,❄️,雪;よ,yo,よる,🌃,晚上;ら,ra,らいおん,🦁,獅子;り,ri,りんご,🍎,蘋果;る,ru,るーぺ,🔍,放大鏡;れ,re,れもん,🍋,檸檬;ろ,ro,ろけっと,🚀,火箭;わ,wa,わに,🐊,鱷魚;を,wo,ほんをよむ,📖,看書;ん,n,ぱん,🍞,麵包'
     .split(';').map(s => { const [k, ro, word, pic, zh] = s.split(','); return { k, g: `${k}<small>${ro}</small>`, word, pic, zh }; });
   const KANA_G = { items: KANA_ITEMS, cls: 'kana', card: gCard,
     speak: (it) => sayLang([[it.k, 'ja-JP'], [it.word, 'ja-JP'], [it.zh, 'zh-TW']]),
